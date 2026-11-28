@@ -2,7 +2,12 @@
 // and the nav marking where the reader is. Every sheet has its own #name, so a link can open it, the browser's
 // back button closes it, and a shared link lands on it (#bag, #finder, #scent-001).
 const PRICE = 154;
-const SHIP = { courier: 25, pickup: 0 };
+/* ---- Shopify: fill these in when the store is live.
+   domain: the store's own domain (ubani.ae or ubani.myshopify.com). variants: each bottle's variant ID
+   (Products > the bottle > the variant; the number at the end of its URL). With them set, Check out sends the bag
+   to Shopify's checkout, where delivery, pickup, Tabby, Tamara and card payment run. Inside a Shopify theme
+   (window.Shopify present) the bag is added to the store cart and opens /checkout directly. */
+const SHOPIFY = { domain: '', variants: { '001': '', '054': '', '249': '' } };
 const P = {
   '001': { name: 'The Origin', family: 'Aromatic fougère', img: 'card-001.webp', sm: 'card-001-sm.webp',
     alt: 'A hand setting the 001 bottle on an open book among white flowers',
@@ -27,12 +32,10 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
 /* ---------------------------------------------------------------- state */
 let bag = {};
-let ship = 'courier';
 try { bag = JSON.parse(localStorage.getItem('ubani-bag') || '{}') || {}; } catch { bag = {}; }
 const save = () => { try { localStorage.setItem('ubani-bag', JSON.stringify(bag)); } catch { /* private mode */ } };
 const count = () => Object.values(bag).reduce((a, b) => a + b, 0);
 const subtotal = () => count() * PRICE;
-const total = () => subtotal() + (count() ? SHIP[ship] : 0);
 
 /* ---------------------------------------------------------------- sheets and the hash */
 const sheets = { bag: $('#bag'), finder: $('#finder'), scent: $('#scent') };
@@ -120,7 +123,11 @@ function add(id, btn) {
     btn._t = setTimeout(() => { btn.classList.remove('is-added'); btn.textContent = btn.dataset.label || 'Add to bag'; }, 1800);
   }
   if (current === sheets.bag) renderBag();
-  else if (current && btn && !btn.nextElementSibling?.matches('[data-view-bag]')) {
+  else if (current && btn?.parentElement.matches('.btn-pair')) {
+    // inside a sheet the toast would sit under it: the button beside it becomes the way to the bag
+    const b2 = btn.nextElementSibling;
+    b2.href = '#bag'; b2.textContent = `View bag (${count()})`;
+  } else if (current && btn && !btn.nextElementSibling?.matches('[data-view-bag]')) {
     // inside a sheet the toast would sit under it: the way to the bag appears beside the button instead
     const a = document.createElement('a');
     a.className = 'btn btn--secondary'; a.href = '#bag'; a.dataset.viewBag = ''; a.textContent = `View bag (${count()})`;
@@ -153,62 +160,72 @@ function renderScent(id) {
         <p><b>The number.</b> ${p.number}</p>
         <p><b>The scent.</b> ${p.scent}</p>
         <p><b>How it wears.</b> ${p.wear}</p>
-        <div class="btn-row"><button class="btn btn--primary" type="button" data-add="${id}">Add to bag</button><a class="btn btn--secondary" href="#finder">Compare in the finder</a></div>
+        <div class="btn-pair"><button class="btn btn--primary" type="button" data-add="${id}">Add to bag</button><a class="btn btn--secondary" href="#finder">Compare</a></div>
         <p class="t-small muted">14 days to try it. Return a bottle still above the line for full store credit.</p>
       </div>
     </div>`;
 }
 
 /* ---------------------------------------------------------------- the finder: two questions, one number */
-let picks = [];
-function resetFinder() {
-  picks = [];
-  $$('[data-q]', sheets.finder).forEach((q, i) => { q.hidden = i !== 0; });
-  $('[data-result]', sheets.finder).hidden = true;
-  $('[data-q-count]', sheets.finder).hidden = false;
-  $('[data-q-count]', sheets.finder).textContent = 'Question 1 of 2';
+let picks = [], picking = false;
+const F = sheets.finder;
+const fBody = $('.sheet__body', F);
+function showQ(n) {
+  $$('[data-q]', F).forEach(q => { q.hidden = +q.dataset.q !== n; });
+  $$('[data-pick]', F).forEach(b => { b.classList.remove('is-picked'); b.setAttribute('aria-pressed', 'false'); });
+  $('[data-q-count-wrap]', F).hidden = false;
+  $('[data-q-count]', F).textContent = `Question ${n} of 2`;
+  $('[data-bar-fill]', F).style.transform = `scaleX(${n / 2})`;
+  $('[data-result]', F).hidden = true;
+  fBody.scrollTop = 0;
 }
-sheets.finder.addEventListener('click', e => {
+function resetFinder() { picks = []; picking = false; showQ(1); }
+F.addEventListener('click', e => {
   const b = e.target.closest('[data-pick]');
-  if (b) {
+  if (b && !picking) {
+    // the answer lights up first, so the choice is seen, then the next step follows
+    picking = true;
+    b.classList.add('is-picked');
+    b.setAttribute('aria-pressed', 'true');
     picks.push(b.dataset.pick);
-    const step = picks.length;
-    $$('[data-q]', sheets.finder).forEach(q => { q.hidden = +q.dataset.q !== step + 1; });
-    if (step < 2) { $('[data-q-count]', sheets.finder).textContent = 'Question 2 of 2'; $(`[data-q="2"] button`, sheets.finder).focus(); return; }
-    showResult();
+    setTimeout(() => {
+      picking = false;
+      if (picks.length < 2) { showQ(2); $('[data-q="2"] button', F).focus({ preventScroll: true }); }
+      else showResult();
+    }, reduce.matches ? 120 : 320);
     return;
   }
-  if (e.target.closest('[data-restart]')) { resetFinder(); $('[data-q="1"] button', sheets.finder).focus(); }
+  if (e.target.closest('[data-restart]')) { resetFinder(); $('[data-q="1"] button', F).focus({ preventScroll: true }); }
 });
 function showResult() {
   // the second answer (how it sits) wins a split; agreement says so
   const id = picks[1];
   const agree = picks[0] === picks[1];
   const p = P[id];
-  const r = $('[data-result]', sheets.finder);
-  $('[data-q-count]', sheets.finder).hidden = true;
+  const r = $('[data-result]', F);
+  $$('[data-q]', F).forEach(q => { q.hidden = true; });
+  $('[data-q-count-wrap]', F).hidden = true;
   r.innerHTML = `
-    <p class="t-small muted">${agree ? 'Both answers point to one number' : 'Your answers lean to'}</p>
+    <p class="result__eyebrow">${agree ? 'Both answers point to one number' : 'Your answers lean to'}</p>
     <img src="${p.sm}" alt="${p.alt}" width="360" height="270">
-    <p class="result__num">${id} <span style="color:var(--ink)">${p.name}</span></p>
+    <p class="result__num">${id} <span>${p.name}</span></p>
     <p>${p.scent} ${p.wear}</p>
-    ${agree ? '' : `<p class="t-small muted">Your first answer matched ${picks[0]} ${P[picks[0]].name}, so it may suit you too.</p>`}
-    <div class="btn-row"><button class="btn btn--primary" type="button" data-add="${id}">Add ${id} to bag</button><a class="btn btn--secondary" href="#scent-${id}">See ${id} in full</a></div>
+    ${agree ? '' : `<p class="t-small result__alt">Your first answer matched <a href="#scent-${picks[0]}">${picks[0]} ${P[picks[0]].name}</a>, so it may suit you too.</p>`}
+    <div class="btn-pair"><button class="btn btn--primary" type="button" data-add="${id}" data-label="Add to bag">Add to bag</button><a class="btn btn--secondary" href="#scent-${id}">Details</a></div>
     <button class="text-btn" type="button" data-restart>Start again</button>`;
   r.hidden = false;
+  r.classList.remove('is-in'); void r.offsetWidth; r.classList.add('is-in');
+  fBody.scrollTop = 0;
   $('.result__num', r).setAttribute('tabindex', '-1');
-  $('.result__num', r).focus();
+  $('.result__num', r).focus({ preventScroll: true });
 }
 
-/* ---------------------------------------------------------------- the bag and checkout */
-let step = 1;
+/* ---------------------------------------------------------------- the bag: a Shopify cart */
 const bagEl = sheets.bag;
-const nextBtn = $('[data-next]', bagEl);
-const NEXT = { 1: 'Continue to details', 2: 'Continue to payment' };
 function renderBag() {
   const list = $('[data-bag-list]', bagEl);
   const ids = Object.keys(bag).filter(id => bag[id] > 0);
-  list.innerHTML = ids.length ? '' : `<li class="bag__empty"><p>Your bag is empty.</p><a class="btn btn--primary" href="#collection">See the three numbers</a><a class="link" href="#finder">Find your number</a></li>`;
+  list.innerHTML = ids.length ? '' : `<li class="bag__empty"><p>Your bag is empty.</p><div class="btn-pair"><a class="btn btn--primary" href="#collection">See the three</a><a class="btn btn--secondary" href="#finder">Find yours</a></div></li>`;
   for (const id of ids) {
     const p = P[id];
     const li = document.createElement('li');
@@ -218,96 +235,47 @@ function renderBag() {
       <span>${aed(PRICE * bag[id])}</span>`;
     list.append(li);
   }
-  const has = ids.length > 0;
-  $$('[data-need-items]', bagEl).forEach(el => { el.hidden = !has; });
-  $('.steps', bagEl).hidden = !has;
-  if (!has) setStep(1, false);
-  totals();
-}
-function totals() {
+  $$('[data-need-items]', bagEl).forEach(el => { el.hidden = !ids.length; });
   $('[data-sub]', bagEl).textContent = aed(subtotal());
-  $('[data-ship-label]', bagEl).textContent = ship === 'courier' ? 'Courier, UAE' : 'Collect in Ajman';
-  $('[data-ship]', bagEl).textContent = SHIP[ship] ? aed(SHIP[ship]) : 'Free';
-  $('[data-total]', bagEl).textContent = aed(total());
-  const quarter = (total() / 4).toFixed(2).replace(/\.00$/, '');
-  $$('[data-split]', bagEl).forEach(s => { s.textContent = `4 payments of AED ${quarter}`; });
-  nextBtn.textContent = step === 3 ? `Pay ${aed(total())}` : NEXT[step];
-}
-function setStep(n, focus = true) {
-  step = n;
-  $$('[data-step]', bagEl).forEach(s => { s.hidden = +s.dataset.step !== n; });
-  $$('[data-step-dot]', bagEl).forEach(li => {
-    const k = +li.dataset.stepDot;
-    li.toggleAttribute('aria-current', k === n);
-    if (k === n) li.setAttribute('aria-current', 'step');
-    li.classList.toggle('is-done', k < n);
-  });
-  $('[data-step-back]', bagEl).hidden = n === 1;
-  $('#bag-h').textContent = ['Your bag', 'Your details', 'Payment'][n - 1];
   $('[data-pay-status]', bagEl).textContent = '';
-  if (n === 3) review();
-  totals();
-  if (focus) $('#bag-h').focus({ preventScroll: true });
-  $('.sheet__body', bagEl).scrollTop = 0;
 }
 bagEl.addEventListener('click', e => {
   const inc = e.target.closest('[data-inc]');
   const dec = e.target.closest('[data-dec]');
   if (inc) { bag[inc.dataset.inc]++; save(); counts(); renderBag(); $(`[data-inc="${inc.dataset.inc}"]`, bagEl)?.focus(); return; }
-  if (dec) { const id = dec.dataset.dec; bag[id] = Math.max(0, bag[id] - 1); save(); counts(); renderBag(); ($(`[data-dec="${id}"]`, bagEl) || $('[data-close]', bagEl)).focus(); return; }
-  if (e.target.closest('[data-step-back]')) { setStep(step - 1); return; }
-  const edit = e.target.closest('[data-edit]');
-  if (edit) setStep(+edit.dataset.edit);
+  if (dec) { const id = dec.dataset.dec; bag[id] = Math.max(0, bag[id] - 1); save(); counts(); renderBag(); ($(`[data-dec="${id}"]`, bagEl) || $('[data-close]', bagEl)).focus(); }
 });
-$$('input[name="ship"]', bagEl).forEach(r => r.addEventListener('change', () => { ship = r.value; courierFields(); totals(); }));
-function courierFields() {
-  const c = ship === 'courier';
-  $$('[data-courier-only]', bagEl).forEach(f => { f.hidden = !c; $$('input, select', f).forEach(i => { i.required = c; }); });
-  $('[data-pickup-only]', bagEl).hidden = c;
-}
+const lines = () => Object.keys(bag).filter(id => bag[id] > 0).map(id => ({ id: SHOPIFY.variants[id], quantity: bag[id] }));
+$('[data-checkout]', bagEl).addEventListener('click', async e => {
+  const btn = e.currentTarget, status = $('[data-pay-status]', bagEl);
+  const items = lines();
+  if (!items.length) return;
+  if (items.some(i => !i.id)) { status.textContent = 'Checkout opens on Shopify once the store is connected. Nothing has been charged.'; return; }
+  btn.disabled = true; btn.textContent = 'Opening checkout';
+  try {
+    if (window.Shopify) {   // inside the theme: put the bag in the store cart, then go to its checkout
+      await fetch('/cart/clear.js', { method: 'POST' });
+      const r = await fetch('/cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items }) });
+      if (!r.ok) throw new Error();
+      location.href = '/checkout';
+    } else {                // anywhere else: a cart link that opens straight on the store's checkout
+      location.href = `https://${SHOPIFY.domain}/cart/${items.map(i => `${i.id}:${i.quantity}`).join(',')}`;
+    }
+  } catch {
+    btn.disabled = false; btn.textContent = 'Check out';
+    status.textContent = 'The checkout did not open. Try again in a moment.';
+  }
+});
 
-// details: checked when a field is left, and all together on Continue, with a summary that links to each field
-const form = $('#co-details');
-const fields = () => $$('input, select', form).filter(i => !i.closest('[hidden]'));
-function check(i) {
-  if (i.id === 'co-phone') i.value = i.value.trim();
-  const ok = i.checkValidity();
-  const err = document.getElementById(`${i.id}-err`);
-  i.toggleAttribute('aria-invalid', !ok);
-  if (!ok) i.setAttribute('aria-invalid', 'true');
-  err.hidden = ok;
-  return ok;
-}
-form.addEventListener('focusout', e => { if (e.target.matches('input, select') && e.target.value) check(e.target); });
-form.addEventListener('input', e => { if (e.target.getAttribute('aria-invalid') === 'true') check(e.target); });
-form.addEventListener('submit', e => e.preventDefault());
-function validDetails() {
-  const bad = fields().filter(i => !check(i));
-  const sum = $('[data-err-sum]', form);
-  if (!bad.length) { sum.hidden = true; return true; }
-  $('ul', sum).innerHTML = bad.map(i => `<li><a href="#${i.id}" data-jump="${i.id}">${document.getElementById(`${i.id}-err`).textContent}</a></li>`).join('');
-  sum.hidden = false;
-  sum.focus();
-  return false;
-}
-form.addEventListener('click', e => {
-  const j = e.target.closest('[data-jump]');
-  if (j) { e.preventDefault(); e.stopPropagation(); document.getElementById(j.dataset.jump).focus(); }
-}, true);
-function review() {
-  const v = n => form.elements[n]?.value || '';
-  const where = ship === 'courier' ? `${v('address')}, ${v('emirate')}` : 'Collect at the boutique, Flamingo Mall, Al Zorah, Ajman';
-  const items = Object.keys(bag).filter(id => bag[id]).map(id => `${bag[id]} × ${id} ${P[id].name}`).join('<br>');
-  $('[data-review]', bagEl).innerHTML = `<dl><dt>Items</dt><dd>${items}</dd><dt>For</dt><dd>${v('name')}, ${v('phone')}</dd><dt>${ship === 'courier' ? 'Deliver to' : 'Pickup'}</dt><dd>${where}</dd></dl>
-    <button type="button" data-edit="2">Change details</button>`;
-}
-nextBtn.addEventListener('click', () => {
-  if (step === 1) { courierFields(); setStep(2); return; }
-  if (step === 2) { if (validDetails()) setStep(3); return; }
-  // step 3: the live store hands over to the payment provider here; this page cannot take payment
-  const method = $('input[name="pay"]:checked', bagEl).value;
-  const name = { card: 'Stripe', tabby: 'Tabby', tamara: 'Tamara' }[method];
-  $('[data-pay-status]', bagEl).textContent = `Payment opens on ${name} in the live store. Nothing has been charged.`;
+/* ---------------------------------------------------------------- the newsletter: Shopify takes the post; the preview answers it here */
+const news = $('[data-news]');
+news?.addEventListener('submit', e => {
+  const s = $('[data-news-status]', news), email = $('input[type="email"]', news);
+  if (!email.checkValidity()) { e.preventDefault(); s.textContent = 'Write an email address with an @, like name@mail.com.'; email.focus(); return; }
+  if (window.Shopify) return;   // the live store records it
+  e.preventDefault();
+  s.textContent = 'You are on the list. The next number comes to your inbox first.';
+  email.value = '';
 });
 
 /* ---------------------------------------------------------------- the nav marks the section in view */
@@ -325,5 +293,4 @@ if (watch.length && 'IntersectionObserver' in window) {
 }
 
 counts();
-courierFields();
 if (location.hash) route();

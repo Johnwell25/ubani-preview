@@ -123,3 +123,48 @@
 .bag__item b { font-family: var(--font-display); font-size: 20px; font-weight: 400; }
 .sheet .btn { width: auto; }
 .sheet__foot .btn { width: 100%; }
+
+/* ---------------------------------------------------------------- round 6: finder, cart, two buttons a row */
+/* two actions share one row everywhere in the sheets, the main one first */
+.btn-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.btn-pair .btn { width: 100%; min-width: 0; padding: 0 12px; }
+@media (max-width: 639px) { .btn-pair .btn { letter-spacing: .16em; font-size: 11.5px; } }
+
+/* the finder: where you are, then one question at a time */
+.finder__prog { display: grid; gap: 10px; margin-bottom: var(--s-5); }
+.finder__bar { display: block; height: 2px; background: var(--line); overflow: hidden; }
+.finder__bar i { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(.5); transition: transform 360ms var(--ease-out); }
+#finder .choice--big legend { margin-bottom: var(--s-4); }
+#finder [data-q] { animation: q-in 260ms var(--ease-out); }
+@keyframes q-in { from { opacity: 0; transform: translateX(12px); } }
+/* the picked answer lights at once: the border, a warm wash, and a filled mark where the arrow was */
+button.choice__opt { position: relative; transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out), transform 120ms var(--ease-out); }
+button.choice__opt:active { transform: scale(.985); background: color-mix(in oklab, var(--accent) 6%, transparent); }
+button.choice__opt.is-picked { border-color: var(--accent); background: color-mix(in oklab, var(--accent) 14%, transparent); box-shadow: inset 0 0 0 1px var(--accent); }
+button.choice__opt.is-picked b { color: var(--accent-lt, #f0c88f); }
+button.choice__opt.is-picked::after { width: 18px; height: 18px; border: 0; border-radius: 50%; transform: none; opacity: 1;
+  background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.2l2.6 2.6L13 6.4' fill='none' stroke='%23120b06' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 18px no-repeat;
+  animation: tick 220ms var(--ease-out); }
+@keyframes tick { from { transform: scale(.6); opacity: 0; } }
+@media (hover: none) { button.choice__opt.is-picked { border-color: var(--accent); } }
+/* the result stands on its own, in place of the questions */
+.result.is-in { animation: q-in 300ms var(--ease-out); }
+.result__eyebrow { font: 500 11px/1 var(--font-text); letter-spacing: .24em; text-transform: uppercase; color: var(--muted); }
+.result__num span { color: var(--ink); }
+.result__alt { color: var(--muted); }
+.result__alt a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.result .text-btn { justify-self: center; }
+@media (prefers-reduced-motion: reduce) { #finder [data-q], .result.is-in, button.choice__opt.is-picked::after { animation: none; } .finder__bar i { transition: none; } }
+
+/* the cart: items, what happens next, the subtotal and one way to Shopify's checkout */
+.sheet--drawer .sheet__in { grid-template-rows: auto 1fr auto; }
+.bag__list { margin: 0 0 var(--s-5); }
+.bag__item:first-child { padding-top: 0; }
+.bag__perks { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-3); }
+.bag__perks li { display: grid; gap: 2px; padding-left: 18px; position: relative; font-size: var(--t-small); }
+.bag__perks li::before { content: ""; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.bag__perks span { color: var(--muted); }
+.bag__pay { text-align: center; }
+.sheet__foot .btn { margin-top: var(--s-2); }
+.sheet__foot .btn:disabled { opacity: .7; cursor: progress; }
+.bag__empty { justify-items: stretch; text-align: center; }
