@@ -19,6 +19,7 @@
 <link rel="preload" href="dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="bottle.webp" as="image" imagesrcset="bottle-640.webp 640w, bottle.webp 1122w" imagesizes="(max-width: 899px) 100vw, 58vw">
+<link rel="stylesheet" href="lenis.css">
 <link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="sheets.css">
 <script>document.documentElement.classList.add('js')</script>
@@ -45,7 +46,7 @@
     </div>
   </div>
 </header>
-<nav class="menu" id="menu" aria-label="Menu" data-menu>
+<nav class="menu" id="menu" aria-label="Menu" data-menu data-lenis-prevent>
   <a href="#collection">Collection <small>001 · 054 · 249</small></a>
   <a href="#journey">Story <small>From Nubia</small></a>
   <a href="#vessel">The bottle <small>Amber glass</small></a>
@@ -78,13 +79,13 @@
     <svg class="arcs arcs--corner" viewBox="0 0 600 600" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d="M600,600 A140,140 0 0,1 460,460" stroke-width="2"/><path d="M600,600 A230,230 0 0,1 370,370" stroke-width="2"/><path d="M600,600 A320,320 0 0,1 280,280" stroke-width="1.5"/><path d="M600,600 A410,410 0 0,1 190,190" stroke-width="1.5"/><path d="M600,600 A500,500 0 0,1 100,100" stroke-width="1.2"/></svg>
     <div class="wrap idea">
       <p class="eyebrow"><b>I</b> The idea</p>
-      <h2 class="idea__line" id="idea-h">Names ask you to believe. Numbers ask you to <em>check.</em></h2>
-      <div class="idea__story">
+      <h2 data-reveal class="idea__line" id="idea-h">Names ask you to believe. Numbers ask you to <em>check.</em></h2>
+      <div data-reveal class="idea__story">
         <p class="idea__lead">Every UBANI bottle carries three digits, and each one is a fact about Africa.</p>
         <p>Long before fragrance was an industry of bottles and campaigns, people burned aromatic materials along the Nile Valley. The Qustul incense burner, from Lower Nubia, around 3200 BCE, is among the earliest known objects of its kind.</p>
         <p>UBANI begins there: not to recreate an ancient perfume, but to say plainly that this is old, shared ground. We are adding to the record, not claiming it.</p>
       </div>
-      <ol class="facts" aria-label="What each number means">
+      <ol data-reveal class="facts" aria-label="What each number means">
         <li>
           <span class="facts__n">001</span>
           <div><b>A first</b><p>The first composition finished in our lab, and the reference for every one after it.</p></div>
@@ -106,7 +107,7 @@
 
   <section class="sec night" id="collection" aria-labelledby="collection-h">
     <div class="wrap">
-      <div class="sec__head">
+      <div data-reveal class="sec__head">
         <p class="eyebrow"><b>II</b> The collection</p>
         <h2 id="collection-h">Three numbers.<br><em>One record.</em></h2>
         <div class="sec__aside">
@@ -116,21 +117,21 @@
       </div>
       <div class="records">
         <article class="rec" id="scent-001">
-          <a class="rec__img" href="#scent-001" aria-label="Scent details for 001 The Origin"><img src="card-001.webp" srcset="card-001-sm.webp 360w, card-001.webp 613w" sizes="(max-width: 899px) 100vw, 30vw" width="613" height="780" alt="A hand setting the 001 bottle on an open book among white flowers" loading="lazy"></a>
+          <a data-reveal="photo" class="rec__img" href="#scent-001" aria-label="Scent details for 001 The Origin"><img src="card-001.webp" srcset="card-001-sm.webp 360w, card-001.webp 613w" sizes="(max-width: 899px) 100vw, 30vw" width="613" height="780" alt="A hand setting the 001 bottle on an open book among white flowers" loading="lazy"></a>
           <div class="rec__head"><span class="rec__num" aria-hidden="true">001</span><h3><span class="sr-only">001 </span>The Origin</h3><p class="rec__fam">Aromatic fougère</p></div>
           <p class="rec__fact">The first composition finished in our lab. Sharp freshness over dry, mineral warmth, settling into a peppered amber base.</p>
           <a class="link link--quiet rec__more" href="#scent-001">Scent details</a>
           <div class="rec__buy"><span class="rec__price">AED 154<small>100 ML</small></span><button class="btn btn--add" type="button" data-add="001">Add to bag</button></div>
         </article>
         <article class="rec" id="scent-054">
-          <a class="rec__img" href="#scent-054" aria-label="Scent details for 054 The Essence"><img src="card-054.webp" srcset="card-054-sm.webp 360w, card-054.webp 898w" sizes="(max-width: 899px) 100vw, 30vw" width="898" height="1122" alt="The 054 bottle beside its white and red box in low sunlight" loading="lazy"></a>
+          <a data-reveal="photo" class="rec__img" href="#scent-054" aria-label="Scent details for 054 The Essence"><img src="card-054.webp" srcset="card-054-sm.webp 360w, card-054.webp 898w" sizes="(max-width: 899px) 100vw, 30vw" width="898" height="1122" alt="The 054 bottle beside its white and red box in low sunlight" loading="lazy"></a>
           <div class="rec__head"><span class="rec__num" aria-hidden="true">054</span><h3><span class="sr-only">054 </span>The Essence</h3><p class="rec__fam">Amber floral</p></div>
           <p class="rec__fact">The 54 African states recognised by the UN. Bright citrus opens to soft florals, then warm amber and dry cedar.</p>
           <a class="link link--quiet rec__more" href="#scent-054">Scent details</a>
           <div class="rec__buy"><span class="rec__price">AED 154<small>100 ML</small></span><button class="btn btn--add" type="button" data-add="054">Add to bag</button></div>
         </article>
         <article class="rec" id="scent-249">
-          <a class="rec__img" href="#scent-249" aria-label="Scent details for 249 The Legacy"><img src="card-249.webp" srcset="card-249-sm.webp 360w, card-249.webp 515w" sizes="(max-width: 899px) 100vw, 30vw" width="515" height="644" alt="The 249 bottle and its box on a low table set with coffee cups" loading="lazy"></a>
+          <a data-reveal="photo" class="rec__img" href="#scent-249" aria-label="Scent details for 249 The Legacy"><img src="card-249.webp" srcset="card-249-sm.webp 360w, card-249.webp 515w" sizes="(max-width: 899px) 100vw, 30vw" width="515" height="644" alt="The 249 bottle and its box on a low table set with coffee cups" loading="lazy"></a>
           <div class="rec__head"><span class="rec__num" aria-hidden="true">249</span><h3><span class="sr-only">249 </span>The Legacy</h3><p class="rec__fam">Leather</p></div>
           <p class="rec__fact">The international dialling code for Sudan. Smoked patchouli and dark leather, dense and slow, for evenings and cool rooms.</p>
           <a class="link link--quiet rec__more" href="#scent-249">Scent details</a>
@@ -146,30 +147,30 @@
     </div>
   </section>
 
-  <figure class="band night desk-only">
+  <figure data-reveal="photo" class="band night desk-only">
     <img src="hero-trio.webp" srcset="hero-trio-800.webp 800w, hero-trio.webp 1536w" sizes="100vw" width="1536" height="584" alt="The three bottles, 001, 054 and 249, side by side on a rock by a forest waterfall" loading="lazy">
   </figure>
 
   <section class="sec deep" id="journey" aria-labelledby="journey-h">
     <div class="wrap">
-      <div class="sec__head">
+      <div data-reveal class="sec__head">
         <p class="eyebrow"><b>III</b> The journey</p>
         <h2 id="journey-h">From Lower Nubia <em>to the Emirates.</em></h2>
       </div>
-      <ol class="chapters">
-        <li class="chapter">
+      <ol class="chapters" data-lenis-prevent-horizontal>
+        <li data-reveal class="chapter">
           <figure><img src="ch-nubia.webp" alt="Stepped stone pyramids in the Nile Valley at sunset" width="932" height="520" loading="lazy"></figure>
           <p class="chapter__n">Chapter 01</p>
           <h3>Around 3200 BCE, Lower Nubia</h3>
           <p>The Qustul incense burner, found here, is among the earliest known objects made to burn scent.</p>
         </li>
-        <li class="chapter">
+        <li data-reveal class="chapter">
           <figure><img src="ch-sudan.webp" alt="The 249 bottle on white cloth above an old harbour town at dusk" width="1116" height="624" loading="lazy"></figure>
           <p class="chapter__n">Chapter 02</p>
           <h3>249, Sudan</h3>
           <p>A coast of trade, and the dialling code of the country our lineage comes from. The darkest of the three carries its number.</p>
         </li>
-        <li class="chapter">
+        <li data-reveal class="chapter">
           <figure><img src="ch-uae.webp" alt="UBANI bottles moving along a filling line, a worker in a white cap checking them" width="1102" height="616" loading="lazy"></figure>
           <p class="chapter__n">Chapter 03</p>
           <h3>2026, the Emirates</h3>
@@ -181,8 +182,8 @@
 
   <section class="sec night" id="vessel" aria-labelledby="vessel-h">
     <div class="wrap vessel">
-      <div class="vessel__img"><img src="climate.webp" srcset="climate-640.webp 640w, climate.webp 775w" sizes="(max-width: 899px) 100vw, 40vw" width="775" height="1402" alt="The 001 bottle on a stone table at dusk, a woman watching a river valley behind it" loading="lazy"></div>
-      <div class="vessel__text">
+      <div data-reveal class="vessel__img"><img src="climate.webp" srcset="climate-640.webp 640w, climate.webp 775w" sizes="(max-width: 899px) 100vw, 40vw" width="775" height="1402" alt="The 001 bottle on a stone table at dusk, a woman watching a river valley behind it" loading="lazy"></div>
+      <div data-reveal class="vessel__text">
         <p class="eyebrow"><b>IV</b> The vessel</p>
         <h2 id="vessel-h">Amber glass.<br><em>A black sphere.</em></h2>
         <ol class="parts">
@@ -197,7 +198,7 @@
 
   <section class="sec paper paper--2" id="climate" aria-labelledby="climate-h">
     <div class="wrap climate">
-      <div class="climate__words">
+      <div data-reveal class="climate__words">
         <p class="climate__deg" aria-hidden="true">40<sup>°C</sup></p>
         <div class="climate__text">
           <p class="eyebrow"><b>V</b> Made for where we live</p>
@@ -206,7 +207,7 @@
           <p class="note desk-only">Formulated with the Ghost Accord framework from WEJ: a way of building a composition, not a single ingredient. Results vary with skin, application and weather.</p>
         </div>
       </div>
-      <div class="climate__img"><img src="notes.webp" width="600" height="897" alt="An open notebook of hand-drawn scent materials: citrus, mineral, ambroxan and resin" loading="lazy"></div>
+      <div data-reveal class="climate__img"><img src="notes.webp" width="600" height="897" alt="An open notebook of hand-drawn scent materials: citrus, mineral, ambroxan and resin" loading="lazy"></div>
       <ul class="conditions desk-only">
         <li><b>Heat</b>Outdoor temperatures in the Emirates pass 40 °C.</li>
         <li><b>Humidity</b>It can change sharply within the same day.</li>
@@ -217,19 +218,19 @@
 
   <section class="sec deep" id="help" aria-labelledby="help-h">
     <div class="wrap">
-      <div class="sec__head">
+      <div data-reveal class="sec__head">
         <p class="eyebrow"><b>VI</b> Before you buy</p>
         <h2 id="help-h">Questions, <em>answered.</em></h2>
       </div>
       <div class="help">
-        <div class="faq">
+        <div data-reveal class="faq">
           <details class="faq__item"><summary><h3>How does the 14-day trial work?</h3></summary><p>Wear the bottle for up to 14 days. If it is still above the line printed on the shoulder, return it for full store credit.</p></details>
           <details class="faq__item"><summary><h3>Which one should I start with?</h3></summary><p>001 is crisp and fresh, 054 a warm amber floral, 249 dark leather for evenings. <a href="#finder">Two questions</a> narrow it down.</p></details>
           <details class="faq__item"><summary><h3>Will it last in the UAE heat?</h3></summary><p>We formulate for heat, humidity and conditioned air. How long a scent lasts still depends on skin, application and weather.</p></details>
           <details class="faq__item"><summary><h3>Can I smell them first?</h3></summary><p>Yes. All three are at the boutique in Flamingo Mall, Al Zorah, Ajman, every day from 10:00 to 22:00.</p></details>
           <details class="faq__item"><summary><h3>Can I pay in instalments?</h3></summary><p>Yes. Tabby and Tamara split the total into four payments; cards are taken through Stripe.</p></details>
         </div>
-        <div class="shop-info">
+        <div data-reveal class="shop-info">
           <h3>Delivery <em>&amp;</em> payment</h3>
           <ul class="rows">
             <li><span class="rows__name">Courier across the UAE<small>About two business days</small></span><span class="rows__value">AED 25</span></li>
@@ -268,7 +269,7 @@
   </div>
 </footer>
 
-<dialog class="sheet sheet--drawer" id="bag" aria-labelledby="bag-h">
+<dialog data-lenis-prevent class="sheet sheet--drawer" id="bag" aria-labelledby="bag-h">
   <div class="sheet__in">
     <div class="sheet__head">
       <button class="icon-btn" type="button" data-step-back aria-label="Back to the previous step" hidden><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -323,7 +324,7 @@
   </div>
 </dialog>
 
-<dialog class="sheet sheet--modal" id="finder" aria-labelledby="finder-h">
+<dialog data-lenis-prevent class="sheet sheet--modal" id="finder" aria-labelledby="finder-h">
   <div class="sheet__in">
     <div class="sheet__head">
       <h2 id="finder-h" tabindex="-1">Find your number</h2>
@@ -348,7 +349,7 @@
   </div>
 </dialog>
 
-<dialog class="sheet sheet--modal sheet--wide" id="scent" aria-labelledby="scent-h">
+<dialog data-lenis-prevent class="sheet sheet--modal sheet--wide" id="scent" aria-labelledby="scent-h">
   <div class="sheet__in">
     <div class="sheet__head">
       <h2 id="scent-h" tabindex="-1">Scent details</h2>
@@ -364,6 +365,7 @@
 </nav>
 <div class="toast" role="status" aria-live="polite" data-toast hidden></div>
 
+<script src="lenis.min.js"></script>
 <script type="module" src="journey.js"></script>
 <script type="module" src="page.js"></script>
 </body>

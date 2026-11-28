@@ -44,6 +44,7 @@ function openSheet(name) {
   opener = opener || document.activeElement;
   d.showModal();
   current = d;
+  window.lenis?.stop();
   requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add('is-open')));
   $('h2', d).focus({ preventScroll: true });
 }
@@ -52,6 +53,7 @@ function closeSheet() {
   const d = current;
   if (!d) return;
   current = null;
+  window.lenis?.start();
   d.classList.remove('is-open');
   const done = () => { if (d.open) d.close(); if (opener?.isConnected) opener.focus({ preventScroll: true }); opener = null; };
   setTimeout(done, reduce.matches ? 180 : 280);   // the exit is shorter than the entrance
@@ -71,7 +73,7 @@ document.addEventListener('click', e => {
   if (h === 'bag' || h === 'finder' || h.startsWith('scent-')) { opener = a; pushed = true; }
   else if (current) { // a link inside a sheet to a section: close the sheet, then go there
     e.preventDefault(); pushed = false; history.replaceState(null, '', `#${h}`); closeSheet();
-    setTimeout(() => document.getElementById(h)?.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth' }), 120);
+    setTimeout(() => { const t = document.getElementById(h); if (!t) return; window.lenis ? window.lenis.scrollTo(t, { offset: -parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav')) || -76 }) : t.scrollIntoView(); }, 120);
   }
 });
 function leave() { // the close button and Escape: undo our own hash step when we made it, so back stays honest
