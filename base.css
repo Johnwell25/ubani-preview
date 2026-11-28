@@ -339,3 +339,87 @@ body.menu-open { overflow: hidden; }
 .paper .eyebrow::after { opacity: .6; }
 .paper .conditions b { opacity: 1; }
 @media (max-width: 639px) { footer .arcs { display: none; } }
+
+/* ---------------------------------------------------------------- seamless movement around the page */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+main [id], footer [id] { scroll-margin-top: var(--nav); }
+
+/* the questions open and close; on a computer they start open, on a phone closed */
+.faq__item summary { list-style: none; display: grid; grid-template-columns: 1fr 24px; align-items: center; gap: 16px; cursor: pointer; min-height: 44px; }
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary::after { content: ""; width: 12px; height: 12px; justify-self: end; background:
+  linear-gradient(currentColor, currentColor) center / 12px 1.2px no-repeat, linear-gradient(currentColor, currentColor) center / 1.2px 12px no-repeat;
+  transition: transform 260ms var(--ease-out); opacity: .7; }
+.faq__item[open] summary::after { transform: rotate(45deg); }
+.faq__item[open] > p { animation: faq-in 260ms var(--ease-out); }
+@keyframes faq-in { from { opacity: 0; transform: translateY(-4px); } }
+@media (min-width: 900px) { .faq__item summary { cursor: default; } .faq__item summary::after { display: none; } }
+
+/* ---------------------------------------------------------------- the phone: one idea at a time, less to read */
+@media (max-width: 639px) {
+  .desk-only { display: none !important; }
+  .sec { padding: 56px 0; }
+  .sec__head { margin-bottom: 28px; gap: 16px; }
+  .sec__head h2, .idea__line, .vessel__text h2 { font-size: 40px; }
+
+  /* the idea: the line, its lead, the three numbers; the long history stays on the bigger screens */
+  .idea .eyebrow { margin-bottom: 20px; }
+  .idea__story { margin-top: 28px; padding-top: 20px; }
+  .idea__story p:not(.idea__lead) { display: none; }
+  .idea__story .idea__lead { margin: 0; font-size: 24px; }
+  .facts { margin-top: 24px; }
+  .facts li { grid-template-columns: 64px 1fr; padding: 16px 0; align-items: center; }
+  .facts__n { font-size: 38px; }
+  .facts b { margin-bottom: 2px; }
+  .facts p { font-size: 15px; }
+  .facts__check { display: none; }
+
+  /* the collection: shorter cards */
+  .records { gap: 56px; }
+  .rec { gap: 14px 0; }
+  .rec__img { aspect-ratio: 1 / 1; }
+  .rec__num { font-size: 64px; }
+  .rec__fact { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .rec__more { margin-top: -4px; }
+  .promise { margin-top: 40px; }
+  .promise li { padding: 16px 14px; }
+
+  /* the journey: the three chapters side by side, swiped */
+  .chapters { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    margin-inline: calc(-1 * var(--gut)); padding: 0 var(--gut) 8px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .chapters::-webkit-scrollbar { display: none; }
+  .chapter { flex: 0 0 84%; scroll-snap-align: start; scroll-margin-left: var(--gut); gap: 10px; }
+  .chapter__n { padding-top: 6px; }
+  .chapter h3 { font-size: 24px; }
+
+  /* the vessel: the four parts by name */
+  .vessel { gap: 28px; }
+  .vessel__img { aspect-ratio: 4 / 3; }
+  .vessel__text { gap: 20px; }
+  .parts li { padding: 14px 0; grid-template-columns: 40px 1fr; align-items: baseline; }
+  .parts span { display: none; }
+  .parts b { font-size: 21px; }
+
+  /* the climate: the temperature, the line, one sentence and the photograph */
+  .climate { gap: 28px; }
+  .climate__deg { font-size: 112px; }
+  .climate__words { gap: 24px; }
+  .climate__img { aspect-ratio: 4 / 3; }
+
+  /* the questions closed, the delivery box kept */
+  .help { gap: 40px; }
+  .faq__item { padding: 6px 0; gap: 0; }
+  .faq__item h3 { font-size: 21px; }
+  .faq__item > p { padding: 4px 0 16px; }
+
+  /* the close: the line, two buttons, the shop links */
+  .close { padding-top: 64px; }
+  .close h2 { font-size: 44px; }
+  .close .btn-row { flex-direction: column; align-items: stretch; gap: 8px; margin-top: 32px; }
+  .close .btn-row .link { align-self: center; }
+  .foot { margin-top: 48px; gap: 24px; }
+  .foot nav[aria-label="House"], .foot nav[aria-label="Help"] { display: none; }
+  .foot nav[aria-label="Shop"] { grid-column: 1 / -1; }
+  .legal { flex-direction: column; gap: 6px; }
+}

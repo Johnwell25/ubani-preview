@@ -26,3 +26,10 @@ const setMenu = open => {
 menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('is-open')));
 menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('is-open')) { setMenu(false); menuBtn.focus(); } });
+
+// the questions: open on a computer, closed on a phone (tap to open)
+const wide = matchMedia('(min-width: 900px)');
+const setFaq = () => document.querySelectorAll('.faq__item').forEach(d => { d.open = wide.matches; });
+setFaq();
+wide.addEventListener('change', setFaq);
+document.addEventListener('click', e => { if (wide.matches && e.target.closest('.faq__item summary')) e.preventDefault(); });
