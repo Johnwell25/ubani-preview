@@ -168,3 +168,42 @@ button.choice__opt.is-picked::after { width: 18px; height: 18px; border: 0; bord
 .sheet__foot .btn { margin-top: var(--s-2); }
 .sheet__foot .btn:disabled { opacity: .7; cursor: progress; }
 .bag__empty { justify-items: stretch; text-align: center; }
+
+/* ---------------------------------------------------------------- round 7: WhatsApp, notes, gift, terms */
+/* the floating chat button sits bottom-right, above the phone action bar when it shows */
+.wa { position: fixed; z-index: 45; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: #25d366;
+  box-shadow: 0 8px 24px rgb(0 0 0 / .35); transition: transform 180ms var(--ease-out), bottom 300ms var(--ease-out), box-shadow 180ms var(--ease-out);
+  -webkit-tap-highlight-color: transparent; }
+.wa:active { transform: scale(.94); }
+@media (hover: hover) { .wa:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgb(0 0 0 / .4); } }
+.wa:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 639px) { .wa { width: 52px; height: 52px; right: 14px; } html:has(.actionbar.is-on) .wa { bottom: calc(12px + var(--bar)); } }
+html:has(dialog[open]) .wa, html:has(.menu.is-open) .wa { opacity: 0; pointer-events: none; }
+.wa-link { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; font-size: var(--t-small); color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.wa-link svg { color: #25d366; flex: none; }
+.wa-link--center { justify-self: center; justify-content: center; }
+.boutique .wa-link { margin-top: -4px; }
+
+/* the notes: top, heart and base side by side */
+.notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.notes__step { display: grid; gap: 6px; padding: 14px 12px 14px 0; align-content: start; }
+.notes__step + .notes__step { padding-left: 12px; border-left: 1px solid var(--line); }
+.notes__step span { font: 500 10.5px/1 var(--font-text); letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+.notes__step b { font: 400 18px/1.25 var(--font-display); color: var(--ink); }
+
+/* the gift note in the bag */
+.gift { display: grid; gap: 12px; padding: 4px 0 14px; border-bottom: 1px solid var(--line); margin-bottom: 6px; }
+.gift__toggle { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; font-weight: 500; }
+.gift__toggle input { width: 20px; height: 20px; accent-color: var(--btn, #b0462a); margin: 0; }
+.gift__note { display: grid; gap: 8px; animation: q-in 220ms var(--ease-out); }
+.gift__note textarea { width: 100%; resize: vertical; min-height: 76px; padding: 12px; background: transparent; color: var(--ink); border: 1px solid var(--line-strong); font: 400 16px/1.45 var(--font-text); border-radius: 0; }
+.gift__note textarea:focus { outline: none; border-color: var(--accent); }
+
+/* shipping and returns */
+.terms { display: grid; gap: 10px; max-width: 62ch; }
+.terms h3 { font: 400 24px/1.2 var(--font-display); margin-top: 14px; }
+.terms h3:first-child { margin-top: 0; }
+.terms p { color: color-mix(in oklab, var(--ink) 86%, transparent); }
+.faq__item a, .scent__text a[href="#terms"] { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .gift__note { animation: none; } .wa { transition: none; } }
