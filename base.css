@@ -607,3 +607,52 @@ button, .btn, summary, .choice__opt, .nav__link, .facts__check, .link { -webkit-
 }
 @media (max-width: 639px) { .faq__item summary { min-height: 56px; } .faq__item h3 { font-size: 21px; } .faq__item > p { padding: 2px 0 16px; } }
 @media (prefers-reduced-motion: reduce) { .faq__item::details-content { transition: none; } }
+
+/* the question rows: a real icon element, so every browser draws it */
+.faq__item summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.faq__item summary::after { content: none; display: none; }
+.faq__item summary h3 { flex: 1 1 auto; min-width: 0; }
+.faq__icon { position: relative; flex: none; width: 32px; height: 32px; border: 1px solid var(--line-strong); border-radius: 50%; color: var(--accent);
+  transition: transform 260ms var(--ease-out), background-color 160ms var(--ease-out), border-color 160ms var(--ease-out); }
+.faq__icon::before, .faq__icon::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.5px; margin: -0.75px 0 0 -6px; background: currentColor; }
+.faq__icon::after { transform: rotate(90deg); transition: transform 260ms var(--ease-out); }
+.faq__item[open] .faq__icon { border-color: var(--accent); }
+.faq__item[open] .faq__icon::after { transform: rotate(0deg); }
+@media (hover: hover) { .faq__item summary:hover .faq__icon { border-color: var(--accent); } }
+@media (max-width: 639px) { .faq__icon { width: 28px; height: 28px; } }
+/* links in the boutique box keep their own width */
+.boutique .link, .boutique .wa-link { justify-self: start; }
+@media (max-width: 639px) { .boutique .link, .boutique .wa-link { justify-self: center; } }
+
+/* ---------------------------------------------------------------- tablets (640 to 899): side by side again, so the page stays a sensible length */
+@media (min-width: 640px) and (max-width: 899px) {
+  .records { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .rec__head { grid-template-columns: 1fr; gap: 8px; }
+  .rec__num { font-size: 56px; grid-row: auto; }
+  .rec__head h3 { font-size: 22px; }
+  .rec__fact { font-size: 14px; }
+  .rec__buy { flex-direction: column; align-items: stretch; gap: 12px; }
+  .rec__buy .btn { width: 100%; }
+  .chapters { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .chapter h3 { font-size: 22px; }
+  .vessel { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .vessel__img { grid-column: 1 / span 5; aspect-ratio: 3 / 4; }
+  .vessel__text { grid-column: 6 / -1; }
+  .climate__words { grid-column: 1 / span 7; }
+  .climate__img { grid-column: 8 / -1; aspect-ratio: auto; min-height: 420px; }
+  .conditions { grid-template-columns: repeat(3, 1fr); }
+  .conditions li { padding: 18px 16px 0 0; border-bottom: 0; }
+}
+
+/* small laptops (900 to 1199): a wider text column in the hero, price above the button on the cards */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .hero__text { padding-right: 40px; }
+  .hero h1 { font-size: clamp(64px, 7vw, 84px); }
+  .rec__buy { flex-direction: column; align-items: stretch; gap: 12px; }
+  .rec__buy .btn { width: 100%; }
+}
+@media (min-width: 640px) { .hero .eyebrow { white-space: nowrap; } }
+.eyebrow, .sec__head h2, .close h2 { text-wrap: balance; }
+.rec__price { white-space: nowrap; }
+.rec { min-width: 0; } .rec__buy { flex-wrap: wrap; row-gap: 12px; }
