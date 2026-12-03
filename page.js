@@ -28,12 +28,7 @@ menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('is-ope
 menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('is-open')) { setMenu(false); menuBtn.focus(); } });
 
-// the questions: open on a computer, closed on a phone (tap to open)
-const wide = matchMedia('(min-width: 900px)');
-const setFaq = () => document.querySelectorAll('.faq__item').forEach(d => { d.open = wide.matches; });
-setFaq();
-wide.addEventListener('change', setFaq);
-document.addEventListener('click', e => { if (wide.matches && e.target.closest('.faq__item summary')) e.preventDefault(); });
+// the questions are a dropdown on every screen: all closed, one open at a time (name="faq" on each <details>)
 
 // ---------------------------------------------------------------- smooth scroll (Lenis, from its authors' recommended setup)
 // One driver: autoRaf. Native touch scrolling stays as it is on phones (syncTouch off); the wheel and trackpad

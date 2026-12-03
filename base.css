@@ -354,7 +354,6 @@ html { scroll-padding-top: var(--nav); }
 .faq__item[open] summary::after { transform: rotate(45deg); }
 .faq__item[open] > p { animation: faq-in 260ms var(--ease-out); }
 @keyframes faq-in { from { opacity: 0; transform: translateY(-4px); } }
-@media (min-width: 900px) { .faq__item summary { cursor: default; } .faq__item summary::after { display: none; } }
 
 /* ---------------------------------------------------------------- the phone: one idea at a time, less to read */
 @media (max-width: 639px) {
@@ -592,3 +591,19 @@ button, .btn, summary, .choice__opt, .nav__link, .facts__check, .link { -webkit-
 /* simpler: one list, no icons */
 .dp__list li, .dp__list li:where(*) { grid-template-columns: minmax(0, 1fr) auto; }
 @media (max-width: 639px) { .dp__list li { grid-template-columns: minmax(0, 1fr) auto; } }
+
+/* the questions: a compact dropdown on every screen */
+.faq__item { padding: 4px 0; gap: 0; }
+.faq__item summary { min-height: 64px; }
+.faq__item h3 { font-size: 24px; transition: color 160ms var(--ease-out); }
+.faq__item[open] h3 { color: var(--accent); }
+@media (hover: hover) { .faq__item summary:hover h3 { color: var(--accent); } }
+.faq__item > p { padding: 2px 40px 20px 0; }
+/* the answer slides open where the browser can animate to its height */
+@supports (interpolate-size: allow-keywords) {
+  .faq { interpolate-size: allow-keywords; }
+  .faq__item::details-content { block-size: 0; overflow: clip; transition: block-size 280ms var(--ease-out), content-visibility 280ms allow-discrete; }
+  .faq__item[open]::details-content { block-size: auto; }
+}
+@media (max-width: 639px) { .faq__item summary { min-height: 56px; } .faq__item h3 { font-size: 21px; } .faq__item > p { padding: 2px 0 16px; } }
+@media (prefers-reduced-motion: reduce) { .faq__item::details-content { transition: none; } }
