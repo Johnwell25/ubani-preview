@@ -1,0 +1,36 @@
+/* the policy pages: one readable column, the brand's type, nothing else */
+body { background: var(--bg); color: var(--ink); min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; }
+.l-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: calc(18px + env(safe-area-inset-top)) var(--gut, 20px) 18px; border-bottom: 1px solid var(--line); }
+.l-mark { font: 400 24px/1 var(--font-display); letter-spacing: .42em; color: var(--ink); text-decoration: none; padding: 10px 0; }
+.l-back { font-size: 14px; color: var(--muted); padding: 12px 0; }
+.l-back:hover { color: var(--accent); }
+.l-wrap { width: min(1080px, 100% - 2 * var(--gut, 20px)); margin: 0 auto; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 64px; padding: clamp(40px, 7vh, 80px) 0; }
+.l-nav { position: sticky; top: 24px; align-self: start; display: grid; gap: 2px; }
+.l-nav a { display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-left: 2px solid var(--line); color: var(--muted); text-decoration: none; font-size: 15px; }
+.l-nav a:hover { color: var(--ink); }
+.l-nav a[aria-current="page"] { color: var(--ink); border-left-color: var(--accent); }
+.l-main { max-width: 680px; outline: none; }
+.l-eyebrow { font: 500 11px/1 var(--font-text); letter-spacing: .26em; text-transform: uppercase; color: var(--accent); margin: 0 0 18px; }
+.l-main h1 { font: 300 clamp(40px, 6vw, 60px)/1.04 var(--font-display); margin: 0 0 18px; text-wrap: balance; }
+.l-lead { font-size: 18px; line-height: 1.6; margin: 0 0 10px; }
+.l-date { font-size: 13px; color: var(--muted); margin: 0 0 40px; }
+.l-main section { padding: 28px 0; border-top: 1px solid var(--line); }
+.l-main h2 { font: 400 28px/1.2 var(--font-display); margin: 0 0 14px; }
+.l-main p, .l-main li { font-size: 16px; line-height: 1.7; color: color-mix(in oklab, var(--ink) 90%, transparent); }
+.l-main p { margin: 0 0 12px; }
+.l-main ul { margin: 0 0 12px; padding-left: 20px; display: grid; gap: 6px; }
+.l-main a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--accent); }
+.l-main code { font-size: 14px; padding: 2px 6px; background: var(--surface); border-radius: 4px; }
+.l-table { overflow-x: auto; margin: 8px 0 14px; border: 1px solid var(--line); }
+.l-table table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 14px; line-height: 1.55; }
+.l-table th, .l-table td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.l-table th { font-weight: 600; background: var(--surface); }
+.l-foot { padding: 24px var(--gut, 20px) calc(24px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); text-align: center; font-size: 13px; line-height: 1.7; color: var(--muted); }
+.l-foot p { margin: 0; }
+.l-link { background: none; border: 0; padding: 8px 0; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+@media (max-width: 799px) {
+  .l-wrap { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 28px; }
+  .l-nav { position: static; display: flex; overflow-x: auto; gap: 8px; scrollbar-width: none; }
+  .l-nav a { flex: none; border: 1px solid var(--line); border-radius: 999px; padding: 0 16px; }
+  .l-nav a[aria-current="page"] { border-color: var(--accent); }
+}

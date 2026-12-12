@@ -1,36 +1,31 @@
 // The shopping journey: scent details, the finder, the bag and a Shopify cart, a toast after each add,
 // and the nav marking where the reader is. Every sheet has its own #name, so a link can open it, the browser's
 // back button closes it, and a shared link lands on it (#bag, #finder, #scent-001).
-const PRICE = 154;
-/* ---- Shopify: fill these in when the store is live.
-   domain: the store's own domain (ubani.ae or ubani.myshopify.com). variants: each bottle's variant ID
-   (Products > the bottle > the variant; the number at the end of its URL). With them set, Check out sends the bag
-   to Shopify's checkout, where delivery, pickup, Tabby, Tamara and card payment run. Inside a Shopify theme
-   (window.Shopify present) the bag is added to the store cart and opens /checkout directly. */
-const SHOPIFY = { domain: '', variants: { '001': '', '054': '', '249': '' } };
-/* ---- WhatsApp: the boutique's number in international form, digits only (971 then the number, no + or 0). */
-const WHATSAPP = '';
+/* ---- The UBANI dashboard's server (separate project): live prices and stock come from the dashboard,
+   payment happens on Stripe's page. Prices here are only the fallback until the catalogue loads. */
+const API = window.UBANI_API || '/api';   // set in store-config.js
+let WHATSAPP = '';   // set in the dashboard (Admin > Store settings); arrives with the catalogue
 const P = {
-  '001': { name: 'The Origin', family: 'Aromatic fougère', img: 'card-001.webp', sm: 'card-001-sm.webp',
+  '001': { name: 'The Origin', price: 29900, available: true, low: false, family: 'Aromatic fougère', img: 'p-card-001.webp', sm: 'p-card-001-sm.webp',
     alt: 'A hand setting the 001 bottle on an open book among white flowers',
     number: 'The first composition finished in our lab, and the reference every later one was measured against.',
     scent: 'Sharp freshness over dry, mineral warmth, settling into a peppered amber base.',
     notes: ['Sharp, fresh accord', 'Dry mineral warmth', 'Peppered amber'],
     wear: 'Crisp, and noticed without force. A good first UBANI for daytime and the heat.' },
-  '054': { name: 'The Essence', family: 'Amber floral over cedar', img: 'card-054.webp', sm: 'card-054-sm.webp',
+  '054': { name: 'The Essence', price: 29900, available: true, low: false, family: 'Amber floral over cedar', img: 'p-card-054.webp', sm: 'p-card-054-sm.webp',
     alt: 'The 054 bottle beside its white and red box in low sunlight',
     number: 'The 54 sovereign African states recognised by the United Nations: one figure holding a continent.',
     scent: 'Bright citrus opens to soft florals, then warm amber and dry cedar.',
     notes: ['Bright citrus', 'Soft florals', 'Warm amber, dry cedar'],
     wear: 'Open and unhurried. Easy to wear every day.' },
-  '249': { name: 'The Legacy', family: 'Leather', img: 'card-249.webp', sm: 'card-249-sm.webp',
-    alt: 'The 249 bottle and its box on a low table set with coffee cups',
+  '249': { name: 'The Legacy', price: 29900, available: true, low: false, family: 'Leather', img: 'p-card-249.webp', sm: 'p-card-249-sm.webp',
+    alt: 'The 249 bottle beside its white and red box on a woven mat',
     number: 'The international dialling code for Sudan: a point on the map, and the lineage this house begins from.',
     scent: 'Smoked patchouli and truffled depth under dark leather.',
     notes: ['Smoked patchouli', 'Truffled depth', 'Dark leather'],
     wear: 'Dense and slow to move. Made for evenings and cool, conditioned rooms.' },
 };
-const aed = n => `AED ${n.toLocaleString('en-US')}`;
+const aed = fils => `AED ${(fils / 100).toLocaleString('en-US', { maximumFractionDigits: 2 })}`;   // money is kept in fils
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -53,7 +48,8 @@ let bag = {};
 try { bag = JSON.parse(localStorage.getItem('ubani-bag') || '{}') || {}; } catch { bag = {}; }
 const save = () => { try { localStorage.setItem('ubani-bag', JSON.stringify(bag)); } catch { /* private mode */ } };
 const count = () => Object.values(bag).reduce((a, b) => a + b, 0);
-const subtotal = () => count() * PRICE;
+const subtotal = () => Object.keys(bag).reduce((a, id) => a + (P[id] ? P[id].price * bag[id] : 0), 0);
+let courierFee = 2500;
 
 /* ---------------------------------------------------------------- sheets and the hash */
 const sheets = { bag: $('#bag'), finder: $('#finder'), scent: $('#scent'), terms: $('#terms') };
@@ -109,6 +105,61 @@ Object.values(sheets).forEach(d => {
 });
 addEventListener('hashchange', route);
 
+// ---------------------------------------------------------------- phone sheets: pull down to close
+// While the finger is down the sheet IS the finger (1:1, a little resistance upwards); on release it closes if it
+// travelled past a quarter of its height or was flicked, and otherwise springs back quickly. It only starts when
+// the sheet's content is scrolled to the top, so scrolling inside a sheet still scrolls. The backdrop fades with it.
+const phoneSheet = matchMedia('(max-width: 639px)');
+Object.values(sheets).forEach(d => {
+  let y0 = 0, x0 = 0, dy = 0, live = false, off = false, lastY = 0, lastT = 0, v = 0, h = 0;
+  const reset = () => { d.style.transition = ''; d.style.transform = ''; d.style.removeProperty('--pull'); };
+  d.addEventListener('close', reset);
+  d.addEventListener('touchstart', e => {
+    off = !phoneSheet.matches || reduce.matches || e.touches.length > 1 || !!e.target.closest('input, select, textarea, [data-no-drag]');
+    const body = e.target.closest('.sheet__body');
+    if (body && body.scrollTop > 0) off = true;
+    if (off) return;
+    const t = e.touches[0];
+    y0 = lastY = t.clientY; x0 = t.clientX; lastT = e.timeStamp; dy = 0; v = 0; live = false; h = d.offsetHeight;
+  }, { passive: true });
+  d.addEventListener('touchmove', e => {
+    if (off) return;
+    const t = e.touches[0], ddy = t.clientY - y0;
+    if (!live) {
+      if (Math.abs(t.clientX - x0) > Math.abs(ddy) || ddy < -6) { off = true; return; }   // sideways or up: let it scroll
+      if (ddy < 6) return;
+      live = true; y0 = t.clientY; d.style.transition = 'none';
+    }
+    e.preventDefault();
+    dy = t.clientY - y0;
+    const shown = dy >= 0 ? dy : -Math.sqrt(-dy) * 2;                     // rubber band upwards
+    d.style.transform = `translateY(${shown}px)`;
+    d.style.setProperty('--pull', String(Math.min(1, Math.max(0, dy / h))));
+    const dt = e.timeStamp - lastT;
+    if (dt > 0) { v = 0.8 * ((t.clientY - lastY) / dt) + 0.2 * v; lastY = t.clientY; lastT = e.timeStamp; }
+  }, { passive: false });
+  const end = () => {
+    if (off || !live) return;
+    live = false;
+    if (dy > h * 0.25 || (v > 0.55 && dy > 24)) {
+      // leave at the speed the finger was moving: the faster the flick, the shorter the exit
+      const ms = Math.round(Math.min(320, Math.max(160, (h - dy) / Math.max(v, 1.2))));
+      d.style.transition = `transform ${ms}ms cubic-bezier(.2,.7,.3,1)`;
+      d.style.transform = 'translateY(100%)';
+      d.style.setProperty('--pull', '1');
+      leave();
+    } else {
+      d.style.transition = 'transform 300ms var(--ease-drawer)';
+      d.style.transform = '';
+      d.style.removeProperty('--pull');
+      setTimeout(() => { if (!live) d.style.transition = ''; }, 320);
+    }
+  };
+  d.addEventListener('touchend', end);
+  d.addEventListener('touchcancel', end);
+});
+
+
 /* ---------------------------------------------------------------- counts, toast */
 function counts() {
   const n = count();
@@ -133,6 +184,7 @@ toast.addEventListener('pointerleave', () => { toastT = setTimeout(hideToast, 20
 toast.addEventListener('click', e => { if (e.target.closest('a')) hideToast(); });
 
 function add(id, btn) {
+  if (P[id] && !P[id].available) { if (btn) { btn.textContent = 'Sold out'; } return; }
   bag[id] = (bag[id] || 0) + 1;
   save(); counts(); bump();
   if (btn) {
@@ -174,7 +226,7 @@ function renderScent(id) {
         <ul class="rows rows--spec">
           <li><span class="rows__name">Family</span><span class="rows__value">${p.family}</span></li>
           <li><span class="rows__name">Size</span><span class="rows__value">100 ml eau de parfum</span></li>
-          <li><span class="rows__name">Price</span><span class="rows__value">${aed(PRICE)}</span></li>
+          <li><span class="rows__name">Price</span><span class="rows__value">${aed(p.price)}</span></li>
         </ul>
         <p><b>The number.</b> ${p.number}</p>
         <div class="notes" aria-label="Notes">
@@ -183,7 +235,8 @@ function renderScent(id) {
         <p><b>The scent.</b> ${p.scent}</p>
         <p><b>How it wears.</b> ${p.wear}</p>
         <div class="btn-pair"><button class="btn btn--primary" type="button" data-add="${id}">Add to bag</button><a class="btn btn--secondary" href="#finder">Compare</a></div>
-        <p class="t-small muted">14 days to try it. Return a bottle still above the line for full store credit. <a href="#terms">Terms</a></p>
+        <details class="care"><summary>Ingredients and care</summary><p>100 ml eau de parfum, made in the UAE. The full ingredient list is ${window.UBANI_BUSINESS?.ingredientsWhere || 'printed on the box'}. For external use only. Keep away from eyes, flames and children, and stop use if your skin reacts. Store away from direct sun.</p></details>
+        <p class="t-small muted">Not for you? Bring it back while it is above the line for full store credit. <a href="refunds.html">Returns</a></p>
         <a class="wa-link" href="${waLink('scent', id)}" target="_blank" rel="noopener">${WA_ICON}Ask about ${id} on WhatsApp</a>
       </div>
     </div>`;
@@ -255,11 +308,15 @@ function renderBag() {
     li.className = 'bag__item';
     li.innerHTML = `<img src="${p.sm}" alt="" width="72" height="72"><div><div><b>${id}</b> ${p.name}</div><div class="t-small muted">100 ml eau de parfum</div>
       <div class="bag__qty"><button type="button" data-dec="${id}" aria-label="One fewer ${id} ${p.name}">−</button><span aria-label="Quantity">${bag[id]}</span><button type="button" data-inc="${id}" aria-label="One more ${id} ${p.name}">+</button></div></div>
-      <span>${aed(PRICE * bag[id])}</span>`;
+      <span>${aed(p.price * bag[id])}</span>`;
     list.append(li);
   }
   $$('[data-need-items]', bagEl).forEach(el => { el.hidden = !ids.length; });
+  const ship = deliveryChoice() === 'pickup' ? 0 : courierFee;
   $('[data-sub]', bagEl).textContent = aed(subtotal());
+  $('[data-ship]', bagEl).textContent = ship ? aed(ship) : 'Free';
+  $('[data-total]', bagEl).textContent = aed(subtotal() + ship);
+  $('[data-courier-fee]', bagEl).textContent = aed(courierFee);
   $('[data-pay-status]', bagEl).textContent = '';
 }
 bagEl.addEventListener('click', e => {
@@ -270,43 +327,78 @@ bagEl.addEventListener('click', e => {
 });
 const giftBox = $('[data-gift]', bagEl), giftNote = $('[data-gift-note]', bagEl), giftMsg = $('[data-gift-msg]', bagEl);
 giftBox.addEventListener('change', () => { giftNote.hidden = !giftBox.checked; if (giftBox.checked) giftMsg.focus({ preventScroll: true }); });
-// a gift reaches the order as a cart attribute (Gift: Yes) and its message as the order note, both shown on the order in Shopify admin
-const gift = () => giftBox.checked ? { attributes: { Gift: 'Yes' }, note: giftMsg.value.trim() } : { attributes: {}, note: '' };
-const lines = () => Object.keys(bag).filter(id => bag[id] > 0).map(id => ({ id: SHOPIFY.variants[id], quantity: bag[id] }));
+const deliveryChoice = () => $('input[name="delivery"]:checked', bagEl)?.value || 'courier';
+bagEl.addEventListener('change', e => { if (e.target.name === 'delivery') renderBag(); });
 $('[data-checkout]', bagEl).addEventListener('click', async e => {
   const btn = e.currentTarget, status = $('[data-pay-status]', bagEl);
-  const items = lines();
+  const items = Object.keys(bag).filter(id => bag[id] > 0).map(id => ({ id, qty: bag[id] }));
   if (!items.length) return;
-  if (items.some(i => !i.id)) { status.textContent = 'Checkout opens on Shopify once the store is connected. Nothing has been charged.'; return; }
-  btn.disabled = true; btn.textContent = 'Opening checkout';
+  const ok = $('[data-terms-ok]', bagEl);
+  if (!ok.checked) { status.textContent = 'Tick the box to agree to the terms before paying.'; ok.focus(); return; }
+  btn.disabled = true; btn.textContent = 'Opening secure payment';
+  status.textContent = '';
   try {
-    if (window.Shopify) {   // inside the theme: put the bag in the store cart, then go to its checkout
-      await fetch('/cart/clear.js', { method: 'POST' });
-      await fetch('/cart/update.js', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(gift()) });
-      const r = await fetch('/cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items }) });
-      if (!r.ok) throw new Error();
-      location.href = '/checkout';
-    } else {                // anywhere else: a cart link that opens straight on the store's checkout
-      const g = gift(), q = new URLSearchParams();
-      if (g.note) q.set('note', g.note);
-      for (const [k, v] of Object.entries(g.attributes)) q.set(`attributes[${k}]`, v);
-      location.href = `https://${SHOPIFY.domain}/cart/${items.map(i => `${i.id}:${i.quantity}`).join(',')}${q.size ? `?${q}` : ''}`;
+    const r = await fetch(`${API}/checkout`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ items, delivery: deliveryChoice(), gift: { is: giftBox.checked, message: giftMsg.value.trim() }, terms: { accepted: true, version: window.UBANI_BUSINESS?.updated || '' } }),
+    });
+    const out = await r.json().catch(() => ({}));
+    if (!r.ok || !out.url) {
+      status.textContent = out.message || 'The checkout did not open. Try again in a moment.';
+      if (out.error === 'stock') loadCatalog();
+      throw new Error(out.error || 'checkout');
     }
+    location.href = out.url;   // Stripe's payment page; card details never touch this site
   } catch {
-    btn.disabled = false; btn.textContent = 'Check out';
-    status.textContent = 'The checkout did not open. Try again in a moment.';
+    btn.disabled = false; btn.textContent = 'Continue to secure payment';
+    if (!status.textContent) status.textContent = 'The checkout did not open. Check your connection and try again.';
   }
 });
+
+/* ---------------------------------------------------------------- live catalogue: prices, sold out, WhatsApp number */
+function paintCatalog() {
+  for (const id of Object.keys(P)) {
+    const p = P[id];
+    $$(`[data-price="${id}"]`).forEach(el => { el.textContent = aed(p.price); });
+    $$(`[data-add="${id}"]`).forEach(b => {
+      b.disabled = !p.available;
+      b.classList.toggle('is-soldout', !p.available);
+      if (!p.available) b.textContent = 'Sold out';
+      else if (b.textContent === 'Sold out') b.textContent = b.dataset.label || 'Add to bag';
+    });
+    $$(`[data-stock-note="${id}"]`).forEach(el => { el.textContent = !p.available ? 'Sold out' : p.low ? 'Only a few left' : ''; el.hidden = !el.textContent; });
+  }
+  const prices = Object.values(P).map(p => p.price);
+  const lowest = Math.min(...prices);
+  $$('[data-price-from]').forEach(el => { el.textContent = aed(lowest); });
+  $$('[data-price-quarter]').forEach(el => { el.textContent = aed(Math.ceil(lowest / 4)); });
+  document.querySelectorAll('[data-wa]').forEach(a => { a.href = waLink(a.dataset.wa); });
+  if (current === sheets.bag) renderBag();
+}
+async function loadCatalog() {
+  try {
+    const r = await fetch(`${API}/catalog`);
+    if (!r.ok) return;
+    const out = await r.json();
+    for (const p of out.products || []) if (P[p.id]) Object.assign(P[p.id], { price: p.price, available: p.available, low: p.low });
+    if (out.delivery?.courierFee !== undefined) courierFee = out.delivery.courierFee;
+    if (out.whatsapp) WHATSAPP = out.whatsapp;
+    paintCatalog();
+  } catch { /* offline or no server yet: the page keeps its printed prices */ }
+}
+loadCatalog();
 
 /* ---------------------------------------------------------------- the newsletter: Shopify takes the post; the preview answers it here */
 const news = $('[data-news]');
 news?.addEventListener('submit', e => {
   const s = $('[data-news-status]', news), email = $('input[type="email"]', news);
   if (!email.checkValidity()) { e.preventDefault(); s.textContent = 'Write an email address with an @, like name@mail.com.'; email.focus(); return; }
+  const okBox = $('[data-news-ok]', news);
+  if (!okBox.checked) { e.preventDefault(); s.textContent = 'Tick the box to say yes to the emails.'; okBox.focus(); return; }
   if (window.Shopify) return;   // the live store records it
   e.preventDefault();
   s.textContent = 'You are on the list. The next number comes to your inbox first.';
-  email.value = '';
+  email.value = ''; okBox.checked = false;
 });
 
 /* ---------------------------------------------------------------- the nav marks the section in view */

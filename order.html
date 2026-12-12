@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your order · UBANI</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#120b06">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css?v=11">
+<style>
+  body { background: var(--bg); color: var(--ink); min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; }
+  .o-top { display: flex; justify-content: center; padding: calc(22px + env(safe-area-inset-top)) 20px 22px; border-bottom: 1px solid var(--line); }
+  .o-top a { font: 400 24px/1 var(--font-display); letter-spacing: .42em; padding-left: .42em; color: var(--ink); text-decoration: none; }
+  .o-main { width: min(560px, 100% - 40px); margin: 0 auto; padding: clamp(40px, 8vh, 88px) 0; display: grid; gap: 22px; align-content: start; }
+  .o-eyebrow { font: 500 11px/1 var(--font-text); letter-spacing: .26em; text-transform: uppercase; color: var(--accent); }
+  .o-main h1 { font: 300 clamp(40px, 8vw, 60px)/1.02 var(--font-display); margin: 0; text-wrap: balance; }
+  .o-main h1 em { color: var(--accent); }
+  .o-lead { font-size: 17px; line-height: 1.6; color: color-mix(in oklab, var(--ink) 88%, transparent); margin: 0; }
+  .o-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .o-list li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  .o-list li:last-child { font-weight: 600; }
+  .o-next { display: grid; gap: 6px; padding: 18px 20px; border: 1px solid var(--line); background: var(--surface); }
+  .o-next b { font-weight: 500; }
+  .o-next p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.55; }
+  .o-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .o-actions .btn { width: 100%; min-width: 0; }
+  .o-wait { display: flex; align-items: center; gap: 12px; color: var(--muted); }
+  .o-wait i { width: 18px; height: 18px; border: 1.5px solid var(--line-strong); border-top-color: var(--accent); border-radius: 50%; animation: spin 900ms linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .o-wait i { animation: none; } }
+  .o-foot { padding: 22px 20px calc(22px + env(safe-area-inset-bottom)); text-align: center; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
+  [hidden] { display: none !important; }
+  [tabindex='-1']:focus { outline: none; }
+</style>
+</head>
+<body>
+<header class="o-top"><a href="index.html" aria-label="UBANI home">UBANI</a></header>
+<main class="o-main" id="main">
+  <section data-state="wait" aria-live="polite">
+    <p class="o-eyebrow">Payment received</p>
+    <h1>One moment.</h1>
+    <p class="o-wait"><i aria-hidden="true"></i>Confirming your order with the bank.</p>
+  </section>
+
+  <section data-state="done" hidden aria-live="polite">
+    <p class="o-eyebrow" data-number>Order</p>
+    <h1 tabindex="-1" data-thanks>Thank you.</h1>
+    <p class="o-lead" data-lead>Your order is confirmed. A receipt is on its way to your inbox.</p>
+    <ul class="o-list" data-items></ul>
+    <div class="o-next"><b data-next-h>What happens next</b><p data-next></p></div>
+    <div class="o-actions"><a class="btn btn--secondary" href="index.html">Back to UBANI</a><a class="btn btn--secondary" data-wa href="#" target="_blank" rel="noopener">WhatsApp us</a></div>
+  </section>
+
+  <section data-state="slow" hidden aria-live="polite">
+    <p class="o-eyebrow">Still confirming</p>
+    <h1>Your payment went through.</h1>
+    <p class="o-lead">The confirmation is taking longer than usual. Your receipt from Stripe is in your inbox, and we will email your order number shortly. Nothing more to do.</p>
+    <div class="o-actions"><a class="btn btn--secondary" href="index.html">Back to UBANI</a><a class="btn btn--secondary" data-wa href="#" target="_blank" rel="noopener">WhatsApp us</a></div>
+  </section>
+
+  <section data-state="none" hidden>
+    <p class="o-eyebrow">No order here</p>
+    <h1>We could not find this order.</h1>
+    <p class="o-lead">If you paid, check your email for the receipt, or message us and we will look it up.</p>
+    <div class="o-actions"><a class="btn btn--secondary" href="index.html">Back to UBANI</a><a class="btn btn--secondary" data-wa href="#" target="_blank" rel="noopener">WhatsApp us</a></div>
+  </section>
+</main>
+<footer class="o-foot">Flamingo Mall, Al Zorah, Ajman · Every day, 10:00 to 22:00</footer>
+<script src="store-config.js?v=11"></script>
+<script>
+(() => {
+  const API = window.UBANI_API || '/api';
+  const $ = (s, r = document) => r.querySelector(s);
+  const aed = f => `AED ${(f / 100).toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
+  const show = k => document.querySelectorAll('[data-state]').forEach(s => { s.hidden = s.dataset.state !== k; });
+  const id = new URLSearchParams(location.search).get('session_id') || '';
+  let wa = '';
+  const waLink = n => `https://wa.me/${wa}?text=${encodeURIComponent(n ? `Hello UBANI, a question about order ${n}.` : 'Hello UBANI, a question about my order.')}`;
+  fetch(`${API}/catalog`).then(r => r.json()).then(c => { wa = c.whatsapp || ''; document.querySelectorAll('[data-wa]').forEach(a => { a.href = waLink(a.dataset.n); }); }).catch(() => {});
+
+  function paint(o) {
+    try { localStorage.removeItem('ubani-bag'); } catch {}
+    $('[data-number]').textContent = `Order ${o.number}`;
+    $('[data-thanks]').textContent = o.firstName ? `Thank you, ${o.firstName}.` : 'Thank you.';
+    const list = $('[data-items]');
+    list.innerHTML = '';
+    for (const i of o.items) { const li = document.createElement('li'); li.innerHTML = `<span></span><span></span>`; li.children[0].textContent = `${i.id} ${i.name}`; li.children[1].textContent = `× ${i.qty}`; list.append(li); }
+    const t = document.createElement('li'); t.innerHTML = '<span>Paid</span><span></span>'; t.children[1].textContent = aed(o.total); list.append(t);
+    $('[data-next]').textContent = o.delivery === 'pickup'
+      ? 'Your order is set aside at the boutique in Flamingo Mall, Al Zorah, Ajman. Collect it any day from 10:00 to 22:00 with your order number.'
+      : 'We pack it today or the next business day. The courier brings it in about two business days, and you get the tracking number by email when it leaves.';
+    if (o.gift) $('[data-next]').textContent += ' Your gift message goes in with the bottle.';
+    document.querySelectorAll('[data-wa]').forEach(a => { a.dataset.n = o.number; a.href = waLink(o.number); });
+    show('done');
+    $('[data-thanks]').focus({ preventScroll: true });
+  }
+
+  if (!/^cs_/.test(id)) return show('none');
+  let tries = 0;
+  (async function poll() {
+    tries++;
+    try {
+      const r = await fetch(`${API}/order?session_id=${encodeURIComponent(id)}`);
+      if (r.status === 404) return show('none');
+      const o = await r.json();
+      if (o.number) return paint(o);
+    } catch {}
+    if (tries >= 20) return show('slow');   // about 30 seconds
+    setTimeout(poll, 1500);
+  })();
+})();
+</script>
+</body>
+</html>
