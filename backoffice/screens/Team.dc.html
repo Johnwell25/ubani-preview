@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UBANI · Team management</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/95cf444b3241dd76887fbc7faab8bb1f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="theme-color" content="#1C1917">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Cormorant+Garamond:wght@500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="app" data-theme="{{ theme }}">
+  <div class="shell-nav"><dc-import name="Nav" active="team" theme="{{ theme }}" on-theme="{{ flip }}" hint-size="264px,1000px"></dc-import></div>
+  <main class="main">
+    <header class="top">
+      <div class="stack" style="gap: 4px">
+        <span class="crumb">Administration</span>
+        <h1 class="h1">Team management</h1>
+      </div>
+      <button class="btn btn-p" onClick="{{ openInvite }}">Invite someone</button>
+    </header>
+
+    <section class="kpis">
+      <div class="card kpi"><span class="kpi-l">People</span><span class="kpi-v num">{{ count }}</span><span class="kpi-s">With a login</span></div>
+      <div class="card kpi"><span class="kpi-l">2-step sign-in</span><span class="kpi-v num">{{ mfaOn }}</span><span class="kpi-s">Turned on</span></div>
+      <div class="card kpi"><span class="kpi-l">Waiting</span><span class="kpi-v num">{{ pending }}</span><span class="kpi-s">Invite not accepted</span></div>
+    </section>
+
+    <section class="team-grid" aria-label="People">
+      <sc-for list="{{ people }}" as="p" hint-placeholder-count="5">
+        <button class="ff-card team-card" onClick="{{ p.pick }}">
+          <span class="row" style="gap: 12px; width: 100%; align-items: center">
+            <span class="avatar" aria-hidden="true">{{ p.ini }}</span>
+            <span class="stack" style="gap: 2px; min-width: 0; flex: 1"><b style="font-size: 15px">{{ p.name }}</b><span class="small" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ p.email }}</span></span>
+            <span class="chip plain c-acc">{{ p.role }}</span>
+          </span>
+          <span class="row" style="gap: 8px; flex-wrap: wrap; margin-top: 8px"><span class="{{ p.stClass }}">{{ p.st }}</span><span class="{{ p.mfaClass }}">2-step {{ p.mfaLow }}</span></span>
+          <span class="small num" style="margin-top: 4px">{{ p.lastText }}</span>
+        </button>
+      </sc-for>
+    </section>
+
+    <sc-if value="{{ isOpen }}" hint-placeholder-val="{{ false }}">
+      <div class="pop-bg" onClick="{{ closeBg }}">
+        <div class="pop" role="dialog" aria-modal="true" aria-labelledby="tm-title">
+          <div class="pop-h">
+            <div class="row" style="gap: 16px; align-items: center; min-width: 0">
+              <span class="avatar avatar-lg" aria-hidden="true">{{ cur.ini }}</span>
+              <div class="stack" style="gap: 2px; min-width: 0"><h2 id="tm-title" class="h1" style="font-size: 22px">{{ cur.name }}</h2><span class="small">{{ cur.email }}</span></div>
+            </div>
+            <button class="pop-x" onClick="{{ close }}" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+          </div>
+          <div class="pop-b">
+            <div class="kv">
+              <label class="lab">Role<select class="fld"><option>{{ cur.role }}</option><option>Owner</option><option>Manager</option><option>Sales</option><option>Stock</option><option>Marketing</option></select></label>
+              <label class="lab">Phone<input class="fld num" value="{{ cur.phone }}"></label>
+            </div>
+            <a class="small" href="Roles.dc.html" style="align-self: flex-start">See what {{ cur.role }} can open</a>
+            <div class="pop-sec">
+              <span class="lab-t">Sign-in</span>
+              <div class="lines">
+                <div><span>2-step sign-in</span><span class="{{ cur.mfaClass }}">{{ cur.mfa }}</span></div>
+                <div><span>Last active</span><span class="num">{{ cur.last }}</span></div>
+              </div>
+              <div class="row" style="flex-wrap: wrap; gap: 8px"><button class="btn btn-sm btn-s">Send password reset</button><button class="btn btn-sm btn-s">Reset 2-step</button></div>
+            </div>
+            <div class="pop-sec divider" style="padding-top: 16px">
+              <button class="btn btn-sm btn-d" onClick="{{ toggle }}" style="align-self: flex-start">{{ toggleLabel }}</button>
+              <sc-if value="{{ isOff }}" hint-placeholder-val="{{ false }}"><p role="status" class="warn-box" style="margin: 0">{{ cur.name }} can no longer sign in</p></sc-if>
+            </div>
+          </div>
+          <div class="pop-f"><button class="btn btn-s" onClick="{{ close }}">Cancel</button><button class="btn btn-p" onClick="{{ close }}" style="margin-left: auto">Save changes</button></div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ inviteOpen }}" hint-placeholder-val="{{ false }}">
+      <div class="pop-bg" onClick="{{ closeInviteBg }}">
+        <div class="pop" role="dialog" aria-modal="true" aria-labelledby="inv-title" style="max-width: 480px">
+          <div class="pop-h"><h2 id="inv-title" class="h1" style="font-size: 22px">Invite someone</h2><button class="pop-x" onClick="{{ closeInvite }}" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div>
+          <div class="pop-b">
+            <label class="lab">Name<input class="fld" placeholder="Full name"></label>
+            <label class="lab">Work email<input class="fld" type="email" placeholder="name@ubani.example"></label>
+            <label class="lab">Role<select class="fld"><option>Sales</option><option>Stock</option><option>Marketing</option><option>Manager</option><option>Owner</option></select></label>
+            <sc-if value="{{ invited }}" hint-placeholder-val="{{ false }}"><p role="status" class="ok-box" style="margin: 0">Invite sent. They set a password and 2-step sign-in</p></sc-if>
+          </div>
+          <div class="pop-f"><button class="btn btn-s" onClick="{{ closeInvite }}">Cancel</button><button class="btn btn-p" onClick="{{ sendInvite }}" style="margin-left: auto">Send invite</button></div>
+        </div>
+      </div>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1160}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = Object.assign({ theme: null }, {"pick": null, "off": {}, "invite": false, "invited": false}); }
+  ean(b) { let s = 0; for (let i = 0; i < 12; i++) s += Number(b[i]) * (i % 2 ? 3 : 1); return b + ((10 - s % 10) % 10); }
+  renderVals() {
+    const S = this.state, set = (o) => this.setState(o);
+    const theme = S.theme ?? this.props.theme ?? 'light';
+    const extra = (() => {
+const P = [['Sir Loai', 'SL', 'Owner', '', 'On', 'Yesterday', 'loai@ubani.example', '+971 5• ••• ••••'], ['Johnwell Rusil', 'JR', 'Owner', '', 'On', 'Now', 'johnwell@ubani.example', '+971 5• ••• ••••'], ['Aisha', 'AI', 'Sales', '', 'On', '10:42', 'aisha@ubani.example', '+971 5• ••• ••••'], ['Sir Tariq', 'ST', 'Stock', '', 'On', 'Fri 16:40', 'tariq@ubani.example', '+971 5• ••• ••••'], ['Marketing', 'MK', 'Marketing', '', 'Not set up', 'Invite sent', 'marketing@ubani.example', '—']];
+const i = S.pick ?? 0, off = S.off || {};
+const c = P[i];
+const shut = () => set({ pick: null });
+return {
+  count: P.length, mfaOn: P.filter((x) => x[4] === 'On').length, pending: P.filter((x) => x[4] !== 'On').length,
+  people: P.map(([name, ini, role, branch, mfa, last, email], k) => ({ name, ini, role, email, last, lastText: mfa === 'On' ? 'Last active · ' + last : 'Invite sent, not accepted yet', mfaLow: mfa === 'On' ? 'on' : 'not set up', mfaClass: 'chip ' + (mfa === 'On' ? 'c-ok' : 'c-warn'), st: off[k] ? 'Login off' : (mfa === 'On' ? 'Active' : 'Invited'), stClass: 'chip ' + (off[k] ? 'c-bad' : (mfa === 'On' ? 'c-ok' : 'c-n')), pick: () => set({ pick: k }) })),
+  cur: { name: c[0], ini: c[1], role: c[2], email: c[6], phone: c[7], mfa: c[4], mfaClass: 'chip ' + (c[4] === 'On' ? 'c-ok' : 'c-warn'), last: c[5] },
+  isOpen: S.pick !== null && S.pick !== undefined, close: shut, closeBg: (e) => { if (e.target === e.currentTarget) shut(); },
+  isOff: !!off[i], toggleLabel: off[i] ? 'Turn login back on' : 'Turn login off',
+  toggle: () => set({ off: { ...off, [i]: !off[i] } }),
+  inviteOpen: !!S.invite, invited: !!S.invited, openInvite: () => set({ invite: true, invited: false }),
+  closeInvite: () => set({ invite: false }), closeInviteBg: (e) => { if (e.target === e.currentTarget) set({ invite: false }); },
+  sendInvite: () => set({ invited: true })
+};
+    })();
+    return Object.assign({ theme, flip: () => this.setState({ theme: theme === 'dark' ? 'light' : 'dark' }) }, extra);
+  }
+}
+</script>
+</body>
+</html>

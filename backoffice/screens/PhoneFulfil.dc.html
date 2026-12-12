@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UBANI · Phone · orders to pack</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/95cf444b3241dd76887fbc7faab8bb1f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Cormorant+Garamond:wght@500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>html,body{margin:0;height:100%;overflow:hidden}.press{cursor:pointer;text-decoration:none;transition:transform 140ms cubic-bezier(.23,1,.32,1),filter 160ms ease}.press:active{transform:scale(.97)}.press:disabled{opacity:.45;cursor:not-allowed;transform:none}@media (hover:hover) and (pointer:fine){.press:hover{filter:brightness(1.05)}}</style>
+</helmet>
+<div class="app" data-theme="{{ theme }}" style="min-height: 0; flex-wrap: nowrap; width: 390px; height: 844px; box-sizing: border-box; background: var(--bg); font-family: Inter, system-ui, sans-serif; color: var(--ink); display: flex; flex-direction: column; overflow: hidden">
+  <header style="background: var(--surface); padding: 20px 20px 16px; display: flex; flex-direction: column; gap: 16px; border-bottom: 1px solid var(--surface-2)">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <span style="display: flex; align-items: center; gap: 8px"><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20px; font-weight: 600; letter-spacing: .18em">UBANI</span><span style="font-size: 10px; font-weight: 600; color: var(--muted)">Business Suite</span></span>
+      <span style="font-size: 12px; color: var(--muted)">Aisha · Sales</span>
+    </div>
+    <h1 style="margin: 0; font-size: 26px; font-weight: 600">{{ title }}</h1>
+    <div role="tablist" aria-label="Order groups" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; background: var(--line-2); border-radius: 12px">
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3"><button class="press" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button></sc-for>
+    </div>
+  </header>
+  <div style="flex: 1; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+    <sc-for list="{{ cards }}" as="c" hint-placeholder-count="4">
+      <a class="press" href="PhoneOrder.dc.html" style="text-decoration: none; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+        <span style="display: flex; justify-content: space-between; gap: 12px"><b class="num" style="font-size: 16px">{{ c.id }} · {{ c.name }}</b><span style="{{ c.chip }}">{{ c.how }}</span></span>
+        <span style="font-size: 14px; color: var(--ink)">{{ c.items }}</span>
+        <span style="display: flex; justify-content: space-between; align-items: center"><span class="num" style="font-size: 12px; color: var(--muted)">{{ c.when }}</span><span style="font-size: 13px; font-weight: 600; color: var(--accent-text)">{{ c.cta }} ›</span></span>
+      </a>
+    </sc-for>
+  </div>
+  <nav aria-label="Phone menu" style="background: var(--surface); border-top: 1px solid var(--surface-2); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 8px 4px 12px">
+    <a href="Main.dc.html" style="min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 600; color: var(--muted); text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"></path></svg>Overview</a>
+    <a href="Pos.dc.html" style="min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 600; color: var(--muted); text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 5v14M7 5v14M11 5v14M15 5v14M19 5v14"></path></svg>POS</a>
+    <a href="PhoneFulfil.dc.html" aria-current="page" style="min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 600; color: var(--accent-text); text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7zM3.3 7 12 12l8.7-5M12 22V12"></path></svg>Fulfil</a>
+    <a href="Customers.dc.html" style="min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 600; color: var(--muted); text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8"></path></svg>CRM</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = Object.assign({ theme: null }, {"tab": "pack"}); }
+  ean(b) { let s = 0; for (let i = 0; i < 12; i++) s += Number(b[i]) * (i % 2 ? 3 : 1); return b + ((10 - s % 10) % 10); }
+  renderVals() {
+    const S = this.state, set = (o) => this.setState(o);
+    const theme = S.theme ?? this.props.theme ?? 'light';
+    const extra = (() => {
+
+    const t = this.state.tab;
+    const all = {
+      pack: [['UB-1043', 'Faisal H.', '1 × 249 The Legacy', 'Pickup', 'Paid Fri 15:48'], ['UB-1044', 'Noura S.', '1 × 054 · gift note', 'Courier', 'Paid Fri 17:02'], ['UB-1045', 'Daniel R.', '3 × 001 The Origin', 'Courier', 'Paid Fri 19:31'], ['UB-1046', 'Hessa M.', '1 × 054, 1 × 249', 'Pickup', 'Paid Fri 22:05'], ['UB-1047', 'Omar K.', '1 × 001 The Origin', 'Courier', 'Paid 07:40'], ['UB-1048', 'Mariam A.', '2 × 249 The Legacy', 'Courier', 'Paid 08:12']],
+      pickup: [['UB-1041', 'Sara B.', '1 × 001 The Origin', 'Pickup', 'Ready since Fri 14:00']],
+      away: [['UB-1039', 'Khalid N.', '2 × 054 The Essence', 'Courier', 'With courier since Thu']]
+    };
+    const cta = { pack: 'Pack', pickup: 'Hand over', away: 'Mark delivered' };
+    const titles = { pack: '6 to pack', pickup: '1 waiting for pickup', away: '1 with the courier' };
+    return {
+      title: titles[t],
+      tabs: [['pack', 'To pack'], ['pickup', 'Pickup'], ['away', 'On the way']].map(([id, l]) => ({ label: l, sel: t === id ? 'true' : 'false', pick: () => this.setState({ tab: id }),
+        style: 'height: 40px; border: 0; border-radius: 8px; font: inherit; font-size: 14px; font-weight: 600; ' + (t === id ? 'background: var(--accent); color: var(--on-accent);' : 'background: transparent; color: var(--ink);') })),
+      cards: all[t].map(([id, name, items, how, when]) => ({ id, name, items, how, when, cta: cta[t],
+        chip: 'flex: none; padding: 3px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; ' + (how === 'Pickup' ? 'background: var(--info-soft); color: var(--info);' : 'background: var(--line-2); color: var(--ink);') }))
+    };
+    })();
+    return Object.assign({ theme, flip: () => this.setState({ theme: theme === 'dark' ? 'light' : 'dark' }) }, extra);
+  }
+}
+</script>
+</body>
+</html>

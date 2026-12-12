@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UBANI · All modules</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/95cf444b3241dd76887fbc7faab8bb1f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="theme-color" content="#1C1917">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Cormorant+Garamond:wght@500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="app" data-theme="{{ theme }}">
+  <div class="shell-nav"><dc-import name="Nav" active="" theme="{{ theme }}" on-theme="{{ flip }}" hint-size="264px,1000px"></dc-import></div>
+  <main class="main">
+    <header class="top">
+      <div class="stack" style="gap: 4px">
+        <span class="crumb">Business suite</span>
+        <h1 class="h1">All 25 modules</h1>
+        <span class="sub">Six categories, one system. Modules marked Later stay visible in the sidebar but disabled until they are built.</span>
+      </div>
+      <div class="seg" role="tablist" aria-label="Phase"><sc-for list="{{ filters }}" as="f" hint-placeholder-count="4"><button role="tab" aria-selected="{{ f.sel }}" onClick="{{ f.pick }}">{{ f.label }} <span class="num" style="opacity: .7">{{ f.n }}</span></button></sc-for></div>
+    </header>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 16px">
+      <sc-for list="{{ cats }}" as="c" hint-placeholder-count="6">
+        <section class="card pad stack" style="gap: 12px">
+          <div class="between"><h2 class="h2">{{ c.name }}</h2><span class="small num">{{ c.count }}</span></div>
+          <sc-for list="{{ c.mods }}" as="m" hint-placeholder-count="4">
+            <a href="{{ m.href }}" class="pick lift" style="text-decoration: none; padding: 12px 16px; gap: 4px">
+              <span class="between" style="width: 100%"><b style="font-size: 14px">{{ m.name }}</b><span class="{{ m.cls }}">{{ m.phase }}</span></span>
+              <span class="small">{{ m.what }}</span>
+            </a>
+          </sc-for>
+          <sc-if value="{{ c.empty }}" hint-placeholder-val="{{ false }}"><span class="small">None in this phase.</span></sc-if>
+        </section>
+      </sc-for>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = Object.assign({ theme: null }, {"f": "all"}); }
+  ean(b) { let s = 0; for (let i = 0; i < 12; i++) s += Number(b[i]) * (i % 2 ? 3 : 1); return b + ((10 - s % 10) % 10); }
+  renderVals() {
+    const S = this.state, set = (o) => this.setState(o);
+    const theme = S.theme ?? this.props.theme ?? 'light';
+    const extra = (() => {
+const L = 'launch', ST = 'stripe', P2 = 'p2';
+const C = [
+  ['1 · Workspace', [['Overview', L, 'Main.dc.html', 'Revenue, orders, expenses, profit, customers, best sellers, stock'], ['Notifications', L, 'Notifications.dc.html', 'Orders, low stock, payments, shipments, system alerts']]],
+  ['2 · Sales & Commerce', [['Point of Sale', L, 'Pos.dc.html', 'SKU entry, checkout, payments, receipts, refunds, exchanges, cash register'], ['Orders', L, 'Orders.dc.html', 'Website and POS orders with payment and fulfilment status, returns'], ['Online store availability', L, 'Availability.dc.html', 'What the website may sell, synced with inventory'], ['Promotions & analytics', ST, 'Promotions.dc.html', 'Read-only results of Stripe promotion codes']]],
+  ['3 · Customers (CRM)', [['Customers', L, 'Customers.dc.html', 'Profiles, history, preferences, lifetime value'], ['Marketing', L, 'Email.dc.html', 'Segments and consent now; automated follow-ups on hold'], ['Leads', P2, 'Modules.dc.html', 'Wholesale buyers, distributors, business opportunities'], ['Loyalty & rewards', P2, 'Modules.dc.html', 'Points, tiers, referrals'], ['Customer support', P2, 'Modules.dc.html', 'Inquiries, complaints, tickets']]],
+  ['4 · Operations (ERP)', [['Products', L, 'Product.dc.html', 'SKUs, barcodes, sizes, prices, costs, testers, gift sets'], ['Inventory', L, 'Inventory.dc.html', 'On hand, reserved, damaged, batches, movements, reorder levels'], ['Fulfilment', L, 'Fulfil.dc.html', 'Pack and check, courier and pickup, tracking'], ['Warehouses', P2, 'Modules.dc.html', 'More locations and stock transfers'], ['Suppliers', P2, 'Modules.dc.html', 'Supplier details, costs, payment terms'], ['Purchase orders', P2, 'Modules.dc.html', 'Ordering stock and receiving it against the order']]],
+  ['5 · Finance & Analytics', [['Finance', L, 'Money.dc.html', 'Profit and loss from real transactions, estimated vs reconciled'], ['Reports', L, 'Reports.dc.html', 'Sales, customers, stock, finance, staff, promotions, operations'], ['Invoices', P2, 'Modules.dc.html', 'Full sales and supplier invoices, credit notes']]],
+  ['6 · Administration', [['Team management', L, 'Team.dc.html', 'Accounts, roles, status'], ['Roles & permissions', L, 'Roles.dc.html', 'Access by module and action, checked on the server'], ['Audit logs', L, 'Audit.dc.html', 'Sign-ins, prices, stock, refunds, permissions'], ['Integrations', L, 'Integrations.dc.html', 'Firebase, Stripe, website, courier, messaging'], ['Settings', L, 'Settings.dc.html', 'Business, tax, notifications']]]
+];
+const PH = { launch: ['Launch', 'chip c-ok'], stripe: ['When Stripe is live', 'chip c-warn'], p2: ['Later', 'chip c-n'] };
+const all = C.flatMap((c) => c[1]);
+const f = S.f;
+return {
+  filters: [['all', 'All'], ['launch', 'Launch'], ['stripe', 'Needs Stripe'], ['p2', 'Later']].map(([id, l]) => ({ label: l, sel: f === id ? 'true' : 'false', pick: () => set({ f: id }), n: all.filter((m) => id === 'all' || m[1] === id).length })),
+  cats: C.map(([name, mods]) => { const v = mods.filter((m) => f === 'all' || m[1] === f).slice().sort((a, b) => (a[1] === 'p2' ? 1 : 0) - (b[1] === 'p2' ? 1 : 0)); return { name, count: v.length + ' of ' + mods.length, empty: v.length === 0, mods: v.map(([n, p, href, what]) => ({ name: n, phase: PH[p][0], cls: PH[p][1], href, what })) }; })
+};
+    })();
+    return Object.assign({ theme, flip: () => this.setState({ theme: theme === 'dark' ? 'light' : 'dark' }) }, extra);
+  }
+}
+</script>
+</body>
+</html>

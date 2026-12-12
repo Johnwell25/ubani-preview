@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UBANI · Integrations</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/95cf444b3241dd76887fbc7faab8bb1f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="theme-color" content="#1C1917">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Cormorant+Garamond:wght@500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="app" data-theme="{{ theme }}">
+  <div class="shell-nav"><dc-import name="Nav" active="integrations" theme="{{ theme }}" on-theme="{{ flip }}" hint-size="264px,1000px"></dc-import></div>
+  <main class="main">
+    <header class="top">
+      <div class="stack" style="gap: 4px">
+        <span class="crumb">Administration</span>
+        <h1 class="h1">Integrations</h1>
+      </div>
+    </header>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px">
+      <sc-for list="{{ cards }}" as="c" hint-placeholder-count="8">
+        <section class="card pad stack icard" style="gap: 12px">
+          <div class="between"><h2 class="h2">{{ c.name }}</h2><span class="{{ c.cls }}">{{ c.status }}</span></div>
+          <span class="sub">{{ c.what }}</span>
+          <span class="small">{{ c.sync }}</span>
+          <button class="btn btn-s btn-sm" onClick="{{ c.open }}" aria-pressed="{{ c.sel }}" style="align-self: flex-start; margin-top: auto">{{ c.cta }}</button>
+        </section>
+      </sc-for>
+    </div>
+
+    <section class="card pad stack" style="gap: 12px">
+      <div class="between"><h2 class="h2">{{ d.name }} · details</h2><span class="{{ d.cls }}">{{ d.status }}</span></div>
+      <sc-for list="{{ d.lines }}" as="l" hint-placeholder-count="4"><div class="between" style="min-height: 36px; border-bottom: 1px solid var(--line-2)"><span>{{ l.k }}</span><span class="small" style="text-align: right">{{ l.v }}</span></div></sc-for>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = Object.assign({ theme: null }, {"open": "stripe"}); }
+  ean(b) { let s = 0; for (let i = 0; i < 12; i++) s += Number(b[i]) * (i % 2 ? 3 : 1); return b + ((10 - s % 10) % 10); }
+  renderVals() {
+    const S = this.state, set = (o) => this.setState(o);
+    const theme = S.theme ?? this.props.theme ?? 'light';
+    const extra = (() => {
+const C = {
+  firebase: ['Firebase', 'c-ok', 'Connected', 'Database, staff sign-in, server functions and hosting for both sites.', 'Doha region · daily backups on', 'View', [['Firestore', 'Orders, stock, customers, logs'], ['Authentication', 'Staff only, 2-step on'], ['Cloud Functions', 'All writes go through these'], ['Hosting', 'Website and back office, separate sites']]],
+  website: ['UBANI website', 'c-ok', 'Connected', 'Reads prices and availability, sends orders and email sign-ups. Its pages and photos live on GitHub.', 'Last sync 2 min ago', 'View', [['Availability', 'Updates within a minute'], ['Orders', 'Created by checkout'], ['Content', 'GitHub, developer-managed'], ['Domain', 'GoDaddy → Firebase Hosting']]],
+  stripe: ['Stripe', 'c-warn', 'Waiting for keys', 'Card checkout, refunds, payouts, fees, and promotion codes for the Promotions page.', 'Needs UBANI’s live account', 'Connect', [['Payments', 'Checkout session completed, payment failed'], ['Refunds', 'Full and partial refunds update the order'], ['Promotion codes', 'Synced on change and checked nightly'], ['Safety', 'Signature checked; each event handled once']]],
+  bnpl: ['Tabby and Tamara', 'c-n', 'Later', 'Pay in 4, added after Stripe is live and approved.', 'Not started', 'View', [['Status', 'Not started'], ['Needs', 'Approval and merchant keys']]],
+  courier: ['Courier', 'c-n', 'Manual', 'Tracking numbers are typed in at hand-over for now.', 'Partner API can be added later', 'View', [['Today', 'Tracking typed by staff'], ['Later', 'Labels and tracking from the courier']]],
+  whatsapp: ['WhatsApp Business', 'c-warn', 'On hold', 'Order updates and follow-ups, only to customers who agreed.', 'Needs an approved sender and templates', 'View', [['Status', 'Built, switched off'], ['Needs', 'Approved sender, message templates']]],
+  email: ['Email sender', 'c-warn', 'On hold', 'Order and follow-up emails from the UBANI domain.', 'Needs a verified sender', 'View', [['Status', 'Staff alerts work; customer emails off'], ['Needs', 'Verified domain sender']]],
+  zoho: ['Zoho Books', 'c-n', 'Later', 'Accounting export of sales, VAT and expenses.', 'CSV exports work today', 'View', [['Today', 'CSV from Reports'], ['Later', 'Direct sync']]]
+};
+const keys = Object.keys(C), cur = C[S.open];
+return {
+  cards: keys.map((k) => ({ name: C[k][0], cls: 'chip ' + C[k][1], status: C[k][2], what: C[k][3], sync: C[k][4], cta: C[k][5], sel: k === S.open ? 'true' : 'false', open: () => set({ open: k }) })),
+  d: { name: cur[0], cls: 'chip ' + cur[1], status: cur[2], lines: cur[6].map(([k, v]) => ({ k, v })) }
+};
+    })();
+    return Object.assign({ theme, flip: () => this.setState({ theme: theme === 'dark' ? 'light' : 'dark' }) }, extra);
+  }
+}
+</script>
+</body>
+</html>

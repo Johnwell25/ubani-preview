@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UBANI · Returns and store credit</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/95cf444b3241dd76887fbc7faab8bb1f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="theme-color" content="#1C1917">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Cormorant+Garamond:wght@500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="app" data-theme="{{ theme }}">
+  <div class="shell-nav"><dc-import name="Nav" active="orders" theme="{{ theme }}" on-theme="{{ flip }}" hint-size="264px,1000px"></dc-import></div>
+  <main class="main">
+    <header class="top">
+      <div class="stack" style="gap: 4px">
+        <span class="crumb">Sales &amp; Commerce · Orders</span>
+        <h1 class="h1">Returns &amp; store credit</h1>
+      </div>
+      <a class="btn btn-s" href="Orders.dc.html">Back to orders</a>
+    </header>
+
+    <div class="split">
+      <section class="card pad stack" aria-label="New return" style="flex: 3 1 520px; min-width: 0; gap: 20px">
+        <h2 class="h2">New return</h2>
+        <div class="stack" style="gap: 12px">
+          <span class="crumb">Step 1 · Which bottle</span>
+          <div class="pick" aria-pressed="true" style="flex-direction: row; align-items: center; gap: 12px">
+            <span class="serif" style="font-size: 30px; line-height: 1; color: var(--accent-text)">249</span>
+            <span class="stack" style="flex: 1; gap: 2px"><b>The Legacy · order UB-1036</b><span class="small num">Reem J. · bought 10 Dec · UB-249-EDP · batch 249-B02 · AED 299</span></span>
+            <button class="btn btn-s btn-sm">Change</button>
+          </div>
+        </div>
+        <div class="stack" style="gap: 12px">
+          <span class="crumb">Step 2 · Hold it up to the light</span>
+          <p style="margin: 0; font-size: 17px; font-weight: 600">Is the perfume still above the first line?</p>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+            <button class="opt" aria-pressed="{{ yesOn }}" onClick="{{ pickYes }}" style="height: 56px">Yes, above the line</button>
+            <button class="opt" aria-pressed="{{ noOn }}" onClick="{{ pickNo }}" style="height: 56px">No, below the line</button>
+          </div>
+        </div>
+        <sc-if value="{{ isYes }}" hint-placeholder-val="{{ true }}">
+          <div class="stack" style="gap: 16px">
+            <span class="crumb">Step 3 · Store credit</span>
+            <div class="between" style="padding: 16px; border-radius: 12px; background: var(--accent-soft)">
+              <span class="stack" style="gap: 4px"><b>Full credit to Reem J.</b><span class="small">Saved on her phone number. Use at the counter, or online with code RJ-4K7Q.</span></span>
+              <span class="num" style="font-size: 30px; font-weight: 600; color: var(--accent-text)">AED 299</span>
+            </div>
+            <span class="h3">The returned bottle goes to</span>
+            <div class="row" style="flex-wrap: wrap"><sc-for list="{{ dests }}" as="d" hint-placeholder-count="2"><button class="opt" aria-pressed="{{ d.on }}" onClick="{{ d.pick }}">{{ d.label }}</button></sc-for></div>
+            <button class="btn btn-p btn-lg" onClick="{{ confirm }}">Give AED 299 store credit</button>
+            <sc-if value="{{ saved }}" hint-placeholder-val="{{ false }}"><p role="status" class="ok-box" style="margin: 0">Return R-013 saved. Order, inventory, her customer profile and finance are updated.</p></sc-if>
+          </div>
+        </sc-if>
+        <sc-if value="{{ isNo }}" hint-placeholder-val="{{ false }}">
+          <div class="warn-box stack" style="gap: 8px; font-weight: 500">
+            <b>This bottle can’t be returned under the rule</b>
+            <button class="btn btn-s" style="align-self: flex-start">Ask a Manager to approve</button>
+          </div>
+        </sc-if>
+      </section>
+
+      <div class="stack" style="flex: 2 1 360px; min-width: 0; gap: 20px">
+        <section class="kpis" style="grid-template-columns: repeat(2, minmax(0, 1fr))">
+          <div class="card kpi"><span class="kpi-l">Credit not yet used</span><span class="kpi-v">AED 1,196</span><span class="kpi-s">4 customers</span></div>
+          <div class="card kpi"><span class="kpi-l">Returns this month</span><span class="kpi-v">5</span><span class="kpi-s">4% of bottles sold</span></div>
+        </section>
+        <section class="card" style="overflow: hidden">
+          <h2 class="h2 pad" style="padding-bottom: 12px">Recent returns</h2>
+          <div class="tbox"><table class="t" style="min-width: 380px">
+            <thead><tr><th scope="col" style="width: 18%">Return</th><th scope="col" style="width: 30%">Customer</th><th scope="col" style="width: 20%">SKU</th><th scope="col" class="r" style="width: 32%">Credit</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" class="num" data-label="Return">R-012</th><td data-label="Customer">Mariam A.</td><td class="num" data-label="SKU">UB-054</td><td class="r" data-label="Credit"><span class="chip c-acc">AED 299 · unused</span></td></tr>
+              <tr><th scope="row" class="num" data-label="Return">R-011</th><td data-label="Customer">Salem B.</td><td class="num" data-label="SKU">UB-001</td><td class="r" data-label="Credit"><span class="chip c-n">AED 299 · used</span></td></tr>
+              <tr><th scope="row" class="num" data-label="Return">R-010</th><td data-label="Customer">Aya F.</td><td class="num" data-label="SKU">UB-249</td><td class="r" data-label="Credit"><span class="chip c-acc">AED 299 · unused</span></td></tr>
+              <tr><th scope="row" class="num" data-label="Return">R-009</th><td data-label="Customer">Lina K.</td><td class="num" data-label="SKU">UB-054</td><td class="r" data-label="Credit"><span class="chip c-bad">Not eligible</span></td></tr>
+            </tbody>
+          </table></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1160}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = Object.assign({ theme: null }, {"ans": "yes", "dest": "tester", "saved": false}); }
+  ean(b) { let s = 0; for (let i = 0; i < 12; i++) s += Number(b[i]) * (i % 2 ? 3 : 1); return b + ((10 - s % 10) % 10); }
+  renderVals() {
+    const S = this.state, set = (o) => this.setState(o);
+    const theme = S.theme ?? this.props.theme ?? 'light';
+    const extra = (() => {
+return {
+  isYes: S.ans === 'yes', isNo: S.ans === 'no', yesOn: S.ans === 'yes' ? 'true' : 'false', noOn: S.ans === 'no' ? 'true' : 'false',
+  pickYes: () => set({ ans: 'yes', saved: false }), pickNo: () => set({ ans: 'no', saved: false }),
+  dests: [['tester', 'Boutique tester'], ['damaged', 'Write off as damaged']].map(([id, l]) => ({ label: l, on: S.dest === id ? 'true' : 'false', pick: () => set({ dest: id }) })),
+  confirm: () => set({ saved: true }), saved: S.saved
+};
+    })();
+    return Object.assign({ theme, flip: () => this.setState({ theme: theme === 'dark' ? 'light' : 'dark' }) }, extra);
+  }
+}
+</script>
+</body>
+</html>

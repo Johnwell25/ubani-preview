@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UBANI · Online store availability</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/95cf444b3241dd76887fbc7faab8bb1f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="theme-color" content="#1C1917">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Cormorant+Garamond:wght@500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="app" data-theme="{{ theme }}">
+  <div class="shell-nav"><dc-import name="Nav" active="availability" theme="{{ theme }}" on-theme="{{ flip }}" hint-size="264px,1000px"></dc-import></div>
+  <main class="main">
+    <header class="top">
+      <div class="stack" style="gap: 4px">
+        <span class="crumb">Sales &amp; Commerce</span>
+        <h1 class="h1">Online store availability</h1>
+      </div>
+      <span class="chip c-ok num">Website in sync · 2 min ago</span>
+    </header>
+
+
+    <section class="card" style="overflow: hidden">
+      <div class="tbox"><table class="t" style="min-width: 820px">
+        <thead><tr><th scope="col" style="width: 22%">Product</th><th scope="col" class="r" style="width: 10%">On hand</th><th scope="col" class="r" style="width: 10%">Reserved</th><th scope="col" class="r" style="width: 12%">Can sell online</th><th scope="col" style="width: 16%">Website shows</th><th scope="col" style="width: 30%">Setting</th></tr></thead>
+        <tbody>
+          <sc-for list="{{ rows }}" as="r" hint-placeholder-count="3">
+            <tr>
+              <th scope="row" data-label="Product"><span class="serif" style="font-size: 22px; color: var(--accent-text)">{{ r.code }}</span> {{ r.name }}<br><span class="small num">{{ r.sku }}</span></th>
+              <td class="r num" data-label="On hand">{{ r.onHand }}</td>
+              <td class="r num" data-label="Reserved">{{ r.reserved }}</td>
+              <td class="r num" style="font-weight: 600" data-label="Can sell online">{{ r.sellable }}</td>
+              <td data-label="Website shows"><span class="{{ r.showClass }}">{{ r.show }}</span></td>
+              <td data-label="Setting"><div class="seg seg-sm" role="radiogroup" aria-label="{{ r.aria }}" style="display: inline-flex; flex-wrap: nowrap"><sc-for list="{{ r.opts }}" as="o" hint-placeholder-count="3"><button role="radio" aria-checked="{{ o.on }}" aria-selected="{{ o.on }}" onClick="{{ o.pick }}">{{ o.label }}</button></sc-for></div></td>
+            </tr>
+          </sc-for>
+        </tbody>
+      </table></div>
+    </section>
+    <sc-if value="{{ hasSaved }}" hint-placeholder-val="{{ false }}"><p role="status" class="ok-box" style="margin: 0">{{ saved }}</p></sc-if>
+
+    <div class="split">
+      <section class="card pad stack" style="flex: 1 1 340px; min-width: 0">
+        <h2 class="h2">Recent changes</h2>
+        <div class="row num" style="font-size: 13px; align-items: flex-start"><span class="small" style="width: 70px; flex: none">Fri 16:40</span><span>249 back to automatic after batch 249-B03 arrived · Sir Tariq</span></div>
+        <div class="row num" style="font-size: 13px; align-items: flex-start"><span class="small" style="width: 70px; flex: none">Thu 10:15</span><span>054 switched to Few left automatically (19 to sell)</span></div>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = Object.assign({ theme: null }, {"mode": {"001": "auto", "054": "auto", "249": "auto"}, "saved": ""}); }
+  ean(b) { let s = 0; for (let i = 0; i < 12; i++) s += Number(b[i]) * (i % 2 ? 3 : 1); return b + ((10 - s % 10) % 10); }
+  renderVals() {
+    const S = this.state, set = (o) => this.setState(o);
+    const theme = S.theme ?? this.props.theme ?? 'light';
+    const extra = (() => {
+const P = [['001', 'The Origin', 64, 0], ['054', 'The Essence', 18, 1], ['249', 'The Legacy', 41, 2]];
+const M = S.mode;
+const optsDef = [['auto', 'Automatic'], ['hide', 'Hide'], ['out', 'Sold out']];
+return {
+  rows: P.map(([c, n, on, res]) => {
+    const sell = on - res, m = M[c];
+    const show = m === 'hide' ? ['Not shown', 'c-bad'] : m === 'out' || sell <= 0 ? ['Sold out', 'c-n'] : sell <= 20 ? ['Few left', 'c-warn'] : ['In stock', 'c-ok'];
+    return { code: c, name: n, sku: 'UB-' + c + '-EDP', onHand: on, reserved: res, sellable: m === 'auto' ? sell : 0, show: show[0], showClass: 'chip ' + show[1], aria: 'Website setting for ' + c,
+      opts: optsDef.map(([id, l]) => ({ label: l, on: m === id ? 'true' : 'false', pick: () => set({ mode: { ...M, [c]: id }, saved: c + ' ' + n + ': ' + l.toLowerCase() + '. The website updates within a minute; logged as you.' }) })) };
+  }),
+  hasSaved: !!S.saved, saved: S.saved
+};
+    })();
+    return Object.assign({ theme, flip: () => this.setState({ theme: theme === 'dark' ? 'light' : 'dark' }) }, extra);
+  }
+}
+</script>
+</body>
+</html>

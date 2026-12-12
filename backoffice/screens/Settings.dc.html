@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UBANI · Settings</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/95cf444b3241dd76887fbc7faab8bb1f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="theme-color" content="#1C1917">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Cormorant+Garamond:wght@500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="app" data-theme="{{ theme }}">
+  <div class="shell-nav"><dc-import name="Nav" active="settings" theme="{{ theme }}" on-theme="{{ flip }}" hint-size="264px,1000px"></dc-import></div>
+  <main class="main">
+    <header class="top">
+      <div class="stack" style="gap: 4px">
+        <span class="crumb">Administration</span>
+        <h1 class="h1">Settings</h1>
+      </div>
+    </header>
+
+    <div class="split">
+      <div class="stack" style="flex: 3 1 520px; min-width: 0; gap: 20px">
+        <section class="card pad stack">
+          <h2 class="h2">Business</h2>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+            <label class="lab">Trading name<input class="fld" value="UBANI"></label>
+            <label class="lab">Currency<select class="fld"><option>AED, UAE dirham</option></select></label>
+            <label class="lab">Time zone<select class="fld"><option>Asia/Dubai (UTC+4)</option></select></label>
+            <label class="lab">Order numbers<input class="fld num" value="Website UB-#### · POS C-####"></label>
+          </div>
+        </section>
+        <section class="card pad stack">
+          <div class="between"><h2 class="h2">Tax and invoices</h2><span class="chip c-warn">To verify</span></div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+            <label class="lab">VAT rate<input class="fld num" value="5%, included in prices"></label>
+            <label class="lab">TRN on receipts<input class="fld num" value="" placeholder="From the VAT certificate"></label>
+          </div>
+        </section>
+        <section class="card pad stack">
+          <h2 class="h2">SKU and barcodes</h2>
+          <div class="between"><span class="sub">SKU pattern</span><b class="num">UB-[product]-[type]</b></div>
+          <div class="between"><span class="sub">Barcode</span><b>EAN-13</b></div>
+          <div class="between"><span class="sub">GS1 company prefix</span><b>Not registered yet</b></div>
+        </section>
+      </div>
+
+      <aside class="stack" style="flex: 2 1 340px; min-width: 0; gap: 20px">
+        <section class="card pad stack">
+          <h2 class="h2">Staff alerts</h2>
+          <label class="check"><input type="checkbox" checked="{{ a1 }}" onChange="{{ t1 }}">Low stock</label>
+          <label class="check"><input type="checkbox" checked="{{ a2 }}" onChange="{{ t2 }}">Nightly summary at 22:30</label>
+          <label class="check"><input type="checkbox" checked="{{ a3 }}" onChange="{{ t3 }}">Orders not packed after 24 h</label>
+        </section>
+        <section class="card pad stack" style="border-color: var(--warn)">
+          <div class="between"><h2 class="h2">Customer notifications</h2><span class="chip c-warn">On hold</span></div>
+          <sc-for list="{{ events }}" as="e" hint-placeholder-count="5">
+            <div class="between" style="min-height: 40px; border-bottom: 1px solid var(--line-2)">
+              <span style="font-size: 14px">{{ e.label }}</span>
+              <button role="switch" aria-checked="false" aria-label="{{ e.aria }}" onClick="{{ tryOn }}" style="width: 44px; height: 26px; box-sizing: border-box; border-radius: 13px; border: 1px solid var(--line); background: var(--line-2); padding: 3px; display: flex; cursor: pointer"><span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 8px; background: var(--muted); opacity: .6"></span></button>
+            </div>
+          </sc-for>
+          <sc-if value="{{ warned }}" hint-placeholder-val="{{ false }}"><p role="status" class="warn-box" style="margin: 0">On hold for now</p></sc-if>
+        </section>
+      </aside>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1160}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = Object.assign({ theme: null }, {"warned": false, "a1": true, "a2": true, "a3": true}); }
+  ean(b) { let s = 0; for (let i = 0; i < 12; i++) s += Number(b[i]) * (i % 2 ? 3 : 1); return b + ((10 - s % 10) % 10); }
+  renderVals() {
+    const S = this.state, set = (o) => this.setState(o);
+    const theme = S.theme ?? this.props.theme ?? 'light';
+    const extra = (() => {
+return {
+  events: ['Order confirmed', 'Packed', 'With courier, with tracking', 'Ready for pickup', 'Delivered or collected'].map((l) => ({ label: l, aria: 'Customer update when: ' + l })),
+  tryOn: () => set({ warned: true }), warned: S.warned, a1: S.a1, a2: S.a2, a3: S.a3,
+  t1: () => set({ a1: !S.a1 }), t2: () => set({ a2: !S.a2 }), t3: () => set({ a3: !S.a3 })
+};
+    })();
+    return Object.assign({ theme, flip: () => this.setState({ theme: theme === 'dark' ? 'light' : 'dark' }) }, extra);
+  }
+}
+</script>
+</body>
+</html>

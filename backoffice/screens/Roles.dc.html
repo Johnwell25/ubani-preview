@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UBANI · Roles and permissions</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/95cf444b3241dd76887fbc7faab8bb1f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="theme-color" content="#1C1917">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Cormorant+Garamond:wght@500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="app" data-theme="{{ theme }}">
+  <div class="shell-nav"><dc-import name="Nav" active="roles" theme="{{ theme }}" on-theme="{{ flip }}" hint-size="264px,1000px"></dc-import></div>
+  <main class="main">
+    <header class="top">
+      <div class="stack" style="gap: 4px">
+        <span class="crumb">Administration</span>
+        <h1 class="h1">Roles &amp; permissions</h1>
+      </div>
+      <div class="seg" role="tablist" aria-label="Role"><sc-for list="{{ roles }}" as="r" hint-placeholder-count="5"><button role="tab" aria-selected="{{ r.sel }}" onClick="{{ r.pick }}">{{ r.label }}</button></sc-for></div>
+    </header>
+    <p class="sub" style="margin: 0">{{ roleText }}</p>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+      <sc-for list="{{ cats }}" as="c" hint-placeholder-count="6">
+        <section class="card pad stack" style="gap: 8px">
+          <h2 class="h2">{{ c.name }}</h2>
+          <sc-for list="{{ c.mods }}" as="m" hint-placeholder-count="4">
+            <div class="between" style="min-height: 36px; border-bottom: 1px solid var(--line-2)"><span style="{{ m.nameStyle }}">{{ m.name }}</span><span class="{{ m.cls }}">{{ m.level }}</span></div>
+          </sc-for>
+        </section>
+      </sc-for>
+    </div>
+
+    <section class="card" style="overflow: hidden">
+      <div class="pad stack" style="gap: 2px; padding-bottom: 12px"><h2 class="h2">Sensitive actions</h2></div>
+      <div class="tbox"><table class="t" style="min-width: 760px">
+        <thead><tr><th scope="col" style="width: 35%">Action</th><th scope="col" style="width: 13%">Owner</th><th scope="col" style="width: 13%">Manager</th><th scope="col" style="width: 13%">Sales</th><th scope="col" style="width: 13%">Stock</th><th scope="col" style="width: 13%">Marketing</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" data-label="Action">In-store discount</th><td data-label="Owner">Any</td><td data-label="Manager">Up to 20%</td><td data-label="Sales">Up to 15%</td><td data-label="Stock">—</td><td data-label="Marketing">—</td></tr>
+          <tr><th scope="row" data-label="Action">Refund to card or cash</th><td data-label="Owner">Yes</td><td data-label="Manager">Yes</td><td data-label="Sales">Asks Manager</td><td data-label="Stock">—</td><td data-label="Marketing">—</td></tr>
+          <tr><th scope="row" data-label="Action">Store credit below the line</th><td data-label="Owner">Yes</td><td data-label="Manager">Yes</td><td data-label="Sales">—</td><td data-label="Stock">—</td><td data-label="Marketing">—</td></tr>
+          <tr><th scope="row" data-label="Action">Change a price</th><td data-label="Owner">Yes</td><td data-label="Manager">Yes</td><td data-label="Sales">—</td><td data-label="Stock">—</td><td data-label="Marketing">—</td></tr>
+          <tr><th scope="row" data-label="Action">See product cost and profit</th><td data-label="Owner">Yes</td><td data-label="Manager">Yes</td><td data-label="Sales">—</td><td data-label="Stock">—</td><td data-label="Marketing">—</td></tr>
+          <tr><th scope="row" data-label="Action">Adjust stock</th><td data-label="Owner">Yes</td><td data-label="Manager">Yes</td><td data-label="Sales">—</td><td data-label="Stock">Yes</td><td data-label="Marketing">—</td></tr>
+          <tr><th scope="row" data-label="Action">Export customer list</th><td data-label="Owner">Yes</td><td data-label="Manager">Yes</td><td data-label="Sales">—</td><td data-label="Stock">—</td><td data-label="Marketing">Opted-in only</td></tr>
+          <tr><th scope="row" data-label="Action">Change roles and integrations</th><td data-label="Owner">Yes</td><td data-label="Manager">—</td><td data-label="Sales">—</td><td data-label="Stock">—</td><td data-label="Marketing">—</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="card" style="overflow: hidden">
+      <div class="toolbar pad" style="padding-bottom: 12px"><h2 class="h2">Who gets notified</h2><a class="btn btn-sm btn-s" href="Settings.dc.html">Change in Settings</a></div>
+      <div class="tbox"><table class="t">
+        <thead><tr><th scope="col" style="width: 55%">Alert</th><th scope="col">Sent to</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" data-label="Alert">New paid order</th><td data-label="Sent to">Sales, Manager</td></tr>
+          <tr><th scope="row" data-label="Alert">Low stock</th><td data-label="Sent to">Stock, Owner</td></tr>
+          <tr><th scope="row" data-label="Alert">Payment confirmed or failed</th><td data-label="Sent to">Manager, Owner</td></tr>
+          <tr><th scope="row" data-label="Alert">Order waiting over 24 h</th><td data-label="Sent to">Manager</td></tr>
+          <tr><th scope="row" data-label="Alert">Refund or credit given</th><td data-label="Sent to">Owner</td></tr>
+          <tr><th scope="row" data-label="Alert">Sign-in from a new device</th><td data-label="Sent to">That person, Owner</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = Object.assign({ theme: null }, {"role": "Sales"}); }
+  ean(b) { let s = 0; for (let i = 0; i < 12; i++) s += Number(b[i]) * (i % 2 ? 3 : 1); return b + ((10 - s % 10) % 10); }
+  renderVals() {
+    const S = this.state, set = (o) => this.setState(o);
+    const theme = S.theme ?? this.props.theme ?? 'light';
+    const extra = (() => {
+const C = [
+  ['Workspace', [['Overview', 'FFFFF'], ['Notifications', 'FFFFF']]],
+  ['Sales & Commerce', [['Point of Sale', 'FFF--'], ['Orders', 'FFF--'], ['Online store availability', 'FF-F-'], ['Promotions', 'FF--V']]],
+  ['Customers (CRM)', [['Customers', 'FFF-P'], ['Leads', 'FF--F', 1], ['Marketing', 'FF--F'], ['Loyalty & rewards', 'FF--F', 1], ['Customer support', 'FFF--', 1]]],
+  ['Operations (ERP)', [['Products', 'FF-F-'], ['Inventory', 'FF-F-'], ['Warehouses', 'FF-F-', 1], ['Suppliers', 'FF-F-', 1], ['Purchase orders', 'FF-F-', 1], ['Fulfilment', 'FFFF-']]],
+  ['Finance & Analytics', [['Finance', 'FF---'], ['Invoices', 'FF---', 1], ['Reports', 'FF--P']]],
+  ['Administration', [['Team management', 'F----'], ['Roles & permissions', 'F----'], ['Audit logs', 'FV---'], ['Integrations', 'F----'], ['Settings', 'F----']]]
+];
+const roles = ['Owner', 'Manager', 'Sales', 'Stock', 'Marketing'];
+const T = { Owner: 'Everything, including team, roles, integrations and settings.', Manager: 'Runs the business day to day: sales, operations, finance. No team, roles or settings.', Sales: 'Boutique staff: POS, orders, fulfilment and customers. No costs, finance or settings.', Stock: 'Products, inventory, availability and packing. No prices, money or customer details.', Marketing: 'Marketing and promotions results; customer names for groups. No orders, money or stock.' };
+const idx = roles.indexOf(S.role);
+const LV = { F: ['Full', 'chip plain c-acc'], V: ['View', 'chip plain c-info'], P: ['Part', 'chip plain c-warn'], '-': ['No access', 'chip plain c-n'] };
+return {
+  roles: roles.map((r) => ({ label: r, sel: r === S.role ? 'true' : 'false', pick: () => set({ role: r }) })),
+  roleText: S.role + ': ' + T[S.role],
+  cats: C.map(([name, mods]) => ({ name, mods: mods.slice().sort((a, b) => (a[2] ? 1 : 0) - (b[2] ? 1 : 0)).map(([n, code, soon]) => { const l = LV[code[idx]]; return { name: n + (soon ? ' · later' : ''), level: l[0], cls: l[1], nameStyle: 'font-size: 14px;' + (code[idx] === '-' ? ' color: var(--muted);' : '') }; }) }))
+};
+    })();
+    return Object.assign({ theme, flip: () => this.setState({ theme: theme === 'dark' ? 'light' : 'dark' }) }, extra);
+  }
+}
+</script>
+</body>
+</html>

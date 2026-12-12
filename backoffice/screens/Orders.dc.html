@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UBANI · Orders</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/95cf444b3241dd76887fbc7faab8bb1f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="theme-color" content="#1C1917">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Cormorant+Garamond:wght@500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="app" data-theme="{{ theme }}">
+  <div class="shell-nav"><dc-import name="Nav" active="orders" theme="{{ theme }}" on-theme="{{ flip }}" hint-size="264px,1000px"></dc-import></div>
+  <main class="main">
+    <header class="top">
+      <div class="stack" style="gap: 4px">
+        <span class="crumb">Sales &amp; Commerce</span>
+        <h1 class="h1">Orders</h1>
+      </div>
+      <div class="row" style="flex-wrap: wrap"><button class="btn btn-s">Export CSV</button><a class="btn btn-p" href="Pos.dc.html">New POS sale</a></div>
+    </header>
+
+    <div class="between">
+      <div class="seg" role="tablist" aria-label="Channel"><sc-for list="{{ chans }}" as="c" hint-placeholder-count="4"><button role="tab" aria-selected="{{ c.sel }}" onClick="{{ c.pick }}">{{ c.label }} <span class="num" style="opacity: .7">{{ c.n }}</span></button></sc-for></div>
+      <label style="position: relative; display: flex; align-items: center; flex: 0 1 320px"><span class="sr">Search orders</span><input class="fld" type="search" enterkeyhint="search" placeholder="Order no., name, phone, SKU"></label>
+    </div>
+
+    <section class="card" aria-label="Orders" style="overflow: hidden">
+      <div class="tbox"><table class="t">
+        <thead><tr><th scope="col" style="width: 14%">Order</th><th scope="col" style="width: 22%">Customer</th><th scope="col" style="width: 12%">Channel</th><th scope="col" style="width: 18%">Payment</th><th scope="col" style="width: 18%">Fulfilment</th><th scope="col" class="r" style="width: 16%">Total</th></tr></thead>
+        <tbody>
+          <sc-for list="{{ rows }}" as="o" hint-placeholder-count="9">
+            <tr class="tap" onClick="{{ o.pick }}">
+              <th scope="row" class="num" data-label="Order"><button onClick="{{ o.pick }}" class="linkbtn">{{ o.id }}</button></th>
+              <td data-label="Customer">{{ o.name }}<br><span class="small num">{{ o.when }}</span></td>
+              <td class="m-hide" data-label="Channel">{{ o.ch }}</td>
+              <td data-label="Payment"><span class="{{ o.payClass }}">{{ o.pay }}</span></td>
+              <td data-label="Fulfilment"><span class="{{ o.fulClass }}">{{ o.ful }}</span></td>
+              <td class="r num" style="font-weight: 600" data-label="Total">{{ o.total }}</td>
+            </tr>
+          </sc-for>
+        </tbody>
+      </table></div>
+    </section>
+
+    <sc-if value="{{ isOpen }}" hint-placeholder-val="{{ false }}">
+      <div class="pop-bg" onClick="{{ closeBg }}">
+        <div class="pop" role="dialog" aria-modal="true" aria-labelledby="ord-title">
+          <div class="pop-h">
+            <div class="stack" style="gap: 8px">
+              <div class="stack" style="gap: 2px"><h2 id="ord-title" class="h1 num" style="font-size: 22px">{{ d.id }}</h2><span class="small">{{ d.meta }}</span></div>
+              <div class="row" style="gap: 8px; flex-wrap: wrap"><span class="{{ d.payClass }}">{{ d.pay }}</span><span class="{{ d.fulClass }}">{{ d.ful }}</span></div>
+            </div>
+            <button class="pop-x" onClick="{{ close }}" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+          </div>
+          <div class="pop-b">
+            <div class="pop-sec">
+              <span class="lab-t">Products</span>
+              <div class="lines">
+                <sc-for list="{{ d.lines }}" as="l" hint-placeholder-count="1">
+                  <div><span class="stack" style="gap: 2px; min-width: 0"><b>{{ l.text }}</b><span class="small num">{{ l.sku }} · batch {{ l.batch }}</span></span><span class="num" style="font-weight: 600; white-space: nowrap">{{ l.amount }}</span></div>
+                </sc-for>
+              </div>
+              <div class="stack" style="gap: 6px; padding: 4px 4px 0">
+                <div class="sumrow num"><span>Discount {{ d.promo }}</span><span>{{ d.discount }}</span></div>
+                <div class="sumrow num"><span>VAT 5% included</span><span>{{ d.vat }}</span></div>
+                <div class="sumrow total num"><span>Total</span><span>{{ d.total }}</span></div>
+              </div>
+            </div>
+            <dl class="kv" style="margin: 0">
+              <div><dt>Customer</dt><dd style="margin: 0"><a href="Customers.dc.html">{{ d.name }}</a><br><span class="small num">{{ d.phone }}</span></dd></div>
+              <div><dt>Delivery</dt><dd style="margin: 0">{{ d.where }}</dd></div>
+              <div><dt>Payment</dt><dd style="margin: 0">{{ d.payHow }}<br><span class="small num">{{ d.payRef }}</span></dd></div>
+              <div><dt>History</dt><dd style="margin: 0" class="stack"><sc-for list="{{ d.log }}" as="g" hint-placeholder-count="2"><span class="num" style="font-size: 13px"><span class="small">{{ g.t }}</span> · {{ g.x }}</span></sc-for></dd></div>
+            </dl>
+            <div class="pop-sec divider" style="padding-top: 16px">
+              <span class="lab-t">Cancel or refund</span>
+              <div class="row" style="flex-wrap: wrap; gap: 8px"><button class="btn btn-sm btn-d" onClick="{{ askCancel }}">Cancel order</button><a class="btn btn-sm btn-g" href="https://dashboard.stripe.com/payments">Refund in Stripe ↗</a></div>
+              <sc-if value="{{ cancelAsk }}" hint-placeholder-val="{{ false }}"><p role="status" class="warn-box" style="margin: 0">Waiting for Manager approval</p></sc-if>
+            </div>
+          </div>
+          <div class="pop-f">
+            <button class="btn btn-s">Print invoice</button>
+            <a class="btn btn-s" href="Returns.dc.html">Start a return</a>
+            <a class="btn btn-p" href="Fulfil.dc.html" style="margin-left: auto">Open in fulfilment</a>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1240}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = Object.assign({ theme: null }, {"ch": "all", "open": null, "cancelAsk": false}); }
+  ean(b) { let s = 0; for (let i = 0; i < 12; i++) s += Number(b[i]) * (i % 2 ? 3 : 1); return b + ((10 - s % 10) % 10); }
+  renderVals() {
+    const S = this.state, set = (o) => this.setState(o);
+    const theme = S.theme ?? this.props.theme ?? 'light';
+    const extra = (() => {
+const O = [
+  ['UB-1049', 'Layla T.', 'Website', 'wait', 'none', 'AED 269.10', 'Today 09:31', [['1 × 054 The Essence', '054', '054-B02']], 'WELCOME10', 'AED 29.90'],
+  ['C-0318', 'Walk-in', 'POS', 'paid', 'done', 'AED 598', 'Today 09:20', [['2 × 249 The Legacy', '249', '249-B02']], '', ''],
+  ['C-0317', 'Mariam A.', 'POS', 'paid', 'done', 'AED 299', 'Today 09:05', [['1 × 001 The Origin', '001', '001-B01']], '', ''],
+  ['UB-1048', 'Mariam A.', 'Website', 'paid', 'topack', 'AED 598', 'Today 08:12', [['2 × 249 The Legacy', '249', '249-B02']], '', ''],
+  ['UB-1047', 'Omar K.', 'Website', 'paid', 'topack', 'AED 299', 'Today 07:40', [['1 × 001 The Origin', '001', '001-B01']], '', ''],
+  ['UB-1046', 'Hessa M.', 'Website', 'paid', 'topack', 'AED 598', 'Fri 22:05', [['1 × 054 The Essence', '054', '054-B02'], ['1 × 249 The Legacy', '249', '249-B02']], '', ''],
+  ['UB-1041', 'Sara B.', 'Website', 'paid', 'ready', 'AED 299', 'Fri 12:10', [['1 × 001 The Origin', '001', '001-B01']], '', ''],
+  ['UB-1036', 'Reem J.', 'Website', 'credit', 'returned', 'AED 299', 'Thu 11:02', [['1 × 249 The Legacy', '249', '249-B02']], '', ''],
+  ['UB-1033', 'Yousef A.', 'Website', 'failed', 'cancelled', 'AED 299', 'Wed 16:20', [['1 × 001 The Origin', '001', '001-B01']], '', '']
+];
+const PAY = { wait: ['Awaiting payment', 'c-n'], paid: ['Paid', 'c-ok'], credit: ['Returned · store credit', 'c-info'], failed: ['Payment failed', 'c-bad'] };
+const FUL = { none: ['Bottle held 15 min', 'c-n'], done: ['Handed over', 'c-ok'], topack: ['To pack', 'c-warn'], ready: ['Ready for pickup', 'c-info'], returned: ['Returned', 'c-info'], cancelled: ['Cancelled', 'c-bad'] };
+const ch = S.ch;
+const pass = (o) => ch === 'all' || (ch === 'web' && o[2] === 'Website') || (ch === 'pos' && o[2] === 'POS') || (ch === 'issue' && ['wait', 'failed', 'credit'].includes(o[3]));
+const o = O.find((x) => x[0] === S.open) || O[3];
+const shut = () => set({ open: null, cancelAsk: false });
+return {
+  chans: [['all', 'All'], ['web', 'Website'], ['pos', 'POS'], ['issue', 'Needs a look']].map(([id, l]) => ({ label: l, sel: ch === id ? 'true' : 'false', pick: () => set({ ch: id }), n: O.filter((x) => (id === 'all' || (id === 'web' && x[2] === 'Website') || (id === 'pos' && x[2] === 'POS') || (id === 'issue' && ['wait', 'failed', 'credit'].includes(x[3])))).length })),
+  rows: O.filter(pass).map((x) => ({ id: x[0], name: x[1], ch: x[2], total: x[5], when: x[6], pay: PAY[x[3]][0], payClass: 'chip ' + PAY[x[3]][1], ful: FUL[x[4]][0], fulClass: 'chip ' + FUL[x[4]][1], pick: (e) => { if (e && e.stopPropagation) e.stopPropagation(); set({ open: x[0], cancelAsk: false }); } })),
+  isOpen: !!S.open, close: shut, closeBg: (e) => { if (e.target === e.currentTarget) shut(); },
+  d: { id: o[0], meta: o[2] + ' · ' + o[6], pay: PAY[o[3]][0], payClass: 'chip ' + PAY[o[3]][1], ful: FUL[o[4]][0], fulClass: 'chip ' + FUL[o[4]][1],
+    lines: o[7].map(([t, c, b]) => ({ text: t, sku: 'UB-' + c + '-EDP', batch: b, amount: 'AED ' + (299 * Number(t[0])) })),
+    promo: o[8] ? o[8] : '', discount: o[9] ? '− ' + o[9] : 'AED 0',
+    vat: 'AED ' + (Math.round(Number(o[5].replace(/[^0-9.]/g, '')) * 500 / 105) / 100).toFixed(2), total: o[5], name: o[1], phone: o[1] === 'Walk-in' ? '—' : '+971 5• ••• ••••',
+    where: o[2] === 'POS' ? 'Taken at the boutique' : (o[4] === 'ready' || o[0] === 'UB-1046' ? 'Boutique pickup' : 'Courier'),
+    payHow: o[2] === 'POS' ? 'Boutique payment' : (o[3] === 'wait' ? 'Stripe checkout open' : 'Card via Stripe'), payRef: o[2] === 'POS' ? o[0] : 'pi_•••• (Stripe)',
+    log: [{ t: o[6].replace('Today ', ''), x: 'Order created' }].concat(o[3] === 'paid' ? [{ t: o[6].replace('Today ', ''), x: o[2] === 'POS' ? 'Paid at the counter' : 'Payment confirmed' }] : []).concat(o[3] === 'failed' ? [{ t: 'Wed 16:35', x: 'Payment failed · bottle released' }] : []) },
+  askCancel: () => set({ cancelAsk: true }), cancelAsk: S.cancelAsk
+};
+    })();
+    return Object.assign({ theme, flip: () => this.setState({ theme: theme === 'dark' ? 'light' : 'dark' }) }, extra);
+  }
+}
+</script>
+</body>
+</html>

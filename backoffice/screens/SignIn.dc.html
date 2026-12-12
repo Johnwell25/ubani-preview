@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UBANI · Staff sign-in</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/95cf444b3241dd76887fbc7faab8bb1f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Cormorant+Garamond:wght@500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="app" data-theme="{{ theme }}" style="align-items: center; justify-content: center; padding: 24px; padding-top: max(24px, env(safe-area-inset-top)); box-sizing: border-box">
+  <main class="stack" style="width: 100%; max-width: 400px; gap: 24px">
+    <div class="stack" style="gap: 2px; align-items: center; text-align: center">
+      <span class="serif" style="font-size: 30px; color: var(--ink)">UBANI</span>
+      <span style="font-size: 13px; color: var(--muted)">Business Suite</span>
+    </div>
+    <section class="card stack" style="padding: 32px; gap: 20px">
+      <sc-if value="{{ stepOne }}" hint-placeholder-val="{{ true }}">
+        <div class="stack" style="gap: 20px">
+          <div class="stack" style="gap: 4px"><h1 class="h1" style="font-size: 24px">Sign in</h1><span class="sub">Use your own staff login</span></div>
+          <label class="lab">Email<input class="fld" type="email" value="aisha@ubani.example" autocomplete="username"></label>
+          <label class="lab">Password<input class="fld" type="password" value="••••••••••••" autocomplete="current-password"></label>
+          <button class="btn btn-p btn-lg" onClick="{{ next }}" style="width: 100%">Continue</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ stepTwo }}" hint-placeholder-val="{{ false }}">
+        <div class="stack" style="gap: 20px">
+          <div class="stack" style="gap: 4px"><h1 class="h1" style="font-size: 24px">Enter your code</h1><span class="sub">The 6 digits from your authenticator app</span></div>
+          <label class="lab"><span class="sr">6-digit code</span><input class="fld num" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="{{ code }}" onInput="{{ type }}" placeholder="000000" style="height: 56px; font-size: 24px; letter-spacing: .4em; text-align: center"></label>
+          <sc-if value="{{ bad }}" hint-placeholder-val="{{ false }}"><p role="alert" class="bad-box" style="margin: 0">The code has 6 digits</p></sc-if>
+          <button class="btn btn-p btn-lg" onClick="{{ verify }}" style="width: 100%">Verify and sign in</button>
+          <button class="btn btn-g" onClick="{{ back }}" style="align-self: center">Use a different account</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ ok }}" hint-placeholder-val="{{ false }}">
+        <div class="stack" style="gap: 20px">
+          <div class="stack" style="gap: 4px"><h1 class="h1" style="font-size: 24px">Welcome back, Aisha</h1><span class="sub">Aisha · Sales: Point of Sale, Orders, Fulfilment and Customers</span></div>
+          <a class="btn btn-p btn-lg" href="Pos.dc.html" style="width: 100%">Open Point of Sale</a>
+        </div>
+      </sc-if>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = Object.assign({ theme: null }, {"step": 1, "code": "", "bad": false}); }
+  ean(b) { let s = 0; for (let i = 0; i < 12; i++) s += Number(b[i]) * (i % 2 ? 3 : 1); return b + ((10 - s % 10) % 10); }
+  renderVals() {
+    const S = this.state, set = (o) => this.setState(o);
+    const theme = S.theme ?? this.props.theme ?? 'light';
+    const extra = (() => {
+return {
+  stepOne: S.step === 1, stepTwo: S.step === 2, ok: S.step === 3,
+  code: S.code, type: (e) => set({ code: e.target.value.replace(/\D/g, '').slice(0, 6), bad: false }),
+  next: () => set({ step: 2 }), back: () => set({ step: 1, code: '' }),
+  verify: () => (S.code.length === 6 ? set({ step: 3 }) : set({ bad: true })), bad: S.bad
+};
+    })();
+    return Object.assign({ theme, flip: () => this.setState({ theme: theme === 'dark' ? 'light' : 'dark' }) }, extra);
+  }
+}
+</script>
+</body>
+</html>

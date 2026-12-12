@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UBANI · Reports</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/95cf444b3241dd76887fbc7faab8bb1f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="theme-color" content="#1C1917">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Cormorant+Garamond:wght@500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="app" data-theme="{{ theme }}">
+  <div class="shell-nav"><dc-import name="Nav" active="reports" theme="{{ theme }}" on-theme="{{ flip }}" hint-size="264px,1000px"></dc-import></div>
+  <main class="main">
+    <header class="top">
+      <div class="stack" style="gap: 4px">
+        <span class="crumb">Finance &amp; Analytics</span>
+        <h1 class="h1">Reports</h1>
+      </div>
+    </header>
+
+    <div class="split">
+      <section class="stack" aria-label="Report library" style="flex: 2 1 380px; min-width: 0; gap: 12px">
+        <sc-for list="{{ reps }}" as="r" hint-placeholder-count="7">
+          <button class="pick" onClick="{{ r.pick }}" aria-pressed="{{ r.sel }}"><span class="between" style="width: 100%"><b style="font-size: 15px">{{ r.name }}</b><span class="small">{{ r.who }}</span></span><span class="small">{{ r.what }}</span></button>
+        </sc-for>
+      </section>
+
+      <section class="card pad stack" style="flex: 3 1 520px; min-width: 0; gap: 20px">
+        <div class="stack" style="gap: 4px"><h2 class="h2">{{ cur.name }}</h2><span class="sub">{{ cur.what }}</span></div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px">
+          <label class="lab">From<input class="fld num" type="date" value="2026-12-01"></label>
+          <label class="lab">To<input class="fld num" type="date" value="2026-12-12"></label>
+          <label class="lab">Channel<select class="fld"><option>All</option><option>Website</option><option>POS</option></select></label>
+        </div>
+        <div class="row" style="flex-wrap: wrap"><span class="h3">Format</span><div class="seg" role="tablist" aria-label="Format"><sc-for list="{{ fmts }}" as="f" hint-placeholder-count="2"><button role="tab" aria-selected="{{ f.sel }}" onClick="{{ f.pick }}">{{ f.label }}</button></sc-for></div></div>
+        <div role="table" aria-label="Report preview" style="border: 1px solid var(--line); border-radius: 12px; overflow: hidden">
+          <div role="row" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--surface-2); border-bottom: 1px solid var(--line)"><sc-for list="{{ cur.cols }}" as="c" hint-placeholder-count="4"><span role="columnheader" style="padding: 12px 16px; font-size: 12px; font-weight: 600; color: var(--muted)">{{ c.t }}</span></sc-for></div>
+          <sc-for list="{{ cur.rows }}" as="row" hint-placeholder-count="3"><div role="row" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--line-2)"><sc-for list="{{ row.cells }}" as="cell" hint-placeholder-count="4"><span role="cell" class="num" style="padding: 12px 16px; font-size: 14px">{{ cell.t }}</span></sc-for></div></sc-for>
+        </div>
+        <button class="btn btn-p btn-lg" onClick="{{ make }}">Download {{ fmtLabel }}</button>
+        <sc-if value="{{ made }}" hint-placeholder-val="{{ false }}"><p role="status" class="ok-box" style="margin: 0">{{ madeText }}</p></sc-if>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1160}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = Object.assign({ theme: null }, {"rep": "sales", "fmt": "csv", "made": false}); }
+  ean(b) { let s = 0; for (let i = 0; i < 12; i++) s += Number(b[i]) * (i % 2 ? 3 : 1); return b + ((10 - s % 10) % 10); }
+  renderVals() {
+    const S = this.state, set = (o) => this.setState(o);
+    const theme = S.theme ?? this.props.theme ?? 'light';
+    const extra = (() => {
+const R = {
+  sales: ['Sales', 'Orders, products and revenue by day, channel and SKU, with discounts and refunds apart.', 'Owner, Manager', ['Day', 'Orders', 'Bottles', 'Revenue'], [['12 Dec', '7', '8', 'AED 2,392'], ['11 Dec', '10', '11', 'AED 3,289'], ['10 Dec', '13', '16', 'AED 4,784']]],
+  customers: ['Customers', 'New and returning customers, lifetime value and last purchase.', 'Owner, Manager', ['Customer', 'Orders', 'Lifetime value', 'Last purchase'], [['Mariam A.', '4', 'AED 1,495', '12 Dec'], ['Daniel R.', '1', 'AED 897', '11 Dec'], ['Hessa M.', '2', 'AED 897', '11 Dec']]],
+  inventory: ['Inventory', 'Stock by product and batch, movements with reasons, and days left.', 'Owner, Manager, Stock', ['Batch', 'Received', 'Left', 'Moves'], [['001-B01', '80', '4', '76'], ['054-B02', '40', '18', '22'], ['249-B02', '50', '11', '39']]],
+  finance: ['Finance and VAT', 'Profit and loss, VAT inside sales, payment methods and expenses.', 'Owner, Manager', ['Line', 'Amount', 'Status', ''], [['Gross sales', 'AED 39,210', 'Reconciled', ''], ['VAT inside sales', 'AED 1,794', 'Estimated', ''], ['Operating expenses', 'AED 5,460', 'Reconciled', '']]],
+  staff: ['Staff', 'Sales, refunds and stock changes by person, from the audit log.', 'Owner', ['Person', 'POS sales', 'Refunds', 'Stock changes'], [['Aisha', '24', '1', '0'], ['Sir Tariq', '0', '0', '9'], ['Johnwell', '6', '2', '3']]],
+  promotions: ['Promotions', 'Each Stripe code’s paid orders, customers, discounts, refunds and revenue.', 'Owner, Manager, Marketing', ['Code', 'Paid orders', 'Discounts', 'Revenue'], [['WELCOME10', '23', 'AED 687.70', 'AED 6,189.30'], ['ALZORAH30', '7', 'AED 210', 'AED 1,883'], ['UAE55', '12', 'AED 538.20', 'AED 3,049.80']]],
+  ops: ['Operations', 'Time from payment to packed, handed over and delivered, by channel.', 'Owner, Manager', ['Step', 'Median', 'Slowest', 'Orders'], [['Paid → packed', '5 h', '22 h', '61'], ['Packed → courier', '3 h', '19 h', '48'], ['Ready → collected', '1 day', '3 days', '13']]]
+};
+const cur = R[S.rep];
+return {
+  reps: Object.keys(R).map((k) => ({ name: R[k][0], what: R[k][1], who: R[k][2], sel: k === S.rep ? 'true' : 'false', pick: () => set({ rep: k, made: false }) })),
+  cur: { name: cur[0], what: cur[1], cols: cur[3].map((t) => ({ t })), rows: cur[4].map((r) => ({ cells: r.map((t) => ({ t })) })) },
+  fmts: [['csv', 'CSV'], ['pdf', 'PDF']].map(([id, l]) => ({ label: l, sel: S.fmt === id ? 'true' : 'false', pick: () => set({ fmt: id, made: false }) })),
+  fmtLabel: S.fmt.toUpperCase(), make: () => set({ made: true }), made: S.made,
+  madeText: cur[0] + ' report, 1–12 Dec, saved as ' + S.fmt.toUpperCase() + '. Downloads are noted in the audit log.'
+};
+    })();
+    return Object.assign({ theme, flip: () => this.setState({ theme: theme === 'dark' ? 'light' : 'dark' }) }, extra);
+  }
+}
+</script>
+</body>
+</html>

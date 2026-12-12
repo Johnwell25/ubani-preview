@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UBANI · Customers</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/95cf444b3241dd76887fbc7faab8bb1f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="theme-color" content="#1C1917">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Cormorant+Garamond:wght@500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="app" data-theme="{{ theme }}">
+  <div class="shell-nav"><dc-import name="Nav" active="customers" theme="{{ theme }}" on-theme="{{ flip }}" hint-size="264px,1000px"></dc-import></div>
+  <main class="main">
+    <header class="top">
+      <div class="stack" style="gap: 4px">
+        <span class="crumb">Customers (CRM)</span>
+        <h1 class="h1">Customers</h1>
+      </div>
+      <div class="row" style="flex-wrap: wrap"><button class="btn btn-s">Export CSV</button><button class="btn btn-p">Add customer</button></div>
+    </header>
+
+    <section class="kpis">
+      <div class="card kpi"><span class="kpi-l">Customers</span><span class="kpi-v">286</span><span class="kpi-s">+61 in December</span></div>
+      <div class="card kpi"><span class="kpi-l">Came back for more</span><span class="kpi-v">41</span><span class="kpi-s">14% bought twice or more</span></div>
+      <div class="card kpi"><span class="kpi-l">Average lifetime value</span><span class="kpi-v">AED 412</span><span class="kpi-s">VAT incl., after refunds</span></div>
+      <div class="card kpi"><span class="kpi-l">On the email list</span><span class="kpi-v">412</span><span class="kpi-s">Includes sign-ups who have not bought</span></div>
+    </section>
+
+    <section class="card" aria-label="Customer list" style="overflow: hidden">
+      <div class="toolbar pad" style="padding-bottom: 16px">
+        <div class="seg" role="tablist" aria-label="Filter"><sc-for list="{{ filters }}" as="f" hint-placeholder-count="4"><button role="tab" aria-selected="{{ f.sel }}" onClick="{{ f.pick }}">{{ f.label }} <span class="num" style="opacity: .7">{{ f.n }}</span></button></sc-for></div>
+        <label class="search" style="flex: 0 1 280px"><span class="sr">Search customers</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input class="fld" type="search" enterkeyhint="search" placeholder="Name, phone or email"></label>
+      </div>
+      <div class="tbox"><table class="t">
+        <thead><tr><th scope="col" style="width: 30%">Customer</th><th scope="col" style="width: 14%">Orders</th><th scope="col" style="width: 16%">Last purchase</th><th scope="col" style="width: 16%">Email</th><th scope="col" class="r" style="width: 12%">Credit</th><th scope="col" class="r" style="width: 12%">Lifetime value</th></tr></thead>
+        <tbody>
+          <sc-for list="{{ list }}" as="c" hint-placeholder-count="5">
+            <tr class="tap" onClick="{{ c.pick }}">
+              <th scope="row" data-label="Customer"><button class="cust" onClick="{{ c.pick }}"><span class="avatar" aria-hidden="true">{{ c.ini }}</span><span class="stack" style="gap: 2px; min-width: 0; text-align: left"><b>{{ c.name }}</b><span class="small num">{{ c.phone }}</span></span></button></th>
+              <td class="num" data-label="Orders">{{ c.orders }}</td>
+              <td class="m-hide" data-label="Last purchase">{{ c.last }}</td>
+              <td class="m-hide" data-label="Email"><span class="{{ c.consentClass }}">{{ c.consentShort }}</span></td>
+              <td class="r num m-hide" data-label="Credit">{{ c.credit }}</td>
+              <td class="r num" style="font-weight: 600" data-label="Lifetime value">{{ c.ltv }}</td>
+            </tr>
+          </sc-for>
+        </tbody>
+      </table></div>
+    </section>
+
+    <sc-if value="{{ isOpen }}" hint-placeholder-val="{{ false }}">
+      <div class="pop-bg" onClick="{{ closeBg }}">
+        <div class="pop pop-wide" role="dialog" aria-modal="true" aria-labelledby="cust-title">
+          <div class="pop-h">
+            <div class="row" style="gap: 16px; align-items: center; min-width: 0">
+              <span class="avatar avatar-lg" aria-hidden="true">{{ c.ini }}</span>
+              <div class="stack" style="gap: 2px; min-width: 0"><h2 id="cust-title" class="h1" style="font-size: 22px">{{ c.name }}</h2><span class="small num">{{ c.phone }} · {{ c.email }}</span><span class="small">Since {{ c.since }} · via {{ c.source }}</span></div>
+            </div>
+            <button class="pop-x" onClick="{{ close }}" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+          </div>
+          <div class="pop-b">
+            <div class="stats">
+              <div><span class="k">Lifetime value</span><b class="num">{{ c.ltv }}</b></div>
+              <div><span class="k">Orders</span><b class="num">{{ c.orders }}</b></div>
+              <div><span class="k">Last purchase</span><b>{{ c.last }}</b></div>
+              <div><span class="k">Store credit</span><b class="num" style="color: var(--accent-text)">{{ c.credit }}</b></div>
+            </div>
+            <div class="pop-sec">
+              <span class="lab-t">Purchase history</span>
+              <div class="lines">
+                <sc-for list="{{ c.hist }}" as="h" hint-placeholder-count="3">
+                  <a href="Orders.dc.html" style="color: inherit; text-decoration: none"><span class="stack" style="gap: 2px; min-width: 0"><b class="num">{{ h.id }}</b><span class="small num">{{ h.items }} · {{ h.date }}</span></span><span class="num" style="font-weight: 600; white-space: nowrap">{{ h.total }}</span></a>
+                </sc-for>
+              </div>
+            </div>
+            <div class="kv">
+              <div class="pop-sec"><span class="lab-t">Fragrance preferences</span><div class="row" style="flex-wrap: wrap; gap: 8px"><sc-for list="{{ c.prefs }}" as="p" hint-placeholder-count="3"><span class="chip plain c-acc">{{ p.t }}</span></sc-for></div></div>
+              <div class="pop-sec"><span class="lab-t">Email</span><span class="{{ c.consentClass }}" style="align-self: flex-start">{{ c.consent }}</span><span class="small">{{ c.where }}</span></div>
+            </div>
+            <div class="pop-sec">
+              <span class="lab-t">Notes</span>
+              <sc-for list="{{ notes }}" as="n" hint-placeholder-count="1"><p class="note">{{ n.text }} <span class="small">· {{ n.by }}</span></p></sc-for>
+              <div class="row" style="gap: 8px; align-items: flex-end"><label style="flex: 1"><span class="sr">New note</span><input class="fld" placeholder="Add a note for the team" value="{{ draft }}" onInput="{{ typeNote }}"></label><button class="btn btn-s" onClick="{{ addNote }}">Save</button></div>
+            </div>
+          </div>
+          <div class="pop-f">
+            <button class="btn btn-s">WhatsApp</button>
+            <button class="btn btn-s">Email</button>
+            <a class="btn btn-p" href="Pos.dc.html" style="margin-left: auto">Sell to {{ c.first }}</a>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = Object.assign({ theme: null }, {"pick": null, "f": "all", "notes": {}, "draft": ""}); }
+  ean(b) { let s = 0; for (let i = 0; i < 12; i++) s += Number(b[i]) * (i % 2 ? 3 : 1); return b + ((10 - s % 10) % 10); }
+  renderVals() {
+    const S = this.state, set = (o) => this.setState(o);
+    const theme = S.theme ?? this.props.theme ?? 'light';
+    const extra = (() => {
+const P = [
+  { name: 'Mariam A.', ini: 'MA', phone: '+971 50 412 ••81', email: 'mariam@•••.example', since: 'Nov 2026', source: 'the website', ltv: 'AED 1,495', orders: 4, last: 'Today', credit: 'AED 299', prefs: ['249 The Legacy', 'Gift wrap', 'Warm, woody'], opt: true, where: 'Ticked the box at checkout, 14 Nov 2026', notes: [{ text: 'Buys for her mother at Eid.', by: 'Aisha' }],
+    hist: [['UB-1048', '2 × UB-249-EDP', 'Today', 'AED 598'], ['C-0317', '1 × UB-001-EDP', 'Today', 'AED 299'], ['UB-1012', '1 × UB-249-EDP', '20 Nov', 'AED 299'], ['UB-1004', '1 × UB-054-EDP', '14 Nov', 'AED 299']] },
+  { name: 'Daniel R.', ini: 'DR', phone: '+971 55 208 ••19', email: 'daniel@•••.example', since: 'Dec 2026', source: 'the website', ltv: 'AED 897', orders: 1, last: 'Fri', credit: 'AED 0', prefs: ['001 The Origin'], opt: false, where: 'Did not tick the box. Never email offers.', notes: [], hist: [['UB-1045', '3 × UB-001-EDP', 'Fri', 'AED 897']] },
+  { name: 'Hessa M.', ini: 'HM', phone: '+971 56 771 ••04', email: 'hessa@•••.example', since: 'Nov 2026', source: 'the boutique', ltv: 'AED 897', orders: 2, last: 'Fri', credit: 'AED 0', prefs: ['054 The Essence', 'Fresh'], opt: true, where: 'Agreed at the counter, 22 Nov 2026 (Aisha)', notes: [{ text: 'Collects after 6 pm.', by: 'Johnwell' }], hist: [['UB-1046', '1 × UB-054, 1 × UB-249', 'Fri', 'AED 598'], ['C-0244', '1 × UB-054-EDP', '22 Nov', 'AED 299']] },
+  { name: 'Omar K.', ini: 'OK', phone: '+971 52 330 ••77', email: 'omar@•••.example', since: 'Dec 2026', source: 'the website', ltv: 'AED 568', orders: 2, last: 'Today', credit: 'AED 0', prefs: ['001 The Origin'], opt: true, where: 'Signed up in the website footer, 6 Dec 2026', notes: [], hist: [['UB-1047', '1 × UB-001-EDP', 'Today', 'AED 299'], ['UB-1015', '1 × UB-001-EDP · WELCOME10', '3 Dec', 'AED 269.10']] },
+  { name: 'Reem J.', ini: 'RJ', phone: '+971 50 915 ••36', email: 'reem@•••.example', since: 'Dec 2026', source: 'the website', ltv: 'AED 269', orders: 2, last: 'Fri', credit: 'AED 299', prefs: ['Trying 054 next'], opt: true, where: 'Ticked the box at checkout, 10 Dec 2026', notes: [{ text: 'Returned 249 above the first line. Credit given.', by: 'Johnwell' }], hist: [['UB-1040', '1 × UB-054-EDP · ALZORAH30', 'Fri', 'AED 269'], ['UB-1036', '1 × UB-249-EDP · returned', 'Thu', 'AED 299']] }
+];
+const i = S.pick ?? 0, p = P[i], extra = S.notes[i] || [];
+const F = { all: ['All', () => true], credit: ['Has credit', (x) => x.credit !== 'AED 0'], repeat: ['2+ orders', (x) => x.orders >= 2], quiet: ['No order in 60 days', () => false] };
+const shut = () => set({ pick: null, draft: '' });
+return {
+  filters: Object.entries(F).map(([id, [label, fn]]) => ({ label, n: P.filter(fn).length, sel: S.f === id ? 'true' : 'false', pick: () => set({ f: id }) })),
+  list: P.map((x, k) => ({ ...x, k })).filter(F[S.f][1]).map((x) => ({ ...x, consentShort: x.opt ? 'Opted in' : 'Not opted in', consentClass: 'chip ' + (x.opt ? 'c-ok' : 'c-n'), pick: (e) => { if (e && e.stopPropagation) e.stopPropagation(); set({ pick: x.k, draft: '' }); } })),
+  isOpen: S.pick !== null && S.pick !== undefined, close: shut, closeBg: (e) => { if (e.target === e.currentTarget) shut(); },
+  c: { ...p, first: p.name.split(' ')[0], consent: p.opt ? 'Opted in to emails' : 'Not on the email list', consentClass: 'chip ' + (p.opt ? 'c-ok' : 'c-n'),
+    prefs: p.prefs.map((t) => ({ t })), hist: p.hist.map(([id, items, date, total]) => ({ id, items, date, total })) },
+  notes: p.notes.concat(extra), draft: S.draft, typeNote: (e) => set({ draft: e.target.value }),
+  addNote: () => { const t = (S.draft || '').trim(); if (!t) return; set({ draft: '', notes: { ...S.notes, [i]: extra.concat([{ text: t, by: 'You, now' }]) } }); }
+};
+    })();
+    return Object.assign({ theme, flip: () => this.setState({ theme: theme === 'dark' ? 'light' : 'dark' }) }, extra);
+  }
+}
+</script>
+</body>
+</html>

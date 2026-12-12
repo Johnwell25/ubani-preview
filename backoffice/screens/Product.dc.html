@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UBANI · Products</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/95cf444b3241dd76887fbc7faab8bb1f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="theme-color" content="#1C1917">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Cormorant+Garamond:wght@500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="app" data-theme="{{ theme }}">
+  <div class="shell-nav"><dc-import name="Nav" active="products" theme="{{ theme }}" on-theme="{{ flip }}" hint-size="264px,1000px"></dc-import></div>
+  <main class="main">
+    <header class="top">
+      <div class="stack" style="gap: 4px">
+        <span class="crumb">Operations (ERP)</span>
+        <h1 class="h1">Products</h1>
+      </div>
+      <div class="row" style="flex-wrap: wrap"><div class="seg" role="tablist" aria-label="Product kind"><sc-for list="{{ kinds }}" as="k" hint-placeholder-count="3"><button role="tab" aria-selected="{{ k.sel }}" onClick="{{ k.pick }}">{{ k.label }}</button></sc-for></div><button class="btn btn-p">Add product</button></div>
+    </header>
+
+    <section class="card" style="overflow: hidden">
+      <div class="tbox"><table class="t" style="min-width: 900px">
+        <thead><tr><th scope="col" style="width: 22%">Product</th><th scope="col" style="width: 15%">SKU</th><th scope="col" style="width: 16%">Barcode</th><th scope="col" style="width: 9%">Size</th><th scope="col" class="r" style="width: 10%">Price</th><th scope="col" class="r" style="width: 10%">Cost</th><th scope="col" class="r" style="width: 8%">On hand</th><th scope="col" style="width: 10%">Sold</th></tr></thead>
+        <tbody>
+          <sc-for list="{{ rows }}" as="r" hint-placeholder-count="3">
+            <tr style="{{ r.rowStyle }}">
+              <th scope="row" data-label="Product"><button onClick="{{ r.pick }}" style="border: 0; background: none; padding: 0; min-height: 32px; font: inherit; font-weight: 600; color: var(--ink); cursor: pointer; text-align: left"><span class="serif" style="font-size: 20px; color: var(--accent-text)">{{ r.code }}</span> {{ r.name }}</button></th>
+              <td class="num" data-label="SKU">{{ r.sku }}</td><td class="m-hide num small" data-label="Barcode">{{ r.ean }}</td><td class="m-hide" data-label="Size">{{ r.size }}</td><td class="r num" data-label="Price">{{ r.price }}</td><td class="m-hide r num" data-label="Cost">{{ r.cost }}</td><td class="r num" data-label="On hand">{{ r.onHand }}</td><td class="m-hide" data-label="Sold"><span class="{{ r.sellClass }}">{{ r.sell }}</span></td>
+            </tr>
+          </sc-for>
+        </tbody>
+      </table></div>
+    </section>
+
+    <div class="split">
+      <div class="stack" style="flex: 1 1 100%; min-width: 0; gap: 20px">
+        <section class="card pad" style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center">
+          <div class="stack" style="flex: 1 1 240px; gap: 8px">
+            <span class="serif" style="font-size: 60px; line-height: .9; color: var(--accent-text)">{{ c.code }}</span>
+            <span style="font-size: 22px; font-weight: 600">{{ c.name }}</span>
+            <span class="sub">{{ c.kindText }} · {{ c.size }} · {{ c.onHand }} on hand</span>
+          </div>
+          <div role="img" aria-label="{{ c.bcLabel }}" style="flex: 0 0 auto; background: #FFFFFF; border: 1px solid var(--line); border-radius: 12px; padding: 16px 24px 12px; display: flex; flex-direction: column; align-items: center; gap: 4px">
+            <div style="position: relative; width: 190px; height: 80px"><sc-for list="{{ c.bars }}" as="b" hint-placeholder-count="30"><span style="{{ b.style }}"></span></sc-for></div>
+            <span class="num" style="font-size: 15px; color: #1C1917">{{ c.ean }}</span>
+          </div>
+          <div class="stats stats-3" style="flex: 1 1 100%">
+            <div><span class="k">SKU</span><b class="num" style="color: var(--accent-text)">{{ c.sku }}</b></div>
+            <div><span class="k">Selling price</span><b class="num">{{ c.price }}</b></div>
+            <div><span class="k">Cost · margin</span><b>{{ c.cost }}</b></div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="card pad label-panel" aria-label="Labels" style="flex: 1 1 100%; min-width: 0">
+        <div class="between lp-head"><h2 class="h2">Print labels</h2><span class="small">For the product picked above</span></div>
+        <div class="lp-prev" style="width: 280px; box-sizing: border-box; background: #FFFFFF; color: #1C1917; border: 1px solid var(--line); border-radius: 6px; padding: 16px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow)">
+          <div class="between"><span class="serif" style="font-size: 18px; letter-spacing: .2em">UBANI</span><span class="serif" style="font-size: 22px">{{ c.code }}</span></div>
+          <span style="font-size: 12px; font-weight: 600">{{ c.name }} · {{ c.kindText }}</span>
+          <div style="position: relative; width: 190px; height: 48px; align-self: center"><sc-for list="{{ c.barsSmall }}" as="b" hint-placeholder-count="30"><span style="{{ b.style }}"></span></sc-for></div>
+          <div class="between num" style="font-size: 11px"><span>{{ c.ean }}</span><span>{{ c.sku }}</span></div>
+          <div class="between num" style="font-size: 11px; border-top: 1px solid #E7E2D9; padding-top: 8px"><span>Batch {{ c.batch }}</span><span>Made {{ c.made }}</span></div>
+        </div>
+        <div class="kv lp-form">
+          <label class="lab">Batch<select class="fld num"><option>{{ c.batch }} · made {{ c.made }}</option></select></label>
+          <label class="lab">How many<input class="fld num" type="number" min="1" value="{{ qty }}" onInput="{{ typeQty }}"></label>
+          <label class="lab">Label size<select class="fld"><option>Bottle · 50 × 30 mm</option><option>Gift box · 70 × 40 mm</option></select></label>
+          <label class="lab">Printer<select class="fld"><option>Boutique label printer</option><option>Save as PDF (A4 sheet)</option></select></label>
+        </div>
+        <button class="btn btn-p btn-lg lp-btn" onClick="{{ print }}">Print {{ qty }} labels</button>
+        <sc-if value="{{ printed }}" hint-placeholder-val="{{ false }}"><p role="status" class="ok-box lp-ok" style="margin: 0">{{ printedMsg }}</p></sc-if>
+      </aside>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = Object.assign({ theme: null }, {"kind": "bottle", "pick": "054", "qty": "60", "printed": false, "test": "6291100002498"}); }
+  ean(b) { let s = 0; for (let i = 0; i < 12; i++) s += Number(b[i]) * (i % 2 ? 3 : 1); return b + ((10 - s % 10) % 10); }
+  renderVals() {
+    const S = this.state, set = (o) => this.setState(o);
+    const theme = S.theme ?? this.props.theme ?? 'light';
+    const extra = (() => {
+const L = ['0001101', '0011001', '0010011', '0111101', '0100011', '0110001', '0101111', '0111011', '0110111', '0001011'];
+const R = L.map((x) => x.split('').map((b) => (b === '1' ? '0' : '1')).join('')), G = R.map((x) => x.split('').reverse().join(''));
+const PAR = ['LLLLLL', 'LLGLGG', 'LLGGLG', 'LLGGGL', 'LGLLGG', 'LGGLLG', 'LGGGLL', 'LGLGLG', 'LGLGGL', 'LGGLGL'];
+const bars = (code, h, tall) => {
+  const d = code.split('').map(Number), par = PAR[d[0]];
+  let s = '101'; for (let i = 1; i <= 6; i++) s += (par[i - 1] === 'L' ? L : G)[d[i]]; s += '01010'; for (let i = 7; i <= 12; i++) s += R[d[i]]; s += '101';
+  const guard = (i) => i < 3 || (i >= 45 && i < 50) || i >= 92, out = []; let i = 0;
+  while (i < s.length) { if (s[i] === '1') { let j = i; while (j < s.length && s[j] === '1' && guard(j) === guard(i)) j++; out.push({ style: 'position: absolute; top: 0; left: ' + (i * 2) + 'px; width: ' + ((j - i) * 2) + 'px; height: ' + (guard(i) ? tall : h) + 'px; background: #1C1917;' }); i = j; } else i++; }
+  return out;
+};
+const ALL = {
+  bottle: [['001', 'The Origin', 'UB-001-EDP', '629110000001', 'Not set', 'AED 299', 'Not set', 64, 'Online + POS', 'c-ok', '001-B02', '28 Nov 2026'], ['054', 'The Essence', 'UB-054-EDP', '629110000054', 'Not set', 'AED 299', 'Not set', 18, 'Online + POS', 'c-ok', '054-B02', '20 Nov 2026'], ['249', 'The Legacy', 'UB-249-EDP', '629110000249', 'Not set', 'AED 299', 'Not set', 41, 'Online + POS', 'c-ok', '249-B03', '8 Dec 2026']],
+  tester: [['001', 'The Origin tester', 'UB-001-TST', '629110001001', 'Not set', 'Not sold', 'Not set', 1, 'Boutique use', 'c-n', '001-B01', '2 Nov 2026'], ['054', 'The Essence tester', 'UB-054-TST', '629110001054', 'Not set', 'Not sold', 'Not set', 1, 'Boutique use', 'c-n', '054-B01', '1 Nov 2026'], ['249', 'The Legacy tester', 'UB-249-TST', '629110001249', 'Not set', 'Not sold', 'Not set', 2, 'Boutique use', 'c-n', '249-B02', '15 Nov 2026']],
+  set: [['SET', 'Discovery set (3 scents)', 'UB-SET-03', '629110002003', 'Not set', 'Not set', 'Not set', 0, 'Planned', 'c-warn', '—', '—']]
+};
+const K = { bottle: 'Eau de parfum', tester: 'Tester · not for sale', set: 'Gift set · uses stock of each scent' };
+const list = ALL[S.kind], cur = list.find((x) => x[0] === S.pick) || list[0];
+const ean = this.ean(cur[3]);
+const everything = ALL.bottle.concat(ALL.tester, ALL.set).map((x) => ({ ean: this.ean(x[3]), sku: x[2], name: x[0] + ' ' + x[1] }));
+const t = (S.test || '').trim().toUpperCase(), hit = everything.find((x) => x.ean === t || x.sku === t);
+return {
+  kinds: [['bottle', 'Bottles'], ['tester', 'Testers'], ['set', 'Gift sets']].map(([id, l]) => ({ label: l, sel: S.kind === id ? 'true' : 'false', pick: () => set({ kind: id, pick: ALL[id][0][0], printed: false }) })),
+  rows: list.map((x) => ({ code: x[0], name: x[1], sku: x[2], ean: this.ean(x[3]), size: x[4], price: x[5], cost: x[6], onHand: x[7], sell: x[8], sellClass: 'chip plain ' + x[9], pick: () => set({ pick: x[0], printed: false }), rowStyle: x[0] === cur[0] ? 'background: var(--accent-soft);' : '' })),
+  c: { code: cur[0], name: cur[1], sku: cur[2], ean, size: cur[4], price: cur[5], cost: cur[6], onHand: cur[7], kindText: K[S.kind], batch: cur[10], made: cur[11], bcLabel: 'EAN-13 barcode ' + ean, bars: bars(ean, 70, 78), barsSmall: bars(ean, 40, 46) },
+  qty: S.qty, typeQty: (e) => set({ qty: e.target.value, printed: false }), print: () => set({ printed: true }), printed: S.printed, printedMsg: S.qty + ' labels for ' + cur[2] + ', batch ' + cur[10] + ', sent to the printer.',
+  test: S.test, typeTest: (e) => set({ test: e.target.value }),
+  testMsg: hit ? 'That is ' + hit.name + ' · ' + hit.sku : (t ? 'Not a UBANI barcode or SKU.' : 'Waiting for a scan…'),
+  testStyle: 'font-size: 14px; font-weight: 600; color: ' + (hit ? 'var(--ok)' : (t ? 'var(--bad)' : 'var(--muted)')) + ';'
+};
+    })();
+    return Object.assign({ theme, flip: () => this.setState({ theme: theme === 'dark' ? 'light' : 'dark' }) }, extra);
+  }
+}
+</script>
+</body>
+</html>

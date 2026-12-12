@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UBANI · Marketing</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/95cf444b3241dd76887fbc7faab8bb1f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="theme-color" content="#1C1917">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Cormorant+Garamond:wght@500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="app" data-theme="{{ theme }}">
+  <div class="shell-nav"><dc-import name="Nav" active="marketing" theme="{{ theme }}" on-theme="{{ flip }}" hint-size="264px,1000px"></dc-import></div>
+  <main class="main">
+    <header class="top">
+      <div class="stack" style="gap: 4px">
+        <span class="crumb">Customers (CRM)</span>
+        <h1 class="h1">Marketing</h1>
+      </div>
+      <button class="btn btn-p">Export contacts (CSV)</button>
+    </header>
+
+    <section class="kpis">
+      <div class="card kpi"><span class="kpi-l">Email, opted in</span><span class="kpi-v">412</span><span class="kpi-s">251 checkout · 99 counter · 62 footer</span></div>
+      <div class="card kpi"><span class="kpi-l">WhatsApp, opted in</span><span class="kpi-v">0</span><span class="kpi-s">Sender on hold</span></div>
+      <div class="card kpi"><span class="kpi-l">SMS, opted in</span><span class="kpi-v">0</span><span class="kpi-s">Later</span></div>
+      <div class="card kpi"><span class="kpi-l">Unsubscribed</span><span class="kpi-v">6</span><span class="kpi-s">Never contacted again</span></div>
+    </section>
+
+    <div class="split">
+      <section class="card" style="flex: 3 1 520px; min-width: 0; overflow: hidden">
+        <div class="pad stack" style="gap: 12px; padding-bottom: 12px">
+          <h2 class="h2">Segments</h2>
+          <div class="row" style="flex-wrap: wrap"><sc-for list="{{ segs }}" as="s" hint-placeholder-count="6"><button class="opt" aria-pressed="{{ s.on }}" onClick="{{ s.pick }}">{{ s.label }} <span class="num" style="opacity: .7">{{ s.n }}</span></button></sc-for></div>
+          <span class="small">{{ segText }}</span>
+        </div>
+        <div class="tbox"><table class="t" style="min-width: 600px">
+          <thead><tr><th scope="col" style="width: 22%">Name</th><th scope="col" style="width: 28%">Email</th><th scope="col" style="width: 20%">Favourite</th><th scope="col" style="width: 30%">Agreed</th></tr></thead>
+          <tbody>
+            <tr><td style="font-weight: 600" data-label="Name">Mariam A.</td><td class="num" data-label="Email">mariam@•••.example</td><td data-label="Favourite">249 The Legacy</td><td class="small" data-label="Agreed">Checkout · 14 Nov</td></tr>
+            <tr><td style="font-weight: 600" data-label="Name">Hessa M.</td><td class="num" data-label="Email">hessa@•••.example</td><td data-label="Favourite">054 The Essence</td><td class="small" data-label="Agreed">Counter (Aisha) · 22 Nov</td></tr>
+            <tr><td style="font-weight: 600" data-label="Name">Omar K.</td><td class="num" data-label="Email">omar@•••.example</td><td data-label="Favourite">001 The Origin</td><td class="small" data-label="Agreed">Website footer · 6 Dec</td></tr>
+            <tr><td style="font-weight: 600" data-label="Name">Reem J.</td><td class="num" data-label="Email">reem@•••.example</td><td data-label="Favourite">249 The Legacy</td><td class="small" data-label="Agreed">Checkout · 10 Dec</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <aside class="stack" style="flex: 2 1 340px; min-width: 0; gap: 16px">
+        <section class="card pad stack" style="gap: 12px">
+          <div class="between"><h2 class="h2">Automated follow-ups</h2><span class="chip c-warn">On hold</span></div>
+          <sc-for list="{{ autos }}" as="a" hint-placeholder-count="4">
+            <div class="between" style="min-height: 44px; border-bottom: 1px solid var(--line-2)">
+              <span class="stack" style="gap: 2px"><b style="font-size: 14px">{{ a.name }}</b><span class="small">{{ a.when }} · {{ a.ch }}</span></span>
+              <span role="switch" aria-checked="false" aria-disabled="true" aria-label="{{ a.aria }}" style="width: 44px; height: 26px; box-sizing: border-box; border-radius: 13px; border: 1px solid var(--line); background: var(--line-2); padding: 3px; display: flex"><span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 8px; background: var(--muted); opacity: .5"></span></span>
+            </div>
+          </sc-for>
+        </section>
+      </aside>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = Object.assign({ theme: null }, {"seg": "all"}); }
+  ean(b) { let s = 0; for (let i = 0; i < 12; i++) s += Number(b[i]) * (i % 2 ? 3 : 1); return b + ((10 - s % 10) % 10); }
+  renderVals() {
+    const S = this.state, set = (o) => this.setState(o);
+    const theme = S.theme ?? this.props.theme ?? 'light';
+    const extra = (() => {
+const D = [['all', 'Everyone', 412, 'Everyone who agreed to emails.'], ['b2', 'Bought 2+', 41, 'Customers with two or more paid orders.'], ['001', 'Loves 001', 128, 'Most of their bottles are 001 The Origin.'], ['054', 'Loves 054', 96, 'Most of their bottles are 054 The Essence.'], ['249', 'Loves 249', 101, 'Most of their bottles are 249 The Legacy.'], ['none', 'Not bought yet', 87, 'Signed up but no paid order yet.'], ['lapsed', 'No order in 60 days', 0, 'Fills up from February; UBANI opened in November.']];
+const cur = D.find((d) => d[0] === S.seg) || D[0];
+return {
+  count: cur[2], segText: cur[3],
+  segs: D.map(([id, l, n]) => ({ label: l, n, on: S.seg === id ? 'true' : 'false', pick: () => set({ seg: id }) })),
+  autos: [['Thank you after a purchase', 'Next day', 'Email'], ['How is your scent?', '14 days after delivery', 'Email'], ['Come back', '60 days without an order', 'Email'], ['Order updates', 'Every fulfilment step', 'WhatsApp + email']].map(([name, when, ch]) => ({ name, when, ch, aria: name + ', on hold' }))
+};
+    })();
+    return Object.assign({ theme, flip: () => this.setState({ theme: theme === 'dark' ? 'light' : 'dark' }) }, extra);
+  }
+}
+</script>
+</body>
+</html>

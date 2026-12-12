@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UBANI · Finance</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/95cf444b3241dd76887fbc7faab8bb1f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="theme-color" content="#1C1917">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Cormorant+Garamond:wght@500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="app" data-theme="{{ theme }}">
+  <div class="shell-nav"><dc-import name="Nav" active="finance" theme="{{ theme }}" on-theme="{{ flip }}" hint-size="264px,1000px"></dc-import></div>
+  <main class="main">
+    <header class="top">
+      <div class="stack" style="gap: 4px">
+        <span class="crumb">Finance &amp; Analytics</span>
+        <h1 class="h1">Finance</h1>
+      </div>
+      <div class="row" style="flex-wrap: wrap">
+        <div class="seg" role="tablist" aria-label="Period"><sc-for list="{{ periods }}" as="p" hint-placeholder-count="2"><button role="tab" aria-selected="{{ p.sel }}" onClick="{{ p.pick }}">{{ p.label }}</button></sc-for></div>
+        <a class="btn btn-s" href="Reports.dc.html">Reports and exports</a>
+      </div>
+    </header>
+
+    <div class="split">
+      <section class="card" style="flex: 3 1 560px; min-width: 0; overflow: hidden">
+        <div class="between pad" style="padding-bottom: 12px"><h2 class="h2">Profit and loss · {{ perLabel }}</h2><span class="small">AED</span></div>
+        <div class="tbox"><table class="t" style="min-width: 520px">
+          <thead><tr><th scope="col" style="width: 50%">Line</th><th scope="col" class="r" style="width: 25%">Amount</th><th scope="col" style="width: 25%">Status</th></tr></thead>
+          <tbody>
+            <sc-for list="{{ pl }}" as="l" hint-placeholder-count="12">
+              <tr><th scope="row" style="{{ l.labelStyle }}" data-label="Line">{{ l.label }}</th><td class="r num" style="{{ l.amtStyle }}" data-label="Amount">{{ l.amt }}</td><td data-label="Status"><span class="{{ l.stClass }}">{{ l.st }}</span></td></tr>
+            </sc-for>
+          </tbody>
+        </table></div>
+      </section>
+
+      <aside class="stack" style="flex: 2 1 340px; min-width: 0; gap: 16px">
+        <section class="card pad stack" style="gap: 12px">
+          <h2 class="h2">By payment method</h2>
+          <div class="stack" style="gap: 8px"><div class="between num"><span>Card online (Stripe)</span><span>{{ pm.card }}</span></div><div class="meter"><span style="width: 76%"></span></div></div>
+          <div class="stack" style="gap: 8px"><div class="between num"><span>POS card machine</span><span>{{ pm.pos }}</span></div><div class="meter"><span style="width: 14%"></span></div></div>
+          <div class="stack" style="gap: 8px"><div class="between num"><span>POS cash</span><span>{{ pm.cash }}</span></div><div class="meter"><span style="width: 10%"></span></div></div>
+        </section>
+        <section class="card pad stack" style="gap: 12px">
+          <div class="between"><h2 class="h2">Stripe payouts</h2><span class="chip c-n">Not connected</span></div>
+          <a class="btn btn-s" href="Integrations.dc.html">Integrations</a>
+        </section>
+        <section class="card pad stack" style="gap: 8px">
+          <h2 class="h2">Cash flow</h2>
+          <div class="between num"><span class="sub">Money in (paid sales)</span><b>{{ cf.in }}</b></div>
+          <div class="between num"><span class="sub">Money out (expenses, refunds)</span><b>{{ cf.out }}</b></div>
+          <div class="between num divider" style="padding-top: 8px"><span>Net, before Stripe fees</span><b>{{ cf.net }}</b></div>
+        </section>
+      </aside>
+    </div>
+
+    <section class="card" style="overflow: hidden">
+      <div class="between pad" style="padding-bottom: 12px"><h2 class="h2">Operating expenses</h2><button class="btn btn-s btn-sm">Add expense with receipt</button></div>
+      <div class="tbox"><table class="t" style="min-width: 560px">
+        <thead><tr><th scope="col" style="width: 14%">Date</th><th scope="col" style="width: 34%">What</th><th scope="col" style="width: 18%">Category</th><th scope="col" style="width: 16%">Added by</th><th scope="col" class="r" style="width: 18%">Amount</th></tr></thead>
+        <tbody>
+          <tr><td class="small num" data-label="Date">10 Dec</td><td data-label="What">Courier, first week of December</td><td data-label="Category">Shipping</td><td data-label="Added by">Sir Loai</td><td class="r num" data-label="Amount">AED 1,560</td></tr>
+          <tr><td class="small num" data-label="Date">8 Dec</td><td data-label="What">Gift boxes and ribbon</td><td data-label="Category">Packaging</td><td data-label="Added by">Sir Tariq</td><td class="r num" data-label="Amount">AED 2,400</td></tr>
+          <tr><td class="small num" data-label="Date">5 Dec</td><td data-label="What">Instagram ads</td><td data-label="Category">Marketing</td><td data-label="Added by">Marketing</td><td class="r num" data-label="Amount">AED 1,200</td></tr>
+          <tr><td class="small num" data-label="Date">2 Dec</td><td data-label="What">Testers and blotter strips</td><td data-label="Category">Boutique</td><td data-label="Added by">Sir Tariq</td><td class="r num" data-label="Amount">AED 300</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row" style="text-align: left">Total</th><td><br></td><td><br></td><td><br></td><td class="r num">AED 5,460</td></tr></tfoot>
+      </table></div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = Object.assign({ theme: null }, {"per": "dec"}); }
+  ean(b) { let s = 0; for (let i = 0; i < 12; i++) s += Number(b[i]) * (i % 2 ? 3 : 1); return b + ((10 - s % 10) % 10); }
+  renderVals() {
+    const S = this.state, set = (o) => this.setState(o);
+    const theme = S.theme ?? this.props.theme ?? 'light';
+    const extra = (() => {
+const D = {
+  today: { label: 'today', pl: [['Gross sales', '2,392.00', 'R'], ['Discounts', '0.00', 'R', 1], ['Refunds', '0.00', 'R', 1], ['Sales after discounts and refunds', '2,392.00', 'R', 2], ['VAT inside sales (5%)', '113.90', 'R', 1], ['Net revenue', '2,278.10', 'R', 2], ['Payment processing fees', 'from Stripe', 'W', 1], ['Cost of goods sold', 'needs cost', 'N', 1], ['Gross profit', '—', 'N', 2], ['Operating expenses', '0.00', 'R', 1], ['Net profit', '—', 'N', 3]], pm: { card: 'AED 1,495', pos: 'AED 299', cash: 'AED 598' }, cf: { in: 'AED 2,392', out: 'AED 0', net: 'AED 2,392' } },
+  dec: { label: 'December so far', pl: [['Gross sales', '39,210.00', 'R'], ['Discounts (Stripe codes and in-store)', '1,436.00', 'R', 1], ['Refunds', '100.00', 'E', 1], ['Sales after discounts and refunds', '37,674.00', 'E', 2], ['VAT inside sales (5%)', '1,794.00', 'E', 1], ['Net revenue', '35,880.00', 'E', 2], ['Payment processing fees', 'from Stripe', 'W', 1], ['Cost of goods sold', 'needs cost', 'N', 1], ['Gross profit', '—', 'N', 2], ['Operating expenses', '5,460.00', 'R', 1], ['Net profit', '—', 'N', 3]], pm: { card: 'AED 28,704', pos: 'AED 5,382', cash: 'AED 3,588' }, cf: { in: 'AED 37,674', out: 'AED 5,560', net: 'AED 32,114' } }
+};
+const d = D[S.per];
+const ST = { R: ['Reconciled', 'c-ok'], E: ['Estimated', 'c-warn'], W: ['Waiting for Stripe', 'c-n'], N: ['Needs product cost', 'c-n'] };
+return {
+  periods: [['today', 'Today'], ['dec', 'December']].map(([id, l]) => ({ label: l, sel: S.per === id ? 'true' : 'false', pick: () => set({ per: id }) })), perLabel: d.label,
+  pl: d.pl.map(([label, amt, st, kind]) => ({ label, amt: kind === 1 && /^[0-9]/.test(amt) ? '− ' + amt : amt, st: ST[st][0], stClass: 'chip plain ' + ST[st][1],
+    labelStyle: kind === 2 || kind === 3 ? 'font-weight: 600;' : (kind === 1 ? 'font-weight: 500; padding-left: 28px;' : 'font-weight: 600;'),
+    amtStyle: kind === 2 || kind === 3 ? 'font-weight: 600;' : '' })),
+  pm: d.pm, cf: d.cf
+};
+    })();
+    return Object.assign({ theme, flip: () => this.setState({ theme: theme === 'dark' ? 'light' : 'dark' }) }, extra);
+  }
+}
+</script>
+</body>
+</html>

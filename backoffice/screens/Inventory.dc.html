@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UBANI · Inventory</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/95cf444b3241dd76887fbc7faab8bb1f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="theme-color" content="#1C1917">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Cormorant+Garamond:wght@500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="app" data-theme="{{ theme }}">
+  <div class="shell-nav"><dc-import name="Nav" active="inventory" theme="{{ theme }}" on-theme="{{ flip }}" hint-size="264px,1000px"></dc-import></div>
+  <main class="main">
+    <header class="top">
+      <div class="stack" style="gap: 4px">
+        <span class="crumb">Operations (ERP)</span>
+        <h1 class="h1">Inventory</h1>
+      </div>
+      <button class="btn btn-s">Export stock (CSV)</button>
+    </header>
+
+    <section class="kpis">
+      <div class="card kpi"><span class="kpi-l">On hand</span><span class="kpi-v">123</span><span class="kpi-s">Bottles for sale, all batches</span></div>
+      <div class="card kpi"><span class="kpi-l">Reserved</span><span class="kpi-v">3</span><span class="kpi-s">Checkouts and packed orders</span></div>
+      <div class="card kpi"><span class="kpi-l">Available</span><span class="kpi-v">120</span><span class="kpi-s">What POS and website can sell</span></div>
+      <div class="card kpi"><span class="kpi-l">Damaged or testers</span><span class="kpi-v">4</span><span class="kpi-s">Kept out of sale stock</span></div>
+    </section>
+
+    <div class="split">
+      <div class="stack" style="flex: 3 1 560px; min-width: 0; gap: 20px">
+        <section class="card" style="overflow: hidden">
+          <h2 class="h2 pad" style="padding-bottom: 12px">Stock by product</h2>
+          <div class="tbox"><table class="t" style="min-width: 640px">
+            <thead><tr><th scope="col" style="width: 26%">Product</th><th scope="col" class="r" style="width: 12%">On hand</th><th scope="col" class="r" style="width: 12%">Reserved</th><th scope="col" class="r" style="width: 13%">Available</th><th scope="col" class="r" style="width: 13%">Reorder at</th><th scope="col" style="width: 24%">Status</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-label="Product">001 The Origin<br><span class="small num">UB-001-EDP</span></th><td class="r num" data-label="On hand">64</td><td class="m-hide r num" data-label="Reserved">0</td><td class="r num" style="font-weight: 600" data-label="Available">64</td><td class="m-hide r num" data-label="Reorder at">20</td><td data-label="Status"><span class="chip c-ok">Healthy · ~21 days</span></td></tr>
+              <tr><th scope="row" data-label="Product">054 The Essence<br><span class="small num">UB-054-EDP</span></th><td class="r num" data-label="On hand">18</td><td class="m-hide r num" data-label="Reserved">1</td><td class="r num" style="font-weight: 600" data-label="Available">17</td><td class="m-hide r num" data-label="Reorder at">20</td><td data-label="Status"><span class="chip c-bad">Reorder · ~6 days</span></td></tr>
+              <tr><th scope="row" data-label="Product">249 The Legacy<br><span class="small num">UB-249-EDP</span></th><td class="r num" data-label="On hand">41</td><td class="m-hide r num" data-label="Reserved">2</td><td class="r num" style="font-weight: 600" data-label="Available">39</td><td class="m-hide r num" data-label="Reorder at">20</td><td data-label="Status"><span class="chip c-ok">Healthy · ~12 days</span></td></tr>
+            </tbody>
+          </table></div>
+        </section>
+
+        <section class="card" style="overflow: hidden">
+          <div class="pad stack" style="gap: 2px; padding-bottom: 12px"><h2 class="h2">Batches</h2></div>
+          <div class="tbox"><table class="t" style="min-width: 600px">
+            <thead><tr><th scope="col" style="width: 16%">Batch</th><th scope="col" style="width: 24%">Product</th><th scope="col" style="width: 18%">Made</th><th scope="col" class="r" style="width: 12%">Received</th><th scope="col" class="r" style="width: 10%">Left</th><th scope="col" style="width: 20%">Status</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" class="num" data-label="Batch">001-B01</th><td class="num" data-label="Product">UB-001-EDP</td><td class="small num" data-label="Made">2 Nov 2026</td><td class="r num" data-label="Received">80</td><td class="r num" data-label="Left">4</td><td data-label="Status"><span class="chip c-acc">Selling now</span></td></tr>
+              <tr><th scope="row" class="num" data-label="Batch">001-B02</th><td class="num" data-label="Product">UB-001-EDP</td><td class="small num" data-label="Made">28 Nov 2026</td><td class="r num" data-label="Received">60</td><td class="r num" data-label="Left">60</td><td data-label="Status"><span class="chip c-n">Next in line</span></td></tr>
+              <tr><th scope="row" class="num" data-label="Batch">054-B02</th><td class="num" data-label="Product">UB-054-EDP</td><td class="small num" data-label="Made">20 Nov 2026</td><td class="r num" data-label="Received">40</td><td class="r num" data-label="Left">18</td><td data-label="Status"><span class="chip c-acc">Selling now</span></td></tr>
+              <tr><th scope="row" class="num" data-label="Batch">249-B02</th><td class="num" data-label="Product">UB-249-EDP</td><td class="small num" data-label="Made">15 Nov 2026</td><td class="r num" data-label="Received">50</td><td class="r num" data-label="Left">11</td><td data-label="Status"><span class="chip c-acc">Selling now</span></td></tr>
+              <tr><th scope="row" class="num" data-label="Batch">249-B03</th><td class="num" data-label="Product">UB-249-EDP</td><td class="small num" data-label="Made">8 Dec 2026</td><td class="r num" data-label="Received">30</td><td class="r num" data-label="Left">30</td><td data-label="Status"><span class="chip c-n">Next in line</span></td></tr>
+            </tbody>
+          </table></div>
+        </section>
+
+        <section class="card" style="overflow: hidden">
+          <h2 class="h2 pad" style="padding-bottom: 12px">Stock movements</h2>
+          <div class="tbox"><table class="t" style="min-width: 640px">
+            <thead><tr><th scope="col" style="width: 16%">When</th><th scope="col" style="width: 18%">Batch</th><th scope="col" class="r" style="width: 10%">Change</th><th scope="col" style="width: 36%">Reason</th><th scope="col" style="width: 20%">By</th></tr></thead>
+            <tbody>
+              <tr><td class="num small" data-label="When">Today 09:20</td><td class="num" data-label="Batch">249-B02</td><td class="r num" data-label="Change">−2</td><td data-label="Reason">POS sale C-0318</td><td data-label="By">Aisha</td></tr>
+              <tr><td class="num small" data-label="When">Today 08:12</td><td class="num" data-label="Batch">249-B02</td><td class="r num" data-label="Change">2 held</td><td data-label="Reason">Reserved for UB-1048 until packed</td><td data-label="By">System</td></tr>
+              <tr><td class="num small" data-label="When">Fri 16:40</td><td class="num" data-label="Batch">249-B03</td><td class="r num" data-label="Change">+30</td><td data-label="Reason">Batch received, labels printed</td><td data-label="By">Sir Tariq</td></tr>
+              <tr><td class="num small" data-label="When">Thu 12:05</td><td class="num" data-label="Batch">054-B02</td><td class="r num" data-label="Change">−1</td><td data-label="Reason">Opened as a boutique tester</td><td data-label="By">Sir Tariq</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+      </div>
+
+      <aside class="card pad stack side-sticky" aria-label="Stock actions" style="flex: 2 1 340px; min-width: 0; gap: 16px">
+        <div class="seg" role="tablist" aria-label="Stock action"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3"><button role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" style="flex: 1">{{ t.label }}</button></sc-for></div>
+        <sc-if value="{{ isReceive }}" hint-placeholder-val="{{ true }}">
+          <div class="stack">
+            <h2 class="h2">Receive a batch</h2>
+            <label class="lab">Product<select class="fld"><option>001 The Origin · UB-001-EDP</option><option selected>054 The Essence · UB-054-EDP</option><option>249 The Legacy · UB-249-EDP</option></select></label>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+              <label class="lab">Batch number<input class="fld num" value="054-B03"></label>
+              <label class="lab">Bottles<input class="fld num" type="number" value="60"></label>
+              <label class="lab">Made on<input class="fld num" value="10 Dec 2026"></label>
+              <label class="lab">Cost per bottle<input class="fld num" value="" placeholder="Cost per bottle"></label>
+            </div>
+            <button class="btn btn-p btn-lg" onClick="{{ saveRecv }}">Add 60 bottles and print labels</button>
+            <sc-if value="{{ recvSaved }}" hint-placeholder-val="{{ false }}"><p role="status" class="ok-box" style="margin: 0">Batch 054-B03 added. POS and website can sell 054 again.</p></sc-if>
+          </div>
+        </sc-if>
+        <sc-if value="{{ isAdjust }}" hint-placeholder-val="{{ false }}">
+          <div class="stack">
+            <h2 class="h2">Adjust a count</h2>
+            <label class="lab">Batch<select class="fld"><option>249-B02 · 11 left</option><option>001-B01 · 4 left</option><option>054-B02 · 18 left</option></select></label>
+            <label class="lab">Reason (required)<select class="fld"><option>Broken or damaged</option><option>Opened as a tester</option><option>Gift or sample</option><option>Shelf count was different</option></select></label>
+            <div class="row"><button class="btn btn-s btn-sq" aria-label="One less" onClick="{{ adjMinus }}">−</button><span class="num" style="flex: 1; text-align: center; font-size: 26px; font-weight: 600">{{ adjLabel }}</span><button class="btn btn-s btn-sq" aria-label="One more" onClick="{{ adjPlus }}">+</button></div>
+            <button class="btn btn-p btn-lg" onClick="{{ saveAdj }}">Save adjustment</button>
+            <sc-if value="{{ adjSaved }}" hint-placeholder-val="{{ false }}"><p role="status" class="ok-box" style="margin: 0">Saved with your name, the time and the reason.</p></sc-if>
+          </div>
+        </sc-if>
+        <sc-if value="{{ isLevels }}" hint-placeholder-val="{{ false }}">
+          <div class="stack">
+            <h2 class="h2">Reorder levels</h2>
+            <label class="lab">001 The Origin<input class="fld num" type="number" value="20"></label>
+            <label class="lab">054 The Essence<input class="fld num" type="number" value="20"></label>
+            <label class="lab">249 The Legacy<input class="fld num" type="number" value="20"></label>
+            <button class="btn btn-p btn-lg">Save levels</button>
+          </div>
+        </sc-if>
+      </aside>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = Object.assign({ theme: null }, {"tab": "receive", "recv": false, "adj": -1, "adjSaved": false}); }
+  ean(b) { let s = 0; for (let i = 0; i < 12; i++) s += Number(b[i]) * (i % 2 ? 3 : 1); return b + ((10 - s % 10) % 10); }
+  renderVals() {
+    const S = this.state, set = (o) => this.setState(o);
+    const theme = S.theme ?? this.props.theme ?? 'light';
+    const extra = (() => {
+return {
+  tabs: [['receive', 'Receive'], ['adjust', 'Adjust'], ['levels', 'Reorder']].map(([id, l]) => ({ label: l, sel: S.tab === id ? 'true' : 'false', pick: () => set({ tab: id }) })),
+  isReceive: S.tab === 'receive', isAdjust: S.tab === 'adjust', isLevels: S.tab === 'levels',
+  recvSaved: S.recv, saveRecv: () => set({ recv: true }),
+  adjLabel: (S.adj > 0 ? '+' : '') + S.adj + ' bottle' + (Math.abs(S.adj) === 1 ? '' : 's'),
+  adjMinus: () => set({ adj: S.adj - 1, adjSaved: false }), adjPlus: () => set({ adj: S.adj + 1, adjSaved: false }),
+  saveAdj: () => set({ adjSaved: true }), adjSaved: S.adjSaved
+};
+    })();
+    return Object.assign({ theme, flip: () => this.setState({ theme: theme === 'dark' ? 'light' : 'dark' }) }, extra);
+  }
+}
+</script>
+</body>
+</html>

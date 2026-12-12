@@ -1,0 +1,929 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-11T20:30:00Z"
+  },
+  "title": "UBANI back office",
+  "launch": {
+    "view": "canvas",
+    "page": "workspace"
+  },
+  "pages": [
+    {
+      "id": "workspace",
+      "name": "1 · Workspace"
+    },
+    {
+      "id": "sales",
+      "name": "2 · Sales & Commerce"
+    },
+    {
+      "id": "crm",
+      "name": "3 · Customers (CRM)"
+    },
+    {
+      "id": "ops",
+      "name": "4 · Operations (ERP)"
+    },
+    {
+      "id": "finance",
+      "name": "5 · Finance & Analytics"
+    },
+    {
+      "id": "admin",
+      "name": "6 · Administration"
+    },
+    {
+      "id": "devices",
+      "name": "Phone & iPad"
+    },
+    {
+      "id": "backend",
+      "name": "Backend & system"
+    }
+  ],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1240,
+      "title": "Overview",
+      "page": "workspace",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Notifications.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 1100,
+      "title": "Notifications",
+      "page": "workspace",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "SignIn.dc.html": {
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Sign-in",
+      "page": "workspace",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Pos.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1180,
+      "title": "Point of Sale",
+      "page": "sales",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "PosClose.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 1100,
+      "title": "POS · cash register",
+      "page": "sales",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Orders.dc.html": {
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 1240,
+      "title": "Orders",
+      "page": "sales",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Returns.dc.html": {
+      "x": 4560,
+      "y": 0,
+      "w": 1440,
+      "h": 1160,
+      "title": "Orders · returns and store credit",
+      "page": "sales",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Availability.dc.html": {
+      "x": 6080,
+      "y": 0,
+      "w": 1440,
+      "h": 1100,
+      "title": "Online store availability",
+      "page": "sales",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Promotions.dc.html": {
+      "x": 7600,
+      "y": 0,
+      "w": 1440,
+      "h": 1320,
+      "title": "Promotions & analytics (Stripe)",
+      "page": "sales",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Customers.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1180,
+      "title": "Customers",
+      "page": "crm",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Email.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 1180,
+      "title": "Marketing",
+      "page": "crm",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Product.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1300,
+      "title": "Products",
+      "page": "ops",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Inventory.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 1300,
+      "title": "Inventory",
+      "page": "ops",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Fulfil.dc.html": {
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 1300,
+      "title": "Fulfilment",
+      "page": "ops",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "PhoneFulfil.dc.html": {
+      "x": 0,
+      "y": 1700,
+      "w": 390,
+      "h": 844,
+      "title": "Phone · orders to pack",
+      "page": "ops",
+      "is_interactive": true
+    },
+    "PhoneOrder.dc.html": {
+      "x": 470,
+      "y": 1700,
+      "w": 390,
+      "h": 844,
+      "title": "Phone · pack by scanning",
+      "page": "ops",
+      "is_interactive": true
+    },
+    "Money.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1300,
+      "title": "Finance",
+      "page": "finance",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Reports.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 1160,
+      "title": "Reports",
+      "page": "finance",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Team.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1160,
+      "title": "Team management",
+      "page": "admin",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Roles.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 1300,
+      "title": "Roles & permissions",
+      "page": "admin",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Audit.dc.html": {
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 1100,
+      "title": "Audit logs",
+      "page": "admin",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Integrations.dc.html": {
+      "x": 4560,
+      "y": 0,
+      "w": 1440,
+      "h": 1100,
+      "title": "Integrations",
+      "page": "admin",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Settings.dc.html": {
+      "x": 6080,
+      "y": 0,
+      "w": 1440,
+      "h": 1160,
+      "title": "Settings",
+      "page": "admin",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Nav.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 264,
+      "h": 1000,
+      "title": "Sidebar (shared component)",
+      "page": "backend",
+      "is_interactive": true
+    },
+    "Modules.dc.html": {
+      "x": 344,
+      "y": 0,
+      "w": 1440,
+      "h": 1500,
+      "title": "All 25 modules and their phase",
+      "page": "backend",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Functions.dc.html": {
+      "x": 0,
+      "y": 1800,
+      "w": 1440,
+      "h": 3800,
+      "title": "Backend functions",
+      "page": "backend",
+      "expand": "fill"
+    },
+    "Data.dc.html": {
+      "x": 1520,
+      "y": 1800,
+      "w": 1440,
+      "h": 3000,
+      "title": "Data, roles and messages",
+      "page": "backend",
+      "expand": "fill"
+    },
+    "PhMain.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Phone · Overview",
+      "page": "devices",
+      "is_interactive": true
+    },
+    "IpMain.dc.html": {
+      "x": 430,
+      "y": 0,
+      "w": 820,
+      "h": 1180,
+      "title": "iPad · Overview",
+      "page": "devices",
+      "is_interactive": true
+    },
+    "PhNotifications.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Phone · Notifications",
+      "page": "devices",
+      "is_interactive": true
+    },
+    "IpNotifications.dc.html": {
+      "x": 1840,
+      "y": 0,
+      "w": 820,
+      "h": 1180,
+      "title": "iPad · Notifications",
+      "page": "devices",
+      "is_interactive": true
+    },
+    "PhSignIn.dc.html": {
+      "x": 2820,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Phone · Sign-in",
+      "page": "devices",
+      "is_interactive": true
+    },
+    "IpSignIn.dc.html": {
+      "x": 3250,
+      "y": 0,
+      "w": 820,
+      "h": 1180,
+      "title": "iPad · Sign-in",
+      "page": "devices",
+      "is_interactive": true
+    },
+    "PhPos.dc.html": {
+      "x": 0,
+      "y": 1600,
+      "w": 390,
+      "h": 844,
+      "title": "Phone · Point of Sale",
+      "page": "devices",
+      "is_interactive": true
+    },
+    "IpPos.dc.html": {
+      "x": 430,
+      "y": 1600,
+      "w": 820,
+      "h": 1180,
+      "title": "iPad · Point of Sale",
+      "page": "devices",
+      "is_interactive": true
+    },
+    "PhPosClose.dc.html": {
+      "x": 1410,
+      "y": 1600,
+      "w": 390,
+      "h": 844,
+      "title": "Phone · Cash register",
+      "page": "devices",
+      "is_interactive": true
+    },
+    "IpPosClose.dc.html": {
+      "x": 1840,
+      "y": 1600,
+      "w": 820,
+      "h": 1180,
+      "title": "iPad · Cash register",
+      "page": "devices",
+      "is_interactive": true
+    },
+    "PhOrders.dc.html": {
+      "x": 2820,
+      "y": 1600,
+      "w": 390,
+      "h": 844,
+      "title": "Phone · Orders",
+      "page": "devices",
+      "is_interactive": true
+    },
+    "IpOrders.dc.html": {
+      "x": 3250,
+      "y": 1600,
+      "w": 820,
+      "h": 1180,
+      "title": "iPad · Orders",
+      "page": "devices",
+      "is_interactive": true
+    },
+    "PhReturns.dc.html": {
+      "x": 4230,
+      "y": 1600,
+      "w": 390,
+      "h": 844,
+      "title": "Phone · Returns",
+      "page": "devices",
+      "is_interactive": true
+    },
+    "IpReturns.dc.html": {
+      "x": 4660,
+      "y": 1600,
+      "w": 820,
+      "h": 1180,
+      "title": "iPad · Returns",
+      "page": "devices",
+      "is_interactive": true
+    },
+    "PhAvailability.dc.html": {
+      "x": 0,
+      "y": 3200,
+      "w": 390,
+      "h": 844,
+      "title": "Phone · Online availability",
+      "page": "devices",
+      "is_interactive": true
+    },
+    "IpAvailability.dc.html": {
+      "x": 430,
+      "y": 3200,
+      "w": 820,
+      "h": 1180,
+      "title": "iPad · Online availability",
+      "page": "devices",
+      "is_interactive": true
+    },
+    "PhPromotions.dc.html": {
+      "x": 1410,
+      "y": 3200,
+      "w": 390,
+      "h": 844,
+      "title": "Phone · Promotions",
+      "page": "devices",
+      "is_interactive": true
+    },
+    "IpPromotions.dc.html": {
+      "x": 1840,
+      "y": 3200,
+      "w": 820,
+      "h": 1180,
+      "title": "iPad · Promotions",
+      "page": "devices",
+      "is_interactive": true
+    },
+    "PhCustomers.dc.html": {
+      "x": 0,
+      "y": 4800,
+      "w": 390,
+      "h": 844,
+      "title": "Phone · Customers",
+      "page": "devices",
+      "is_interactive": true
+    },
+    "IpCustomers.dc.html": {
+      "x": 430,
+      "y": 4800,
+      "w": 820,
+      "h": 1180,
+      "title": "iPad · Customers",
+      "page": "devices",
+      "is_interactive": true
+    },
+    "PhEmail.dc.html": {
+      "x": 1410,
+      "y": 4800,
+      "w": 390,
+      "h": 844,
+      "title": "Phone · Marketing",
+      "page": "devices",
+      "is_interactive": true
+    },
+    "IpEmail.dc.html": {
+      "x": 1840,
+      "y": 4800,
+      "w": 820,
+      "h": 1180,
+      "title": "iPad · Marketing",
+      "page": "devices",
+      "is_interactive": true
+    },
+    "PhProduct.dc.html": {
+      "x": 0,
+      "y": 6400,
+      "w": 390,
+      "h": 844,
+      "title": "Phone · Products",
+      "page": "devices",
+      "is_interactive": true
+    },
+    "IpProduct.dc.html": {
+      "x": 430,
+      "y": 6400,
+      "w": 820,
+      "h": 1180,
+      "title": "iPad · Products",
+      "page": "devices",
+      "is_interactive": true
+    },
+    "PhInventory.dc.html": {
+      "x": 1410,
+      "y": 6400,
+      "w": 390,
+      "h": 844,
+      "title": "Phone · Inventory",
+      "page": "devices",
+      "is_interactive": true
+    },
+    "IpInventory.dc.html": {
+      "x": 1840,
+      "y": 6400,
+      "w": 820,
+      "h": 1180,
+      "title": "iPad · Inventory",
+      "page": "devices",
+      "is_interactive": true
+    },
+    "PhFulfil.dc.html": {
+      "x": 2820,
+      "y": 6400,
+      "w": 390,
+      "h": 844,
+      "title": "Phone · Fulfilment",
+      "page": "devices",
+      "is_interactive": true
+    },
+    "IpFulfil.dc.html": {
+      "x": 3250,
+      "y": 6400,
+      "w": 820,
+      "h": 1180,
+      "title": "iPad · Fulfilment",
+      "page": "devices",
+      "is_interactive": true
+    },
+    "PhMoney.dc.html": {
+      "x": 0,
+      "y": 8000,
+      "w": 390,
+      "h": 844,
+      "title": "Phone · Finance",
+      "page": "devices",
+      "is_interactive": true
+    },
+    "IpMoney.dc.html": {
+      "x": 430,
+      "y": 8000,
+      "w": 820,
+      "h": 1180,
+      "title": "iPad · Finance",
+      "page": "devices",
+      "is_interactive": true
+    },
+    "PhReports.dc.html": {
+      "x": 1410,
+      "y": 8000,
+      "w": 390,
+      "h": 844,
+      "title": "Phone · Reports",
+      "page": "devices",
+      "is_interactive": true
+    },
+    "IpReports.dc.html": {
+      "x": 1840,
+      "y": 8000,
+      "w": 820,
+      "h": 1180,
+      "title": "iPad · Reports",
+      "page": "devices",
+      "is_interactive": true
+    },
+    "PhTeam.dc.html": {
+      "x": 0,
+      "y": 9600,
+      "w": 390,
+      "h": 844,
+      "title": "Phone · Team management",
+      "page": "devices",
+      "is_interactive": true
+    },
+    "IpTeam.dc.html": {
+      "x": 430,
+      "y": 9600,
+      "w": 820,
+      "h": 1180,
+      "title": "iPad · Team management",
+      "page": "devices",
+      "is_interactive": true
+    },
+    "PhRoles.dc.html": {
+      "x": 1410,
+      "y": 9600,
+      "w": 390,
+      "h": 844,
+      "title": "Phone · Roles & permissions",
+      "page": "devices",
+      "is_interactive": true
+    },
+    "IpRoles.dc.html": {
+      "x": 1840,
+      "y": 9600,
+      "w": 820,
+      "h": 1180,
+      "title": "iPad · Roles & permissions",
+      "page": "devices",
+      "is_interactive": true
+    },
+    "PhAudit.dc.html": {
+      "x": 2820,
+      "y": 9600,
+      "w": 390,
+      "h": 844,
+      "title": "Phone · Audit logs",
+      "page": "devices",
+      "is_interactive": true
+    },
+    "IpAudit.dc.html": {
+      "x": 3250,
+      "y": 9600,
+      "w": 820,
+      "h": 1180,
+      "title": "iPad · Audit logs",
+      "page": "devices",
+      "is_interactive": true
+    },
+    "PhIntegrations.dc.html": {
+      "x": 4230,
+      "y": 9600,
+      "w": 390,
+      "h": 844,
+      "title": "Phone · Integrations",
+      "page": "devices",
+      "is_interactive": true
+    },
+    "IpIntegrations.dc.html": {
+      "x": 4660,
+      "y": 9600,
+      "w": 820,
+      "h": 1180,
+      "title": "iPad · Integrations",
+      "page": "devices",
+      "is_interactive": true
+    },
+    "PhSettings.dc.html": {
+      "x": 0,
+      "y": 11200,
+      "w": 390,
+      "h": 844,
+      "title": "Phone · Settings",
+      "page": "devices",
+      "is_interactive": true
+    },
+    "IpSettings.dc.html": {
+      "x": 430,
+      "y": 11200,
+      "w": 820,
+      "h": 1180,
+      "title": "iPad · Settings",
+      "page": "devices",
+      "is_interactive": true
+    },
+    "PhModules.dc.html": {
+      "x": 0,
+      "y": 12800,
+      "w": 390,
+      "h": 844,
+      "title": "Phone · All modules",
+      "page": "devices",
+      "is_interactive": true
+    },
+    "IpModules.dc.html": {
+      "x": 430,
+      "y": 12800,
+      "w": 820,
+      "h": 1180,
+      "title": "iPad · All modules",
+      "page": "devices",
+      "is_interactive": true
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Notifications.dc.html",
+    "SignIn.dc.html",
+    "Pos.dc.html",
+    "PosClose.dc.html",
+    "Orders.dc.html",
+    "Returns.dc.html",
+    "Availability.dc.html",
+    "Promotions.dc.html",
+    "Customers.dc.html",
+    "Email.dc.html",
+    "Product.dc.html",
+    "Inventory.dc.html",
+    "Fulfil.dc.html",
+    "PhoneFulfil.dc.html",
+    "PhoneOrder.dc.html",
+    "Money.dc.html",
+    "Reports.dc.html",
+    "Team.dc.html",
+    "Roles.dc.html",
+    "Audit.dc.html",
+    "Integrations.dc.html",
+    "Settings.dc.html",
+    "Nav.dc.html",
+    "Modules.dc.html",
+    "Functions.dc.html",
+    "Data.dc.html",
+    "PhMain.dc.html",
+    "IpMain.dc.html",
+    "PhNotifications.dc.html",
+    "IpNotifications.dc.html",
+    "PhSignIn.dc.html",
+    "IpSignIn.dc.html",
+    "PhPos.dc.html",
+    "IpPos.dc.html",
+    "PhPosClose.dc.html",
+    "IpPosClose.dc.html",
+    "PhOrders.dc.html",
+    "IpOrders.dc.html",
+    "PhReturns.dc.html",
+    "IpReturns.dc.html",
+    "PhAvailability.dc.html",
+    "IpAvailability.dc.html",
+    "PhPromotions.dc.html",
+    "IpPromotions.dc.html",
+    "PhCustomers.dc.html",
+    "IpCustomers.dc.html",
+    "PhEmail.dc.html",
+    "IpEmail.dc.html",
+    "PhProduct.dc.html",
+    "IpProduct.dc.html",
+    "PhInventory.dc.html",
+    "IpInventory.dc.html",
+    "PhFulfil.dc.html",
+    "IpFulfil.dc.html",
+    "PhMoney.dc.html",
+    "IpMoney.dc.html",
+    "PhReports.dc.html",
+    "IpReports.dc.html",
+    "PhTeam.dc.html",
+    "IpTeam.dc.html",
+    "PhRoles.dc.html",
+    "IpRoles.dc.html",
+    "PhAudit.dc.html",
+    "IpAudit.dc.html",
+    "PhIntegrations.dc.html",
+    "IpIntegrations.dc.html",
+    "PhSettings.dc.html",
+    "IpSettings.dc.html",
+    "PhModules.dc.html",
+    "IpModules.dc.html"
+  ],
+  "notes": {
+    "t1": {
+      "x": 0,
+      "y": -300,
+      "text": "Workspace",
+      "kind": "title1",
+      "maxW": 4480,
+      "page": "workspace"
+    },
+    "t2": {
+      "x": 0,
+      "y": -300,
+      "text": "Sales & Commerce",
+      "kind": "title1",
+      "maxW": 9040,
+      "page": "sales"
+    },
+    "t3": {
+      "x": 0,
+      "y": -300,
+      "text": "Customers (CRM)",
+      "kind": "title1",
+      "maxW": 2960,
+      "page": "crm"
+    },
+    "t4": {
+      "x": 0,
+      "y": -300,
+      "text": "Operations (ERP)",
+      "kind": "title1",
+      "maxW": 4480,
+      "page": "ops"
+    },
+    "t4b": {
+      "x": 0,
+      "y": 1400,
+      "text": "Fulfilment on the phone",
+      "kind": "title1",
+      "maxW": 1800,
+      "page": "ops"
+    },
+    "t5": {
+      "x": 0,
+      "y": -300,
+      "text": "Finance & Analytics",
+      "kind": "title1",
+      "maxW": 2960,
+      "page": "finance"
+    },
+    "t6": {
+      "x": 0,
+      "y": -300,
+      "text": "Administration",
+      "kind": "title1",
+      "maxW": 7520,
+      "page": "admin"
+    },
+    "t7": {
+      "x": 0,
+      "y": -300,
+      "text": "Backend & system",
+      "kind": "title1",
+      "maxW": 2960,
+      "page": "backend"
+    },
+    "t7b": {
+      "x": 0,
+      "y": 1560,
+      "text": "Behind the screens",
+      "kind": "title1",
+      "maxW": 2960,
+      "page": "backend"
+    },
+    "dv_0": {
+      "x": 0,
+      "y": -260,
+      "text": "Workspace",
+      "kind": "title1",
+      "maxW": 5480,
+      "page": "devices"
+    },
+    "dv_6": {
+      "x": 0,
+      "y": 1340,
+      "text": "Sales & Commerce",
+      "kind": "title1",
+      "maxW": 5480,
+      "page": "devices"
+    },
+    "dv_14": {
+      "x": 0,
+      "y": 2940,
+      "text": "Sales & Commerce (continued)",
+      "kind": "title1",
+      "maxW": 5480,
+      "page": "devices"
+    },
+    "dv_18": {
+      "x": 0,
+      "y": 4540,
+      "text": "Customers (CRM)",
+      "kind": "title1",
+      "maxW": 5480,
+      "page": "devices"
+    },
+    "dv_22": {
+      "x": 0,
+      "y": 6140,
+      "text": "Operations (ERP)",
+      "kind": "title1",
+      "maxW": 5480,
+      "page": "devices"
+    },
+    "dv_28": {
+      "x": 0,
+      "y": 7740,
+      "text": "Finance & Analytics",
+      "kind": "title1",
+      "maxW": 5480,
+      "page": "devices"
+    },
+    "dv_32": {
+      "x": 0,
+      "y": 9340,
+      "text": "Administration",
+      "kind": "title1",
+      "maxW": 5480,
+      "page": "devices"
+    },
+    "dv_40": {
+      "x": 0,
+      "y": 10940,
+      "text": "Administration (continued)",
+      "kind": "title1",
+      "maxW": 5480,
+      "page": "devices"
+    },
+    "dv_42": {
+      "x": 0,
+      "y": 12540,
+      "text": "Directory",
+      "kind": "title1",
+      "maxW": 5480,
+      "page": "devices"
+    }
+  },
+  "designSystems": []
+}

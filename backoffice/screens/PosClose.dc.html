@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UBANI · POS cash register</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/95cf444b3241dd76887fbc7faab8bb1f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="theme-color" content="#1C1917">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Cormorant+Garamond:wght@500;600&amp;family=JetBrains+Mono:wght@500&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}.main .num{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums slashed-zero;letter-spacing:-.01em}</style>
+</helmet>
+<div class="app" data-theme="{{ theme }}">
+  <div class="shell-nav"><dc-import name="Nav" active="pos" theme="{{ theme }}" on-theme="{{ flip }}" hint-size="264px,1000px"></dc-import></div>
+  <main class="main">
+    <header class="top">
+      <div class="stack" style="gap: 4px">
+        <span class="crumb">Sales &amp; Commerce · Point of Sale</span>
+        <h1 class="h1">Cash register</h1>
+      </div>
+      <a class="btn btn-s" href="Pos.dc.html">Back to sale</a>
+    </header>
+
+    <section class="kpis">
+      <div class="card kpi"><span class="kpi-l">Opening float</span><span class="kpi-v">AED 500</span><span class="kpi-s">Counted 09:00 by Aisha</span></div>
+      <div class="card kpi"><span class="kpi-l">Cash sales</span><span class="kpi-v">AED 598</span><span class="kpi-s">1 sale</span></div>
+      <div class="card kpi"><span class="kpi-l">Card machine</span><span class="kpi-v">AED 299</span><span class="kpi-s">1 sale</span></div>
+      <div class="card kpi"><span class="kpi-l">Cash refunds</span><span class="kpi-v">AED 0</span><span class="kpi-s">Store credit used: AED 0</span></div>
+    </section>
+
+    <div class="split">
+      <div class="stack" style="flex: 3 1 520px; min-width: 0; gap: 20px">
+        <section class="card" style="overflow: hidden">
+          <h2 class="h2 pad" style="padding-bottom: 12px">Today’s counter sales</h2>
+          <div class="tbox"><table class="t" style="min-width: 560px">
+            <thead><tr><th scope="col" style="width: 16%">Sale</th><th scope="col" style="width: 12%">Time</th><th scope="col" style="width: 36%">Products</th><th scope="col" style="width: 18%">Paid with</th><th scope="col" class="r" style="width: 18%">Total</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" class="num" data-label="Sale">C-0317</th><td class="num" data-label="Time">09:05</td><td class="num" data-label="Products">1 × UB-001-EDP · 001-B01</td><td data-label="Paid with">Card machine</td><td class="r num" data-label="Total">AED 299</td></tr>
+              <tr><th scope="row" class="num" data-label="Sale">C-0318</th><td class="num" data-label="Time">09:20</td><td class="num" data-label="Products">2 × UB-249-EDP · 249-B02</td><td data-label="Paid with">Cash</td><td class="r num" data-label="Total">AED 598</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+        <section class="card" style="overflow: hidden">
+          <h2 class="h2 pad" style="padding-bottom: 12px">Last closes</h2>
+          <div class="tbox"><table class="t" style="min-width: 560px">
+            <thead><tr><th scope="col" style="width: 22%">Day</th><th scope="col" style="width: 22%">Closed by</th><th scope="col" class="r" style="width: 20%">Expected cash</th><th scope="col" class="r" style="width: 18%">Counted</th><th scope="col" class="r" style="width: 18%">Difference</th></tr></thead>
+            <tbody>
+              <tr><td data-label="Day">Fri 11 Dec</td><td data-label="Closed by">Aisha</td><td class="r num" data-label="Expected cash">AED 1,696</td><td class="r num" data-label="Counted">AED 1,696</td><td class="r" data-label="Difference"><span class="chip c-ok">0</span></td></tr>
+              <tr><td data-label="Day">Thu 10 Dec</td><td data-label="Closed by">Aisha</td><td class="r num" data-label="Expected cash">AED 1,397</td><td class="r num" data-label="Counted">AED 1,387</td><td class="r" data-label="Difference"><span class="chip c-bad">− 10 · note</span></td></tr>
+              <tr><td data-label="Day">Wed 9 Dec</td><td data-label="Closed by">Johnwell</td><td class="r num" data-label="Expected cash">AED 1,098</td><td class="r num" data-label="Counted">AED 1,098</td><td class="r" data-label="Difference"><span class="chip c-ok">0</span></td></tr>
+            </tbody>
+          </table></div>
+        </section>
+      </div>
+
+      <aside class="card pad stack" aria-label="Count the drawer" style="flex: 2 1 340px; min-width: 0; gap: 16px; border-color: var(--accent)">
+        <h2 class="h2">Count the drawer</h2>
+        <div class="between num"><span class="sub">Float + cash sales − cash refunds</span><b>AED 1,098</b></div>
+        <label class="lab">Cash counted (AED)<input class="fld num" type="number" inputmode="decimal" enterkeyhint="done" value="{{ counted }}" onInput="{{ typeCount }}" style="font-weight: 600"></label>
+        <div role="status" class="{{ diffClass }}">{{ diffText }}</div>
+        <sc-if value="{{ needNote }}" hint-placeholder-val="{{ false }}"><label class="lab">Note (required)<textarea class="fld" rows="2" placeholder="What happened?"></textarea></label></sc-if>
+        <button class="btn btn-p btn-lg" onClick="{{ close }}">Close the register</button>
+        <sc-if value="{{ closed }}" hint-placeholder-val="{{ false }}"><p role="status" class="ok-box" style="margin: 0">Register closed and saved to Finance. The Owner gets tonight’s summary.</p></sc-if>
+      </aside>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = Object.assign({ theme: null }, {"counted": "1098", "closed": false}); }
+  ean(b) { let s = 0; for (let i = 0; i < 12; i++) s += Number(b[i]) * (i % 2 ? 3 : 1); return b + ((10 - s % 10) % 10); }
+  renderVals() {
+    const S = this.state, set = (o) => this.setState(o);
+    const theme = S.theme ?? this.props.theme ?? 'light';
+    const extra = (() => {
+const n = Number(S.counted), d = (isNaN(n) ? 0 : n) - 1098, ok = d === 0;
+return {
+  counted: S.counted, typeCount: (e) => set({ counted: e.target.value, closed: false }),
+  diffText: ok ? 'Matches, nothing missing' : (d > 0 ? 'AED ' + d + ' more than expected.' : 'AED ' + Math.abs(d) + ' short.'),
+  diffClass: ok ? 'ok-box' : 'bad-box', needNote: !ok, close: () => set({ closed: true }), closed: S.closed
+};
+    })();
+    return Object.assign({ theme, flip: () => this.setState({ theme: theme === 'dark' ? 'light' : 'dark' }) }, extra);
+  }
+}
+</script>
+</body>
+</html>

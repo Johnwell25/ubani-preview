@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UBANI · Point of Sale</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/95cf444b3241dd76887fbc7faab8bb1f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="theme-color" content="#1C1917">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Cormorant+Garamond:wght@500;600&amp;family=JetBrains+Mono:wght@500&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}.main .num{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums slashed-zero;letter-spacing:-.01em}</style>
+<style>.pos-bar{display:none}@media (max-width:760px){.pos-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;position:sticky;bottom:0;z-index:15;margin:0 -16px -40px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--line)}[data-theme=dark] .pos-bar{background:rgba(28,25,23,.92)}}</style>
+</helmet>
+<div class="app" data-theme="{{ theme }}">
+  <div class="shell-nav"><dc-import name="Nav" active="pos" theme="{{ theme }}" on-theme="{{ flip }}" hint-size="264px,1000px"></dc-import></div>
+  <main class="main">
+    <header class="top">
+      <div class="stack" style="gap: 4px">
+        <span class="crumb">Sales &amp; Commerce</span>
+        <h1 class="h1">Point of Sale</h1>
+        <span class="sub num">Aisha · register open since 09:00 · today 2 sales, AED 897</span>
+      </div>
+      <div class="row" style="flex-wrap: wrap">
+        <div class="seg" role="tablist" aria-label="POS mode">
+          <sc-for list="{{ modes }}" as="m" hint-placeholder-count="2"><button role="tab" aria-selected="{{ m.sel }}" onClick="{{ m.pick }}">{{ m.label }}</button></sc-for>
+        </div>
+        <a class="btn btn-s" href="PosClose.dc.html">Cash register</a>
+      </div>
+    </header>
+
+    <sc-if value="{{ selling }}" hint-placeholder-val="{{ true }}">
+    <div class="split">
+      <section class="stack" aria-label="Add bottles" style="flex: 3 1 520px; min-width: 0; gap: 16px">
+        <div class="card pad stack" style="gap: 12px; border-color: var(--accent)">
+          <label class="lab" style="color: var(--accent-text)">Type the SKU or product number
+            <span class="row">
+              <input class="fld num" value="{{ scan }}" onInput="{{ typeScan }}" onKeyDown="{{ scanKey }}" placeholder="054 or UB-054-EDP" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done" style="flex: 1">
+              <button class="btn btn-p" onClick="{{ doScan }}" style="height: 44px">Add</button>
+            </span>
+          </label>
+          <span role="status" style="{{ scanMsgStyle }}">{{ scanMsg }}</span>
+        </div>
+        <span class="h3">Or tap a product</span>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
+          <sc-for list="{{ scents }}" as="s" hint-placeholder-count="3">
+            <div class="card" style="{{ s.card }}">
+              <div class="between" style="align-items: flex-start"><span class="serif" style="font-size: 44px; line-height: 1; color: var(--accent-text)">{{ s.code }}</span><span class="{{ s.stockClass }}">{{ s.stock }}</span></div>
+              <div class="stack" style="gap: 3px"><b style="font-size: 17px">{{ s.name }}</b><span class="small num">{{ s.sku }} · {{ s.ean }}</span></div>
+              <div class="row">
+                <button class="btn btn-s btn-sq" aria-label="{{ s.minusLabel }}" onClick="{{ s.minus }}" disabled="{{ s.noMinus }}">−</button>
+                <span class="num" aria-live="polite" style="flex: 1; text-align: center; font-size: 28px; font-weight: 600">{{ s.qty }}</span>
+                <button class="btn btn-p btn-sq" aria-label="{{ s.plusLabel }}" onClick="{{ s.plus }}">+</button>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <div class="card pad" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+          <label class="lab">Customer phone (optional)<input class="fld num" type="tel" inputmode="tel" autocomplete="tel" value="050 412 7781"></label>
+          <div class="lab">Found in customers
+            <a href="Customers.dc.html" class="found"><b>Mariam A.</b><span class="small">4 orders · AED 299 credit</span></a>
+          </div>
+          <label class="check" style="grid-column: 1 / -1"><input type="checkbox" checked="{{ optIn }}" onChange="{{ toggleOpt }}">She agreed to get UBANI emails</label>
+        </div>
+      </section>
+
+      <aside class="card pad stack" aria-label="Ticket" style="flex: 2 1 340px; min-width: 0; gap: 16px">
+        <h2 class="h2">Ticket</h2>
+        <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><p class="sub" style="margin: 0; padding: 20px; border: 1px dashed var(--line); border-radius: 12px; text-align: center">Type a SKU or tap a product to start</p></sc-if>
+        <sc-for list="{{ lines }}" as="l" hint-placeholder-count="2">
+          <div class="between num" style="font-size: 15px; align-items: flex-start"><span class="stack" style="gap: 2px"><span>{{ l.qty }} × {{ l.name }}</span><span class="small">{{ l.sku }} · batch {{ l.batch }}</span></span><b>{{ l.amount }}</b></div>
+        </sc-for>
+        <div class="stack" style="gap: 8px"><span class="h3">In-store discount (needs a reason)</span><div class="row" style="flex-wrap: wrap"><sc-for list="{{ discounts }}" as="d" hint-placeholder-count="4"><button class="opt" aria-pressed="{{ d.on }}" onClick="{{ d.pick }}">{{ d.label }}</button></sc-for></div></div>
+        <div class="stack" style="gap: 8px"><span class="h3">Paid with</span><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><sc-for list="{{ pays }}" as="p" hint-placeholder-count="3"><button class="opt" aria-pressed="{{ p.on }}" onClick="{{ p.pick }}">{{ p.label }}</button></sc-for></div></div>
+        <div class="stack num divider" style="gap: 8px; padding-top: 12px; color: var(--muted)">
+          <div class="between"><span>Subtotal</span><span>{{ sub }}</span></div>
+          <div class="between"><span>Discount</span><span>{{ off }}</span></div>
+          <div class="between"><span>VAT included (5%)</span><span>{{ vat }}</span></div>
+          <div class="between" style="font-size: 26px; font-weight: 600; color: var(--ink)"><span>Total</span><span>{{ total }}</span></div>
+        </div>
+        <button class="btn btn-p btn-lg" onClick="{{ complete }}" disabled="{{ empty }}" style="height: 56px">Complete sale · {{ total }}</button>
+      </aside>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+      <div class="split">
+        <section class="card pad stack" style="flex: 1 1 420px; max-width: 560px">
+          <span aria-hidden="true" style="width: 52px; height: 52px; border-radius: 26px; background: var(--ok-soft); color: var(--ok); display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>
+          <h2 class="h1 num" style="font-size: 24px">Sale C-0319 saved · {{ total }}</h2>
+          <p class="sub" style="margin: 0">Paid with {{ payLabel }}. Stock, Mariam A.’s profile, finance and today’s register are updated.</p>
+          <div class="row" style="flex-wrap: wrap"><button class="btn btn-s">Print receipt</button><button class="btn btn-s">WhatsApp receipt</button><button class="btn btn-p" onClick="{{ reset }}">New sale</button></div>
+        </section>
+        <section aria-label="Receipt preview" class="num" style="flex: 0 1 320px; background: #FFFFFF; color: #1C1917; border: 1px solid var(--line); border-radius: 8px; padding: 24px; font-size: 13px; line-height: 1.55; display: flex; flex-direction: column; gap: 12px">
+          <span class="serif" style="font-size: 24px; letter-spacing: .2em; text-align: center">UBANI</span>
+          <span style="text-align: center">Tax invoice · Flamingo Mall, Al Zorah · TRN pending</span>
+          <span style="border-top: 1px dashed #A8A29E"></span>
+          <sc-for list="{{ lines }}" as="l" hint-placeholder-count="1"><span class="between"><span>{{ l.qty }} × {{ l.sku }}</span><span>{{ l.amount }}</span></span></sc-for>
+          <span class="between"><span>VAT 5% included</span><span>{{ vat }}</span></span>
+          <span class="between" style="font-weight: 600; font-size: 15px"><span>Total</span><span>{{ total }}</span></span>
+          <span style="border-top: 1px dashed #A8A29E"></span>
+          <span style="text-align: center">C-0319 · Aisha · 12 Dec 2026 10:42</span>
+        </section>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ refunding }}" hint-placeholder-val="{{ false }}">
+      <div class="split">
+        <section class="card pad stack" style="flex: 3 1 520px; min-width: 0; gap: 16px">
+          <h2 class="h2">Refund or exchange</h2>
+          <label class="lab">Type the order number<input class="fld num" value="C-0291"></label>
+          <div class="pick" aria-pressed="true"><span class="between" style="width: 100%"><b>C-0291 · Mariam A. · 3 Dec</b><span class="chip c-ok">Paid · card machine</span></span><span class="small num">1 × UB-001-EDP · batch 001-B01 · AED 299</span></div>
+          <span class="h3">What does she want?</span>
+          <div class="row" style="flex-wrap: wrap"><sc-for list="{{ rxOpts }}" as="o" hint-placeholder-count="3"><button class="opt" aria-pressed="{{ o.on }}" onClick="{{ o.pick }}">{{ o.label }}</button></sc-for></div>
+          <p class="sub" style="margin: 0">{{ rxText }}</p>
+          <label class="lab">Is the perfume still above the first line?<select class="fld"><option>Yes, above the line</option><option>No, below the line (needs a Manager)</option></select></label>
+          <button class="btn btn-p btn-lg" onClick="{{ rxGo }}">{{ rxBtn }}</button>
+          <sc-if value="{{ rxDone }}" hint-placeholder-val="{{ false }}"><p role="status" class="ok-box" style="margin: 0">{{ rxDoneText }}</p></sc-if>
+        </section>
+        <aside class="card pad stack" style="flex: 2 1 300px; min-width: 0">
+          <h2 class="h2">Rules at the counter</h2>
+          <a href="Returns.dc.html" class="btn btn-s">All returns and credit</a>
+        </aside>
+      </div>
+    </sc-if>
+    <sc-if value="{{ selling }}" hint-placeholder-val="{{ true }}">
+      <div class="pos-bar" role="region" aria-label="Sale total">
+        <span class="stack" style="gap: 0"><span class="small">{{ barCount }}</span><b class="num" style="font-size: 18px">{{ total }}</b></span>
+        <button class="btn btn-p btn-lg" onClick="{{ complete }}" disabled="{{ empty }}" style="flex: 1; max-width: 220px">Complete sale</button>
+      </div>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = Object.assign({ theme: null }, {"mode": "sale", "q": {"001": 0, "054": 0, "249": 1}, "disc": 0, "pay": "card", "done": false, "scan": "", "msg": "Last added: 249 The Legacy · batch 249-B02", "bad": false, "optIn": true, "rx": "credit", "rxDone": false}); }
+  ean(b) { let s = 0; for (let i = 0; i < 12; i++) s += Number(b[i]) * (i % 2 ? 3 : 1); return b + ((10 - s % 10) % 10); }
+  renderVals() {
+    const S = this.state, set = (o) => this.setState(o);
+    const theme = S.theme ?? this.props.theme ?? 'light';
+    const extra = (() => {
+const q = S.q;
+const fmt = (f) => 'AED ' + (f / 100).toLocaleString('en-US', { minimumFractionDigits: f % 100 ? 2 : 0, maximumFractionDigits: 2 });
+const defs = [['001', 'The Origin', 64, '001-B01'], ['054', 'The Essence', 18, '054-B02'], ['249', 'The Legacy', 41, '249-B02']].map(([c, n, s, b]) => ({ c, n, s, b, sku: 'UB-' + c + '-EDP', ean: this.ean('629110000' + c) }));
+const add = (c, d) => set({ q: { ...q, [c]: Math.max(0, q[c] + d) } });
+const doScan = () => {
+  const v = (S.scan || '').trim().toUpperCase();
+  const hit = defs.find((x) => x.sku === v || x.c === v || x.sku === 'UB-' + v + '-EDP');
+  if (!hit) return set({ msg: 'No product with “' + (S.scan || '') + '”. Try 001, 054 or 249', bad: true });
+  set({ q: { ...q, [hit.c]: q[hit.c] + 1 }, scan: '', bad: false, msg: 'Added 1 × ' + hit.sku + ' · batch ' + hit.b });
+};
+const subF = defs.reduce((a, x) => a + q[x.c] * 29900, 0), offF = Math.round(subF * S.disc / 100), totF = subF - offF, vatF = Math.round(totF * 5 / 105);
+const payDefs = [['cash', 'Cash'], ['card', 'Card machine'], ['credit', 'Store credit']];
+const RX = { credit: ['Store credit', 'Full AED 299 credit saved on her phone number, usable online with a code.', 'Give AED 299 store credit', 'Return saved. AED 299 credit added to Mariam A.'], exchange: ['Exchange', 'She takes another scent now. Add the new bottle on the next screen; any price difference is paid there.', 'Start exchange', 'Exchange started. Add the new bottle'], refund: ['Refund to card', 'AED 299 back to the card machine payment. A Manager approves card refunds.', 'Ask a Manager to approve', 'Sent to the Manager for approval.'] };
+return {
+  modes: [['sale', 'Sale'], ['refund', 'Refund or exchange']].map(([id, l]) => ({ label: l, sel: S.mode === id ? 'true' : 'false', pick: () => set({ mode: id }) })),
+  selling: S.mode === 'sale' && !S.done, done: S.mode === 'sale' && S.done, refunding: S.mode === 'refund', empty: subF === 0, barCount: (() => { const n = defs.reduce((a, x) => a + q[x.c], 0); return n === 1 ? '1 bottle' : n + ' bottles'; })(),
+  scan: S.scan, typeScan: (e) => set({ scan: e.target.value }), scanKey: (e) => { if (e.key === 'Enter') doScan(); }, doScan,
+  scanMsg: S.msg, scanMsgStyle: 'font-size: 13px; font-weight: 600; color: ' + (S.bad ? 'var(--bad)' : 'var(--ok)') + ';',
+  scents: defs.map((x) => ({ code: x.c, name: x.n, qty: q[x.c], sku: x.sku, ean: x.ean, stock: (x.s - q[x.c]) + ' left', stockClass: 'chip plain ' + (x.s < 20 ? 'c-bad' : 'c-n'),
+    card: 'padding: 20px; display: flex; flex-direction: column; gap: 16px;' + (q[x.c] ? ' border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent);' : ''),
+    plus: () => add(x.c, 1), minus: () => add(x.c, -1), noMinus: q[x.c] === 0, plusLabel: 'Add one ' + x.sku, minusLabel: 'Remove one ' + x.sku })),
+  lines: defs.filter((x) => q[x.c] > 0).map((x) => ({ qty: q[x.c], name: x.c + ' ' + x.n, sku: x.sku, batch: x.b, amount: fmt(q[x.c] * 29900) })),
+  discounts: [0, 5, 10, 15].map((d) => ({ label: d ? d + '%' : 'None', on: S.disc === d ? 'true' : 'false', pick: () => set({ disc: d }) })),
+  pays: payDefs.map(([id, l]) => ({ label: l, on: S.pay === id ? 'true' : 'false', pick: () => set({ pay: id }) })),
+  payLabel: payDefs.find((p) => p[0] === S.pay)[1].toLowerCase(),
+  sub: fmt(subF), off: offF ? '− ' + fmt(offF) : 'AED 0', vat: fmt(vatF), total: fmt(totF),
+  optIn: S.optIn, toggleOpt: () => set({ optIn: !S.optIn }),
+  complete: () => { if (subF) set({ done: true }); },
+  reset: () => set({ done: false, q: { '001': 0, '054': 0, '249': 0 }, disc: 0, msg: 'Ready for the next customer.', bad: false }),
+  rxOpts: Object.keys(RX).map((k) => ({ label: RX[k][0], on: S.rx === k ? 'true' : 'false', pick: () => set({ rx: k, rxDone: false }) })),
+  rxText: RX[S.rx][1], rxBtn: RX[S.rx][2], rxDoneText: RX[S.rx][3], rxDone: S.rxDone, rxGo: () => set({ rxDone: true })
+};
+    })();
+    return Object.assign({ theme, flip: () => this.setState({ theme: theme === 'dark' ? 'light' : 'dark' }) }, extra);
+  }
+}
+</script>
+</body>
+</html>

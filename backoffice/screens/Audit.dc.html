@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UBANI · Audit logs</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/95cf444b3241dd76887fbc7faab8bb1f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="theme-color" content="#1C1917">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Cormorant+Garamond:wght@500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="app" data-theme="{{ theme }}">
+  <div class="shell-nav"><dc-import name="Nav" active="audit" theme="{{ theme }}" on-theme="{{ flip }}" hint-size="264px,1000px"></dc-import></div>
+  <main class="main">
+    <header class="top">
+      <div class="stack" style="gap: 4px">
+        <span class="crumb">Administration</span>
+        <h1 class="h1">Audit logs</h1>
+      </div>
+      <button class="btn btn-s">Export CSV</button>
+    </header>
+
+    <div class="between">
+      <div class="seg" role="tablist" aria-label="Kind"><sc-for list="{{ kinds }}" as="k" hint-placeholder-count="7"><button role="tab" aria-selected="{{ k.sel }}" onClick="{{ k.pick }}">{{ k.label }}</button></sc-for></div>
+      <label style="flex: 0 1 260px"><span class="sr">Search the log</span><input class="fld" type="search" enterkeyhint="search" placeholder="Person, order, SKU"></label>
+    </div>
+
+    <section class="card" style="overflow: hidden">
+      <div class="tbox"><table class="t" style="min-width: 860px">
+        <thead><tr><th scope="col" style="width: 13%">When</th><th scope="col" style="width: 13%">Who</th><th scope="col" style="width: 13%">Kind</th><th scope="col" style="width: 22%">What</th><th scope="col" style="width: 13%">Before</th><th scope="col" style="width: 13%">After</th><th scope="col" style="width: 13%">Where</th></tr></thead>
+        <tbody>
+          <sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
+            <tr><td class="num small" data-label="When">{{ r.when }}</td><td data-label="Who">{{ r.who }}</td><td data-label="Kind"><span class="{{ r.cls }}">{{ r.kind }}</span></td><td data-label="What">{{ r.what }}</td><td class="m-hide num small" data-label="Before">{{ r.before }}</td><td class="m-hide num small" data-label="After">{{ r.after }}</td><td class="m-hide small" data-label="Where">{{ r.where }}</td></tr>
+          </sc-for>
+        </tbody>
+      </table></div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = Object.assign({ theme: null }, {"kind": "all"}); }
+  ean(b) { let s = 0; for (let i = 0; i < 12; i++) s += Number(b[i]) * (i % 2 ? 3 : 1); return b + ((10 - s % 10) % 10); }
+  renderVals() {
+    const S = this.state, set = (o) => this.setState(o);
+    const theme = S.theme ?? this.props.theme ?? 'light';
+    const extra = (() => {
+const L = [
+  ['Today 10:42', 'Aisha', 'login', 'Signed in with 2-step code', '—', '—', 'Boutique · Chrome'],
+  ['Today 09:20', 'Aisha', 'stock', 'POS sale C-0318 took 2 from 249-B02', '13', '11', 'Boutique'],
+  ['Today 08:57', 'Unknown', 'login', 'Wrong password for aisha@…', '—', 'Refused', 'IP in Dubai'],
+  ['Fri 16:40', 'Sir Tariq', 'stock', 'Received batch 249-B03', '0', '30', 'Boutique'],
+  ['Fri 11:05', 'Johnwell', 'refund', 'Store credit for return R-012', 'AED 0', 'AED 299', 'Office'],
+  ['Thu 15:30', 'Johnwell', 'perm', 'Invited Marketing as Marketing', '—', 'Invited', 'Office'],
+  ['Thu 12:05', 'Sir Tariq', 'stock', 'Adjusted 054-B02: opened as tester', '19', '18', 'Boutique'],
+  ['Wed 18:12', 'Sir Loai', 'price', 'Launch price of UB-001-EDP', 'not set', 'AED 299', 'Home'],
+  ['Wed 10:00', 'Johnwell', 'admin', 'Connected the website to the back office', 'Off', 'On', 'Office']
+];
+const K = { login: ['Sign-in', 'c-info'], stock: ['Stock', 'c-acc'], refund: ['Refund / credit', 'c-warn'], perm: ['Permissions', 'c-bad'], price: ['Price', 'c-acc'], admin: ['Admin', 'c-n'] };
+const kinds = [['all', 'All'], ['login', 'Sign-ins'], ['price', 'Prices'], ['stock', 'Stock'], ['refund', 'Refunds'], ['perm', 'Permissions'], ['admin', 'Admin']];
+return {
+  kinds: kinds.map(([id, l]) => ({ label: l, sel: S.kind === id ? 'true' : 'false', pick: () => set({ kind: id }) })),
+  rows: L.filter((r) => S.kind === 'all' || r[2] === S.kind).map(([when, who, k, what, before, after, where]) => ({ when, who, what, before, after, where, kind: K[k][0], cls: 'chip ' + K[k][1] }))
+};
+    })();
+    return Object.assign({ theme, flip: () => this.setState({ theme: theme === 'dark' ? 'light' : 'dark' }) }, extra);
+  }
+}
+</script>
+</body>
+</html>

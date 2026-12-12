@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UBANI · Fulfilment</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/95cf444b3241dd76887fbc7faab8bb1f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="theme-color" content="#1C1917">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Cormorant+Garamond:wght@500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}.press{cursor:pointer;text-decoration:none;transition:transform 140ms cubic-bezier(.23,1,.32,1),filter 160ms ease}.press:active{transform:scale(.97)}.press:disabled{opacity:.45;cursor:not-allowed;transform:none}@media (hover:hover) and (pointer:fine){.press:hover{filter:brightness(1.05)}}</style>
+</helmet>
+<div class="app" data-theme="{{ theme }}">
+  <div class="shell-nav"><dc-import name="Nav" active="fulfilment" theme="{{ theme }}" on-theme="{{ flip }}" hint-size="264px,1000px"></dc-import></div>
+  <main class="main">
+
+    <header class="top">
+      <div class="stack" style="gap: 4px">
+        <span class="crumb">Operations (ERP)</span>
+        <h1 class="h1">Fulfilment</h1>
+      </div>
+      <a class="btn btn-s" href="PhoneFulfil.dc.html">Pack on a phone</a>
+    </header>
+
+
+    <div class="seg ff-seg" role="tablist" aria-label="Order status">
+      <sc-for list="{{ tabs }}" as="tb" hint-placeholder-count="5"><button role="tab" aria-selected="{{ tb.sel }}" onClick="{{ tb.pick }}">{{ tb.label }} <span class="num" style="opacity: .7">{{ tb.n }}</span></button></sc-for>
+    </div>
+
+    <section aria-label="Orders in this step" class="ff-grid">
+      <sc-if value="{{ noneHere }}" hint-placeholder-val="{{ false }}"><p class="empty">Nothing here right now</p></sc-if>
+      <sc-for list="{{ cards }}" as="c" hint-placeholder-count="6">
+        <button class="ff-card" onClick="{{ c.open }}">
+          <span class="between" style="width: 100%; flex-wrap: nowrap"><b class="num">{{ c.id }}</b><span class="{{ c.howClass }}">{{ c.how }}</span></span>
+          <span style="font-size: 15px; font-weight: 600">{{ c.name }}</span>
+          <span class="small">{{ c.itemsText }}</span>
+          <span class="between" style="width: 100%; flex-wrap: nowrap; margin-top: 4px"><span class="small num">{{ c.when }}</span><span class="ff-go">{{ c.action }} →</span></span>
+        </button>
+      </sc-for>
+    </section>
+
+    <sc-if value="{{ isOpen }}" hint-placeholder-val="{{ false }}">
+      <div class="pop-bg" onClick="{{ closeBg }}">
+        <div class="pop" role="dialog" aria-modal="true" aria-labelledby="ff-title">
+          <div class="pop-h">
+            <div class="stack" style="gap: 8px; min-width: 0">
+              <div class="stack" style="gap: 2px"><h2 id="ff-title" class="h1 num" style="font-size: 22px">{{ d.id }} · {{ d.name }}</h2><span class="small">{{ d.where }}</span></div>
+              <span style="{{ d.chip }}; align-self: flex-start">{{ d.status }}</span>
+            </div>
+            <button class="pop-x" onClick="{{ close }}" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+          </div>
+          <div class="pop-b">
+            <ol aria-label="Steps" class="ff-steps">
+              <sc-for list="{{ d.steps }}" as="s" hint-placeholder-count="4"><li><span style="{{ s.bar }}"></span><span style="{{ s.text }}">{{ s.label }}</span></li></sc-for>
+            </ol>
+            <div class="pop-sec">
+              <div class="between"><span class="lab-t">Tap each bottle once it is in the bag</span><span class="num" style="{{ d.checkStyle }}">{{ d.checkText }}</span></div>
+              <sc-for list="{{ d.lines }}" as="l" hint-placeholder-count="2">
+                <button class="ff-line" onClick="{{ l.scan }}" disabled="{{ l.ok }}" aria-pressed="{{ l.okS }}">
+                  <span class="ff-code">{{ l.code }}</span>
+                  <span class="stack" style="flex: 1; gap: 2px; min-width: 0; text-align: left"><b>{{ l.qty }} × {{ l.name }}</b><span class="small num">{{ l.sku }} · batch {{ l.batch }}</span></span>
+                  <span class="ff-tick" aria-hidden="true">{{ l.mark }}</span>
+                </button>
+              </sc-for>
+            </div>
+            <sc-if value="{{ d.needTracking }}" hint-placeholder-val="{{ false }}">
+              <label class="lab">Courier tracking number<input class="fld num" value="{{ tracking }}" onInput="{{ typeTracking }}" placeholder="From the courier slip"></label>
+            </sc-if>
+            <details class="ff-msg">
+              <summary><span>Customer message for “{{ d.msgFor }}”</span><span class="chip c-warn">Auto-send on hold</span></summary>
+              <div class="stack" style="gap: 12px; padding-top: 12px">
+                <div class="bubble"><span class="small" style="font-weight: 600; color: var(--ok)">WhatsApp</span><span>{{ d.wa }}</span></div>
+                <div class="bubble mail"><span class="small" style="font-weight: 600">Email · {{ d.subject }}</span><span>{{ d.mail }}</span></div>
+                <button class="btn btn-sm btn-s" style="align-self: flex-start">Open in WhatsApp</button>
+              </div>
+            </details>
+            <div class="pop-sec">
+              <span class="lab-t">History</span>
+              <sc-for list="{{ d.log }}" as="lg" hint-placeholder-count="2"><div class="num" style="display: flex; gap: 12px; font-size: 13px"><span class="small" style="width: 88px; flex: none">{{ lg.t }}</span><span>{{ lg.x }}</span></div></sc-for>
+            </div>
+          </div>
+          <div class="pop-f">
+            <button class="btn btn-s" onClick="{{ undo }}" disabled="{{ d.noUndo }}">Undo</button>
+            <button class="btn btn-s">Print slip</button>
+            <sc-if value="{{ d.canNext }}" hint-placeholder-val="{{ true }}"><button class="btn btn-p" onClick="{{ next }}" disabled="{{ d.blocked }}" style="margin-left: auto; min-width: 180px">{{ d.nextLabel }}</button></sc-if>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = Object.assign({ theme: null }, {"tab": "paid", "open": null, "st": {}, "scanned": {}, "tracking": "", "log": {}}); }
+  ean(b) { let s = 0; for (let i = 0; i < 12; i++) s += Number(b[i]) * (i % 2 ? 3 : 1); return b + ((10 - s % 10) % 10); }
+  renderVals() {
+    const S = this.state, set = (o) => this.setState(o);
+    const theme = S.theme ?? this.props.theme ?? 'light';
+    const extra = (() => {
+
+    const S = this.state;
+    const P = { '001': ['The Origin', '001-B01'], '054': ['The Essence', '054-B02'], '249': ['The Legacy', '249-B02'] };
+    const O = [
+      ['UB-1043', 'Faisal H.', 'Pickup', [['249', 1]], 'paid', 'Paid Fri 15:48', 'Boutique pickup'],
+      ['UB-1044', 'Noura S.', 'Courier', [['054', 1]], 'paid', 'Paid Fri 17:02 · gift note', 'Courier to Ajman'],
+      ['UB-1045', 'Daniel R.', 'Courier', [['001', 3]], 'paid', 'Paid Fri 19:31', 'Courier to Abu Dhabi'],
+      ['UB-1046', 'Hessa M.', 'Pickup', [['054', 1], ['249', 1]], 'paid', 'Paid Fri 22:05', 'Boutique pickup · after 6 pm'],
+      ['UB-1047', 'Omar K.', 'Courier', [['001', 1]], 'paid', 'Paid 07:40', 'Courier to Sharjah'],
+      ['UB-1048', 'Mariam A.', 'Courier', [['249', 2]], 'paid', 'Paid 08:12', 'Courier to Dubai Marina'],
+      ['UB-1041', 'Sara B.', 'Pickup', [['001', 1]], 'ready', 'Ready since Fri 14:00', 'Boutique pickup'],
+      ['UB-1039', 'Khalid N.', 'Courier', [['054', 2]], 'courier', 'With courier since Thu 18:44', 'Courier to Dubai Silicon Oasis'],
+      ['UB-1036', 'Reem J.', 'Courier', [['249', 1]], 'done', 'Delivered Thu 16:10', 'Courier to Al Barsha']
+    ].map(([id, name, how, lines, st, when, where]) => ({ id, name, how, lines, st: S.st[id] || st, when, where }));
+    const flow = (o) => o.how === 'Pickup' ? ['paid', 'packed', 'ready', 'collected'] : ['paid', 'packed', 'courier', 'done'];
+    const L = { paid: 'Paid · to pack', packed: 'Packed', courier: 'With courier', ready: 'Ready for pickup', done: 'Delivered', collected: 'Collected' };
+    const C = { paid: ['var(--warn-soft)', 'var(--accent-text)'], packed: ['var(--info-soft)', 'var(--info)'], courier: ['var(--info-soft)', 'var(--info)'], ready: ['var(--info-soft)', 'var(--info)'], done: ['var(--ok-soft)', 'var(--ok)'], collected: ['var(--ok-soft)', 'var(--ok)'] };
+    const chip = (k) => 'display: inline-flex; align-items: center; white-space: nowrap; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; background: ' + C[k][0] + '; color: ' + C[k][1] + ';';
+    const groups = [['paid', 'To pack', ['paid']], ['packed', 'Packed', ['packed']], ['courier', 'With courier', ['courier']], ['ready', 'Ready for pickup', ['ready']], ['done', 'Done', ['done', 'collected']]];
+    const tabs = groups.map(([id, label, ks]) => ({ label, n: O.filter((o) => ks.includes(o.st)).length, sel: S.tab === id ? 'true' : 'false', pick: () => this.setState({ tab: id }),
+      style: 'display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px 16px; border-radius: 16px; font: inherit; text-align: left; color: var(--ink); ' + (S.tab === id ? 'background: var(--accent-soft); border: 1px solid var(--accent);' : 'background: var(--surface); border: 1px solid var(--line);') }));
+    const ks = groups.find((g) => g[0] === S.tab)[2];
+    const itemsText = (o) => o.lines.map(([c, q]) => q + ' × ' + c + ' ' + P[c][0]).join(', ');
+    const cards = O.filter((o) => ks.includes(o.st)).map((o) => ({ ...o, itemsText: itemsText(o), sel: o.id === S.open ? 'true' : 'false',
+      chip: 'flex: none; padding: 3px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; ' + (o.how === 'Pickup' ? 'background: var(--info-soft); color: var(--info);' : 'background: var(--line-2); color: var(--ink);'),
+      howClass: 'chip ' + (o.how === 'Pickup' ? 'c-info' : 'c-n'), action: { paid: 'Pack', packed: o.how === 'Pickup' ? 'Mark ready' : 'Hand over', courier: 'Mark delivered', ready: 'Mark collected' }[o.st] || 'View',
+      open: () => this.setState({ open: o.id, tracking: '' }),
+      style: 'display: flex; flex-direction: column; align-items: flex-start; gap: 8px; width: 100%; padding: 16px; border-radius: 16px; font: inherit; color: var(--ink); text-align: left; ' + (o.id === S.open ? 'background: var(--accent-soft); border: 1px solid var(--accent);' : 'background: var(--surface); border: 1px solid var(--line);') }));
+    const o = O.find((x) => x.id === S.open) || O[3];
+    const f = flow(o), i = f.indexOf(o.st);
+    const sc = S.scanned[o.id] || {};
+    const lines = o.lines.map(([c, q]) => { const n = sc[c] || 0; return { code: c, qty: q, name: P[c][0], batch: P[c][1], sku: 'UB-' + c + '-EDP', ean: this.ean('629110000' + c), left: (q - n) > 1 ? '(' + (q - n) + ' left)' : '', todo: n < q, ok: i > 0 || n >= q, okS: (i > 0 || n >= q) ? 'true' : 'false', mark: (i > 0 || n >= q) ? '✓' : (q - n > 1 ? (q - n) + ' left' : 'Tap'),
+      scan: () => this.setState({ scanned: { ...S.scanned, [o.id]: { ...sc, [c]: n + 1 } } }),
+      _w: 'display: flex; gap: 12px; align-items: center; padding: 8px 12px; border-radius: 12px; border: 1px solid ' + (n >= q ? 'var(--ok)' : 'var(--line)') + '; background: ' + (n >= q ? 'var(--ok-soft)' : 'var(--surface-2)') + ';' }; });
+    const total = o.lines.reduce((a, l) => a + l[1], 0), checked = lines.reduce((a, l, k) => a + Math.min(sc[l.code] || 0, o.lines[k][1]), 0);
+    const allChecked = i > 0 || checked >= total;
+    const nextKey = f[i + 1];
+    const nextLabel = { packed: 'Mark packed', courier: 'Hand to courier', ready: 'Ready for pickup', done: 'Mark delivered', collected: 'Mark collected' }[nextKey] || '';
+    const msgKey = nextKey || o.st;
+    const first = o.name.split(' ')[0];
+    const WA = { packed: 'Hi ' + first + ', your UBANI order ' + o.id + ' is packed and will be on its way soon.', courier: 'Hi ' + first + ', your UBANI order ' + o.id + ' is on its way. Track it here: the tracking link.', ready: 'Hi ' + first + ', your UBANI order ' + o.id + ' is ready at our Flamingo Mall boutique in Al Zorah. See you soon.', done: 'Hi ' + first + ', your UBANI order has arrived. We hope the scent becomes yours.', collected: 'Thank you for visiting UBANI, ' + first + '. Enjoy your scent.' };
+    const SUBJ = { packed: 'Your order is packed', courier: 'Your order is on its way', ready: 'Ready for pickup', done: 'Delivered', collected: 'Thank you' };
+    const logs = [{ t: o.when.split(' · ')[0].replace('Paid ', ''), x: 'Paid online · confirmation email sent' }].concat(S.log[o.id] || []);
+    const shut = () => this.setState({ open: null });
+    return {
+      isOpen: !!S.open, close: shut, closeBg: (e) => { if (e.target === e.currentTarget) shut(); },
+      tabs, cards, noneHere: cards.length === 0,
+      tracking: S.tracking, typeTracking: (e) => this.setState({ tracking: e.target.value }),
+      next: () => { if (!nextKey || !allChecked) return; this.setState({ st: { ...S.st, [o.id]: nextKey }, log: { ...S.log, [o.id]: (S.log[o.id] || []).concat([{ t: 'Now', x: L[nextKey] + ' by Johnwell · customer not messaged (on hold)' }]) } }); },
+      undo: () => { if (i > 0) this.setState({ st: { ...S.st, [o.id]: f[i - 1] }, log: { ...S.log, [o.id]: (S.log[o.id] || []).concat([{ t: 'Now', x: 'Step undone, back to ' + L[f[i - 1]] }]) } }); },
+      d: {
+        id: o.id, name: o.name, where: o.where, status: L[o.st], chip: chip(o.st),
+        steps: (o.how === 'Pickup' ? ['Paid', 'Packed', 'Ready', 'Collected'] : ['Paid', 'Packed', 'With courier', 'Delivered']).map((l, k) => ({ label: l, bar: 'height: 6px; border-radius: 3px; background: ' + (k <= i ? 'var(--accent)' : 'var(--line)') + ';', text: 'font-size: 12px; font-weight: 600; color: ' + (k <= i ? 'var(--accent-text)' : 'var(--muted)') + ';' })),
+        lines, checkText: (i > 0 ? total : checked) + ' of ' + total + ' checked', checkStyle: 'font-size: 13px; font-weight: 600; color: ' + (allChecked ? 'var(--ok)' : 'var(--muted)') + ';',
+        needTracking: nextKey === 'courier', canNext: !!nextKey, nextLabel, blocked: !allChecked, noUndo: i <= 0,
+        msgFor: L[msgKey], wa: WA[msgKey] || 'No customer message for this step.', subject: SUBJ[msgKey] || '—',
+        mail: 'Order ' + o.id + ': ' + itemsText(o) + '. ' + (WA[msgKey] || ''), log: logs
+      }
+    };
+    })();
+    return Object.assign({ theme, flip: () => this.setState({ theme: theme === 'dark' ? 'light' : 'dark' }) }, extra);
+  }
+}
+</script>
+</body>
+</html>

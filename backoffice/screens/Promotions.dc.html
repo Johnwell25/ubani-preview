@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UBANI · Promotions and analytics</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/95cf444b3241dd76887fbc7faab8bb1f">
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="theme-color" content="#1C1917">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Cormorant+Garamond:wght@500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="app" data-theme="{{ theme }}">
+  <div class="shell-nav"><dc-import name="Nav" active="promotions" theme="{{ theme }}" on-theme="{{ flip }}" hint-size="264px,1000px"></dc-import></div>
+  <main class="main">
+    <header class="top">
+      <div class="stack" style="gap: 4px">
+        <span class="crumb">Sales &amp; Commerce</span>
+        <h1 class="h1">Promotions &amp; analytics</h1>
+      </div>
+      <div class="row" style="flex-wrap: wrap"><button class="btn btn-s">Export CSV</button><button class="btn btn-s">Export PDF</button><a class="btn btn-p" href="https://dashboard.stripe.com/coupons">Manage codes in Stripe ↗</a></div>
+    </header>
+
+
+    <section class="kpis">
+      <div class="card kpi"><span class="kpi-l">Revenue with a code</span><span class="kpi-v">AED 11,122</span><span class="kpi-s">After discounts, before refunds</span></div>
+      <div class="card kpi"><span class="kpi-l">Discounts given</span><span class="kpi-v">AED 1,436</span><span class="kpi-s">Across 3 codes</span></div>
+      <div class="card kpi"><span class="kpi-l">Paid orders with a code</span><span class="kpi-v">42</span><span class="kpi-s">Stripe redemptions: 44</span></div>
+      <div class="card kpi"><span class="kpi-l">Unique customers</span><span class="kpi-v">40</span><span class="kpi-s">2 used two codes</span></div>
+      <div class="card kpi"><span class="kpi-l">Refunded promo orders</span><span class="kpi-v">2</span><span class="kpi-s">1 full · 1 partial</span></div>
+    </section>
+
+    <section class="card" style="overflow: hidden">
+      <div class="toolbar pad" style="padding-bottom: 16px">
+        <h2 class="h2">Codes <span class="small num" style="font-weight: 500">{{ codeCount }}</span></h2>
+        <div class="toolbar-r">
+          <div class="seg" role="tablist" aria-label="Status"><sc-for list="{{ statuses }}" as="s" hint-placeholder-count="3"><button role="tab" aria-selected="{{ s.sel }}" onClick="{{ s.pick }}">{{ s.label }}</button></sc-for></div>
+          <label class="search" style="flex: 0 1 240px"><span class="sr">Search codes</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input class="fld" type="search" enterkeyhint="search" placeholder="Search code"></label>
+        </div>
+      </div>
+      <div class="tbox"><table class="t t-dense">
+        <thead><tr><th scope="col" style="width: 12%">Code</th><th scope="col" style="width: 9%">Discount</th><th scope="col" style="width: 8%">Status</th><th scope="col" style="width: 13%">Dates</th><th scope="col" class="r" style="width: 9%">Uses</th><th scope="col" class="r" style="width: 8%">Left</th><th scope="col" class="r" style="width: 8%">Orders</th><th scope="col" class="r" style="width: 8%">Customers</th><th scope="col" class="r" style="width: 10%">Revenue</th><th scope="col" class="r" style="width: 8%">Discounts</th><th scope="col" class="r" style="width: 7%">Refunds</th></tr></thead>
+        <tbody>
+          <sc-for list="{{ codes }}" as="c" hint-placeholder-count="3">
+            <tr style="{{ c.rowStyle }}">
+              <th scope="row" data-label="Code"><button onClick="{{ c.pick }}" class="num" style="border: 0; background: none; padding: 0; min-height: 32px; font: inherit; font-weight: 600; color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; cursor: pointer">{{ c.code }}</button></th>
+              <td data-label="Discount">{{ c.disc }}</td><td data-label="Status"><span class="{{ c.stClass }}">{{ c.st }}</span></td><td class="m-hide small num" data-label="Dates">{{ c.dates }}</td>
+              <td class="m-hide r num" data-label="Stripe redemptions">{{ c.red }}</td><td class="m-hide r num" data-label="Left">{{ c.left }}</td><td class="r num" style="font-weight: 600" data-label="Paid orders">{{ c.paid }}</td><td class="m-hide r num" data-label="Customers">{{ c.cust }}</td>
+              <td class="r num" data-label="Revenue">{{ c.rev }}</td><td class="m-hide r num" data-label="Discounts">{{ c.dsum }}</td><td class="m-hide r num" data-label="Refunds">{{ c.ref }}</td>
+            </tr>
+          </sc-for>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="card" style="overflow: hidden">
+      <div class="between pad" style="padding-bottom: 12px">
+        <div class="stack" style="gap: 2px"><h2 class="h2">Orders that used {{ selCode }}</h2></div>
+        <a class="btn btn-s btn-sm" href="Reports.dc.html">Full promotion report</a>
+      </div>
+      <div class="tbox"><table class="t" style="min-width: 900px">
+        <thead><tr><th scope="col" style="width: 12%">Order</th><th scope="col" style="width: 22%">Customer</th><th scope="col" style="width: 12%">Redeemed</th><th scope="col" class="r" style="width: 12%">Original</th><th scope="col" class="r" style="width: 12%">Discount</th><th scope="col" class="r" style="width: 12%">Paid</th><th scope="col" style="width: 18%">Status</th></tr></thead>
+        <tbody>
+          <sc-for list="{{ orders }}" as="o" hint-placeholder-count="5">
+            <tr><th scope="row" class="num" data-label="Order"><a href="Orders.dc.html">{{ o.id }}</a></th><td data-label="Customer"><a href="Customers.dc.html">{{ o.name }}</a><br><span class="small">{{ o.email }}</span></td><td class="m-hide num small" data-label="Redeemed">{{ o.date }}</td><td class="m-hide r num" data-label="Original">{{ o.orig }}</td><td class="r num" data-label="Discount">{{ o.disc }}</td><td class="r num" style="font-weight: 600" data-label="Paid">{{ o.paid }}</td><td data-label="Status"><span class="{{ o.stClass }}">{{ o.st }}</span></td></tr>
+          </sc-for>
+        </tbody>
+      </table></div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1320}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = Object.assign({ theme: null }, {"sel": "WELCOME10", "status": "all"}); }
+  ean(b) { let s = 0; for (let i = 0; i < 12; i++) s += Number(b[i]) * (i % 2 ? 3 : 1); return b + ((10 - s % 10) % 10); }
+  renderVals() {
+    const S = this.state, set = (o) => this.setState(o);
+    const theme = S.theme ?? this.props.theme ?? 'light';
+    const extra = (() => {
+const C = [
+  ['WELCOME10', '10% off', 'active', '1 Dec → 31 Dec', 25, '175 of 200', 23, 22, 'AED 6,189.30', 'AED 687.70', 'AED 269.10'],
+  ['ALZORAH30', 'AED 30 off', 'active', '5 Dec → 31 Jan', 7, '93 of 100', 7, 7, 'AED 1,883', 'AED 210', 'AED 0'],
+  ['UAE55', '15% off', 'expired', '28 Nov → 3 Dec', 12, '—', 12, 11, 'AED 3,049.80', 'AED 538.20', 'AED 100']
+];
+const ORD = {
+  WELCOME10: [['UB-1049', 'Layla T.', 'layla@•••.example', 'Today 09:31', 'AED 299', 'AED 29.90', '—', 'Payment pending', 'c-n'], ['UB-1044', 'Noura S.', 'noura@•••.example', 'Fri 17:02', 'AED 299', 'AED 29.90', 'AED 269.10', 'Paid', 'c-ok'], ['UB-1031', 'Faisal H.', 'faisal@•••.example', 'Wed 12:44', 'AED 598', 'AED 59.80', 'AED 538.20', 'Paid', 'c-ok'], ['UB-1022', 'Aya F.', 'aya@•••.example', '6 Dec', 'AED 299', 'AED 29.90', 'AED 269.10', 'Fully refunded', 'c-bad'], ['UB-1015', 'Omar K.', 'omar@•••.example', '3 Dec', 'AED 299', 'AED 29.90', 'AED 269.10', 'Paid', 'c-ok']],
+  ALZORAH30: [['UB-1040', 'Reem J.', 'reem@•••.example', 'Fri 11:20', 'AED 299', 'AED 30', 'AED 269', 'Paid', 'c-ok'], ['UB-1027', 'Salem B.', 'salem@•••.example', '8 Dec', 'AED 299', 'AED 30', 'AED 269', 'Paid', 'c-ok']],
+  UAE55: [['UB-1009', 'Hessa M.', 'hessa@•••.example', '2 Dec', 'AED 598', 'AED 89.70', 'AED 508.30', 'Partly refunded · AED 100', 'c-warn'], ['UB-1006', 'Daniel R.', 'daniel@•••.example', '1 Dec', 'AED 299', 'AED 44.85', 'AED 254.15', 'Paid', 'c-ok']]
+};
+const st = S.status;
+return {
+  codeCount: 3, statuses: [['all', 'All'], ['active', 'Active'], ['expired', 'Expired']].map(([id, l]) => ({ label: l, sel: st === id ? 'true' : 'false', pick: () => set({ status: id }) })),
+  codes: C.filter((c) => st === 'all' || c[2] === st).map(([code, disc, s, dates, red, left, paid, cust, rev, dsum, ref]) => ({ code, disc, st: s === 'active' ? 'Active' : 'Expired', stClass: 'chip ' + (s === 'active' ? 'c-ok' : 'c-n'), dates, red, left, paid, cust, rev, dsum, ref,
+    pick: () => set({ sel: code }), rowStyle: code === S.sel ? 'background: var(--accent-soft);' : '' })),
+  selCode: S.sel,
+  orders: (ORD[S.sel] || []).map(([id, name, email, date, orig, disc, paid, s, cls]) => ({ id, name, email, date, orig, disc: '− ' + disc, paid, st: s, stClass: 'chip ' + cls }))
+};
+    })();
+    return Object.assign({ theme, flip: () => this.setState({ theme: theme === 'dark' ? 'light' : 'dark' }) }, extra);
+  }
+}
+</script>
+</body>
+</html>
