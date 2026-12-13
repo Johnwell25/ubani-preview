@@ -48,7 +48,7 @@
   <section data-state="done" hidden aria-live="polite">
     <p class="o-eyebrow" data-number>Order</p>
     <h1 tabindex="-1" data-thanks>Thank you.</h1>
-    <p class="o-lead" data-lead>Your order is confirmed. A receipt is on its way to your inbox.</p>
+    <p class="o-lead" data-lead>Your order is confirmed. Keep your order number for any question.</p>
     <ul class="o-list" data-items></ul>
     <div class="o-next"><b data-next-h>What happens next</b><p data-next></p></div>
     <div class="o-actions"><a class="btn btn--secondary" href="index.html">Back to UBANI</a><a class="btn btn--secondary" data-wa href="#" target="_blank" rel="noopener">WhatsApp us</a></div>
@@ -87,7 +87,8 @@
     $('[data-thanks]').textContent = o.firstName ? `Thank you, ${o.firstName}.` : 'Thank you.';
     const list = $('[data-items]');
     list.innerHTML = '';
-    for (const i of o.items) { const li = document.createElement('li'); li.innerHTML = `<span></span><span></span>`; li.children[0].textContent = `${i.id} ${i.name}`; li.children[1].textContent = `× ${i.qty}`; list.append(li); }
+    for (const i of (o.lines || o.items || [])) { const li = document.createElement('li'); li.innerHTML = `<span></span><span></span>`; li.children[0].textContent = `${i.id} ${i.name}`; li.children[1].textContent = `× ${i.qty}`; list.append(li); }
+    if (o.deliveryFee) { const d = document.createElement('li'); d.innerHTML = '<span>Delivery</span><span></span>'; d.children[1].textContent = aed(o.deliveryFee); list.append(d); }
     const t = document.createElement('li'); t.innerHTML = '<span>Paid</span><span></span>'; t.children[1].textContent = aed(o.total); list.append(t);
     $('[data-next]').textContent = o.delivery === 'pickup'
       ? 'Your order is set aside at the boutique in Flamingo Mall, Al Zorah, Ajman. Collect it any day from 10:00 to 22:00 with your order number.'
@@ -106,7 +107,7 @@
       const r = await fetch(`${API}/order?session_id=${encodeURIComponent(id)}`);
       if (r.status === 404) return show('none');
       const o = await r.json();
-      if (o.number) return paint(o);
+      if (o.number && o.status === 'paid') return paint(o);
     } catch {}
     if (tries >= 20) return show('slow');   // about 30 seconds
     setTimeout(poll, 1500);

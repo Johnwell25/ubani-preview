@@ -19,9 +19,9 @@
 <link rel="preload" href="dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="p-hero.webp" as="image" imagesrcset="p-hero-640.webp 640w, p-hero.webp 1122w" imagesizes="(max-width: 899px) 100vw, 58vw">
-<link rel="stylesheet" href="lenis.css?v=18">
-<link rel="stylesheet" href="base.css?v=18">
-<link rel="stylesheet" href="sheets.css?v=18">
+<link rel="stylesheet" href="lenis.css?v=22">
+<link rel="stylesheet" href="base.css?v=22">
+<link rel="stylesheet" href="sheets.css?v=22">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Store", "@id": "#store", "name": "UBANI", "description": "An independent fragrance house founded in 2026 in the United Arab Emirates.", "address": {"@type": "PostalAddress", "streetAddress": "Flamingo Mall, Al Zorah", "addressLocality": "Ajman", "addressCountry": "AE"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "10:00", "closes": "22:00"}], "priceRange": "AED 299"}, {"@type": "Product", "name": "UBANI 001 The Origin", "sku": "UBANI-001", "brand": {"@type": "Brand", "name": "UBANI"}, "category": "Eau de parfum", "description": "Aromatic fougère eau de parfum, 100 ml.", "image": "p-card-001.webp", "offers": {"@type": "Offer", "price": "299.00", "priceCurrency": "AED", "availability": "https://schema.org/InStock", "seller": {"@id": "#store"}}}, {"@type": "Product", "name": "UBANI 054 The Essence", "sku": "UBANI-054", "brand": {"@type": "Brand", "name": "UBANI"}, "category": "Eau de parfum", "description": "Amber floral eau de parfum, 100 ml.", "image": "p-card-054.webp", "offers": {"@type": "Offer", "price": "299.00", "priceCurrency": "AED", "availability": "https://schema.org/InStock", "seller": {"@id": "#store"}}}, {"@type": "Product", "name": "UBANI 249 The Legacy", "sku": "UBANI-249", "brand": {"@type": "Brand", "name": "UBANI"}, "category": "Eau de parfum", "description": "Leather eau de parfum, 100 ml.", "image": "p-card-249.webp", "offers": {"@type": "Offer", "price": "299.00", "priceCurrency": "AED", "availability": "https://schema.org/InStock", "seller": {"@id": "#store"}}}]}</script>
 </head>
@@ -58,14 +58,13 @@
 <main id="top">
   <section class="hero night" aria-labelledby="hero-h">
     <div class="hero__text">
-      <p class="eyebrow" data-in style="--i:0">Eau de parfum <b>·</b> Made in the UAE</p>
       <h1 id="hero-h"><span class="line"><span style="--i:0">Our story,</span></span><span class="line"><span style="--i:1"><em>in numbers.</em></span></span></h1>
-      <p class="hero__lead" data-in style="--i:1">Three eaux de parfum, each named for a fact about Africa you can look up. 100&nbsp;ml for <span data-price-from>AED&nbsp;299</span>, and full store credit if it is not for you, as long as the scent is still above the line.</p>
-      <div class="btn-row" data-in style="--i:2">
+      <p class="hero__lead" data-in style="--i:0">Three eaux de parfum, each named for a fact about Africa you can look up. 100&nbsp;ml for <span data-price-from>AED&nbsp;299</span>, and full store credit if it is not for you, as long as the scent is still above the line.</p>
+      <div class="btn-row" data-in style="--i:1">
         <a class="btn btn--primary" href="#collection">Shop the collection</a>
         <a class="link" href="#finder">Find your number</a>
       </div>
-      <nav class="hero__index desk-only" aria-label="The three numbers" data-in style="--i:3">
+      <nav class="hero__index desk-only" aria-label="The three numbers" data-in style="--i:2">
         <a href="#scent-001"><b>001</b><span>The Origin</span></a>
         <a href="#scent-054"><b>054</b><span>The Essence</span></a>
         <a href="#scent-249"><b>249</b><span>The Legacy</span></a>
@@ -79,7 +78,6 @@
   <section class="sec paper" id="idea" aria-labelledby="idea-h">
     <svg class="arcs arcs--corner" viewBox="0 0 600 600" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d="M600,600 A140,140 0 0,1 460,460" stroke-width="2"/><path d="M600,600 A230,230 0 0,1 370,370" stroke-width="2"/><path d="M600,600 A320,320 0 0,1 280,280" stroke-width="1.5"/><path d="M600,600 A410,410 0 0,1 190,190" stroke-width="1.5"/><path d="M600,600 A500,500 0 0,1 100,100" stroke-width="1.2"/></svg>
     <div class="wrap idea">
-      <p class="eyebrow">The idea</p>
       <h2 data-reveal class="idea__line" id="idea-h">Names ask you to believe. Numbers ask you to <em>check.</em></h2>
       <div data-reveal class="idea__story">
         <p class="idea__lead">Every UBANI bottle carries three digits, and each one is a fact about Africa.</p>
@@ -109,7 +107,6 @@
   <section class="sec night" id="collection" aria-labelledby="collection-h">
     <div class="wrap">
       <div data-reveal class="sec__head">
-        <p class="eyebrow">The collection</p>
         <h2 id="collection-h">Three numbers.<br><em>One record.</em></h2>
         <div class="sec__aside">
           <p>Every bottle is 100 ml of eau de parfum at <span data-price-from>AED 299</span>, made to hold up in the heat and the air-conditioning. Not sure which one is yours?</p>
@@ -143,10 +140,10 @@
         </article>
       </div>
       <ul class="promise">
-        <li><b>Full credit</b>if it is not for you</li>
-        <li><b>2 days</b>courier across the UAE</li>
-        <li><b>Free</b>pickup in Ajman</li>
-        <li><b>Pay in 4</b>with Tabby or Tamara</li>
+        <li>Full store credit if it is not for you</li>
+        <li>Courier across the UAE in about two business days</li>
+        <li>Free pickup at the boutique in Ajman</li>
+        <li>Pay in 4 with Tabby or Tamara</li>
       </ul>
     </div>
   </section>
@@ -158,14 +155,13 @@
   <section class="sec night worn-sec" id="worn" aria-labelledby="worn-h">
     <div class="wrap">
       <div data-reveal class="sec__head">
-        <p class="eyebrow">On skin</p>
         <h2 id="worn-h">Worn, <em>not displayed.</em></h2>
         <div class="sec__aside"><p>A number is finished on the person wearing it. Tap a photo to read its scent.</p></div>
       </div>
       <div class="worn" data-lenis-prevent-horizontal>
         <a class="worn__item" href="#scent-001" style="--ar: .8"><img src="p-worn-001.webp" srcset="p-worn-001-sm.webp 456w, p-worn-001.webp 760w" sizes="(max-width: 639px) 70vw, 26vw" width="760" height="950" alt="A man resting on warm rocks at sunset, the 001 bottle beside him" loading="lazy"><span class="worn__tag"><b>001</b>The Origin</span></a>
         <a class="worn__item" href="#scent-054" style="--ar: .8"><img src="p-worn-054.webp" srcset="p-worn-054-sm.webp 456w, p-worn-054.webp 760w" sizes="(max-width: 639px) 70vw, 26vw" width="760" height="950" alt="A woman spraying 054 on her neck, eyes closed, the bottle on the table" loading="lazy"><span class="worn__tag"><b>054</b>The Essence</span></a>
-        <a class="worn__item" href="#scent-249" style="--ar: 1.5"><img src="p-worn-249.webp" srcset="p-worn-249-sm.webp 660w, p-worn-249.webp 1100w" sizes="(max-width: 639px) 120vw, 48vw" width="1100" height="733" alt="A woman in a red and gold veil smiling down at the 249 bottle on a brass tray" loading="lazy"><span class="worn__tag"><b>249</b>The Legacy</span></a>
+        <a class="worn__item worn__item--wide" href="#scent-249" style="--ar: 1.5"><picture><source media="(max-width: 639px)" srcset="p-worn-249-m.webp" width="720" height="900"><img src="p-worn-249.webp" srcset="p-worn-249-sm.webp 660w, p-worn-249.webp 1100w" sizes="48vw" width="1100" height="733" alt="A woman in a red and gold veil smiling down at the 249 bottle on a brass tray" loading="lazy"></picture><span class="worn__tag"><b>249</b>The Legacy</span></a>
       </div>
     </div>
   </section>
@@ -173,25 +169,21 @@
   <section class="sec deep" id="journey" aria-labelledby="journey-h">
     <div class="wrap">
       <div data-reveal class="sec__head">
-        <p class="eyebrow">The journey</p>
         <h2 id="journey-h">From Lower Nubia <em>to the Emirates.</em></h2>
       </div>
       <ol class="chapters" data-lenis-prevent-horizontal tabindex="0" aria-label="Three chapters, from Nubia to the Emirates">
         <li data-reveal class="chapter">
           <figure><img src="ch-nubia.webp" alt="Stepped stone pyramids in the Nile Valley at sunset" width="932" height="520" loading="lazy"></figure>
-          <p class="chapter__n">Chapter 01</p>
           <h3>Around 3200 BCE, Lower Nubia</h3>
           <p>The Qustul incense burner, found here, is among the earliest known objects made to burn scent.</p>
         </li>
         <li data-reveal class="chapter">
           <figure><img src="p-ch-trade.webp" alt="The 249 bottle on white cloth beside an incense burner and frankincense, an old harbour town at sunset behind" width="1126" height="845" loading="lazy"></figure>
-          <p class="chapter__n">Chapter 02</p>
           <h3>The history of Africa</h3>
           <p>Across Africa, fragrance was built over centuries from resins, woods and spices, then traded and handed down. That craft is what we now bring to the Emirates.</p>
         </li>
         <li data-reveal class="chapter">
           <figure><img src="ch-uae.webp" alt="UBANI bottles moving along a filling line, a worker in a white cap checking them" width="1102" height="616" loading="lazy"></figure>
-          <p class="chapter__n">Chapter 03</p>
           <h3>2026, the Emirates</h3>
           <p>Founded and bottled in the UAE, in amber glass, with the number printed straight onto the glass.</p>
         </li>
@@ -201,9 +193,8 @@
 
   <section class="sec night" id="vessel" aria-labelledby="vessel-h">
     <div class="wrap vessel">
-      <div data-reveal class="vessel__img"><img src="p-vessel.webp" srcset="p-vessel-640.webp 640w, p-vessel.webp 800w" sizes="(max-width: 899px) 100vw, 40vw" width="800" height="1447" alt="The 249 bottle standing on a rock by the Nile at dusk, ruins and a pyramid behind" loading="lazy"></div>
+      <div data-reveal="photo" class="vessel__img"><img src="p-vessel.webp" srcset="p-vessel-640.webp 640w, p-vessel.webp 800w" sizes="(max-width: 899px) 100vw, 40vw" width="800" height="1447" alt="The 249 bottle standing on a rock by the Nile at dusk, ruins and a pyramid behind" loading="lazy"></div>
       <div data-reveal class="vessel__text">
-        <p class="eyebrow">The vessel</p>
         <h2 id="vessel-h">Amber glass.<br><em>A black sphere.</em></h2>
         <ul class="parts" aria-label="What makes the bottle" data-lenis-prevent-horizontal tabindex="0">
           <li><b>Amber glass</b><span>Tinted glass that keeps light off the scent.</span></li>
@@ -220,13 +211,12 @@
       <div data-reveal class="climate__words">
         <p class="climate__deg" aria-hidden="true">40<sup>°C</sup></p>
         <div class="climate__text">
-          <p class="eyebrow">Made for where we live</p>
           <h2 id="climate-h">Built for the heat, <em>and the cold rooms after it.</em></h2>
           <p>You wear a scent from the car park into a cold office and back out at noon. We develop ours with that whole day in mind.</p>
           <p class="note desk-only">How long a scent lasts depends on skin, application and weather.</p>
         </div>
       </div>
-      <div data-reveal class="climate__img"><img src="p-heat.webp" srcset="p-heat-640.webp 640w, p-heat.webp 900w" sizes="(max-width: 899px) 100vw, 45vw" width="900" height="1125" alt="A woman sitting in the warm evening light of the savanna, the 054 bottle on a rock beside her" loading="lazy"></div>
+      <div data-reveal="photo" class="climate__img"><img src="p-heat.webp" srcset="p-heat-640.webp 640w, p-heat.webp 900w" sizes="(max-width: 899px) 100vw, 45vw" width="900" height="1125" alt="A woman sitting in the warm evening light of the savanna, the 054 bottle on a rock beside her" loading="lazy"></div>
       <ul class="conditions desk-only">
         <li><b>Heat</b>Outdoor temperatures in the Emirates pass 40 °C.</li>
         <li><b>Humidity</b>It can change sharply within the same day.</li>
@@ -238,7 +228,6 @@
   <section class="sec deep" id="help" aria-labelledby="help-h">
     <div class="wrap">
       <div data-reveal class="sec__head">
-        <p class="eyebrow">Before you buy</p>
         <h2 id="help-h">Questions, <em>answered.</em></h2>
       </div>
       <div class="help">
@@ -247,7 +236,7 @@
           <details class="faq__item" name="faq"><summary><h3>Which one should I start with?</h3><span class="faq__icon" aria-hidden="true"></span></summary><p>001 is crisp and fresh, 054 a warm amber floral, 249 dark leather for evenings. <a href="#finder">Two questions</a> narrow it down.</p></details>
           <details class="faq__item" name="faq"><summary><h3>Will it last in the UAE heat?</h3><span class="faq__icon" aria-hidden="true"></span></summary><p>We formulate for heat, humidity and conditioned air. How long a scent lasts still depends on skin, application and weather.</p></details>
           <details class="faq__item" name="faq"><summary><h3>Can I smell them first?</h3><span class="faq__icon" aria-hidden="true"></span></summary><p>Yes. All three are on the counter at the boutique in Flamingo Mall, Al Zorah, Ajman, every day from 10:00 to 22:00. Try them on skin and give each one an hour.</p></details>
-          <details class="faq__item" name="faq"><summary><h3>Can I pay in instalments?</h3><span class="faq__icon" aria-hidden="true"></span></summary><p>Yes. Tabby and Tamara split the total into four payments; card and Apple Pay are taken on Stripe's secure payment page.</p></details>
+          <details class="faq__item" name="faq"><summary><h3>Can I pay in instalments?</h3><span class="faq__icon" aria-hidden="true"></span></summary><p>Yes. Tabby and Tamara split the total into four payments; card and Apple Pay go through secure payment with Stripe.</p></details>
         </div>
         <div data-reveal class="shop-info">
           <h3>Delivery <em>&amp;</em> payment</h3>
@@ -274,7 +263,6 @@
 <footer class="night" style="position:relative;overflow:clip">
   <svg class="arcs" style="opacity:.07" viewBox="0 0 900 500" preserveAspectRatio="xMinYMin meet" aria-hidden="true"><path d="M0,0 A120,120 0 0,1 120,120" stroke-width="2.5"/><path d="M0,0 A200,200 0 0,1 200,200" stroke-width="2.5"/><path d="M0,0 A290,290 0 0,1 290,290" stroke-width="2"/><path d="M0,0 A380,380 0 0,1 380,380" stroke-width="2"/><path d="M0,0 A470,470 0 0,1 470,470" stroke-width="1.5"/><path d="M0,0 A560,560 0 0,1 560,560" stroke-width="1.5"/></svg>
   <div class="wrap close">
-    <p class="eyebrow eyebrow--plain" style="justify-content:center">The final judgment belongs to the wearer</p>
     <h2 style="margin-top:28px">Choose your <em>number.</em></h2>
     <div class="btn-row">
       <a class="btn btn--primary" href="#collection">Shop the collection</a>
@@ -287,26 +275,27 @@
         <p class="foot__line">An independent fragrance house, founded in 2026 in the United Arab Emirates.</p>
         <p class="t-small muted">Flamingo Mall, Al Zorah, Ajman<br>Every day, 10:00 to 22:00</p>
       </div>
+      <div class="foot__navs">
       <nav aria-label="Shop"><h3>Shop</h3><a href="#scent-001">001 The Origin</a><a href="#scent-054">054 The Essence</a><a href="#scent-249">249 The Legacy</a><a href="#finder">Find your number</a></nav>
       <nav aria-label="House"><h3>House</h3><a href="#idea">The idea</a><a href="#journey">The story</a><a href="#vessel">The bottle</a><a href="#help">Delivery and questions</a><a href="#terms">Shipping and returns</a><a href="privacy.html">Privacy</a></nav>
+      </div>
       <!-- Shopify: this posts to the store's customer list (form_type customer); on the preview page.js answers it -->
-      <form class="news" method="post" action="/contact#news" id="news" data-news novalidate>
-        <input type="hidden" name="form_type" value="customer"><input type="hidden" name="utf8" value="✓"><input type="hidden" name="contact[tags]" value="newsletter">
-        <h3>New numbers, first</h3>
+      <form class="news" id="news" data-news novalidate>
+                <h3>New numbers, first</h3>
         <p class="t-small muted">We write once, when a new number is released.</p>
         <div class="news__row">
           <label class="sr-only" for="news-email">Email</label>
-          <input id="news-email" type="email" name="contact[email]" autocomplete="email" inputmode="email" placeholder="Your email" required>
+          <input id="news-email" type="email" name="email" autocomplete="email" inputmode="email" placeholder="Your email" required>
           <button class="btn btn--primary" type="submit">Join the list</button>
         </div>
-        <label class="consent-line"><input type="checkbox" name="contact[accepts_marketing]" value="true" required data-news-ok> <span>Yes, email me when a new number is released. I can unsubscribe at any time. <a href="privacy.html">Privacy policy</a></span></label>
+        <label class="consent-line"><input type="checkbox" name="consent" value="yes" required data-news-ok> <span>Yes, email me when a new number is released. I can unsubscribe at any time. <a href="privacy.html">Privacy policy</a></span></label>
         <p class="t-small news__status" role="status" data-news-status></p>
       </form>
     </div>
     <div class="legal">
       <span>© 2026 UBANI</span>
       <nav class="legal__links" aria-label="Policies"><a href="terms.html">Terms</a><a href="refunds.html">Returns</a><a href="privacy.html">Privacy</a><a href="cookies.html">Cookies</a><button type="button" data-cookie-settings>Cookie settings</button></nav>
-      <p class="biz"><span data-biz="legalName" data-tbc="Legal name to be confirmed">Legal name to be confirmed</span> · Trade licence <span data-biz="licenceNo">to be confirmed</span>, <span data-biz="licenceAuthority" data-tbc="issuing authority to be confirmed">issuing authority to be confirmed</span> · <a data-biz="email">to be confirmed</a></p>
+      <p class="biz" data-biz-if="legalName" data-hide-empty="yes"><span data-biz="legalName" data-tbc="Legal name to be confirmed">Legal name to be confirmed</span> · Trade licence <span data-biz="licenceNo">to be confirmed</span>, <span data-biz="licenceAuthority" data-tbc="issuing authority to be confirmed">issuing authority to be confirmed</span> · <a data-biz="email">to be confirmed</a></p>
     </div>
   </div>
 </footer>
@@ -345,7 +334,7 @@
       <label class="consent-line"><input type="checkbox" data-terms-ok aria-describedby="terms-why"> <span>I agree to the <a href="terms.html" target="_blank" rel="noopener">terms</a> and <a href="refunds.html" target="_blank" rel="noopener">returns policy</a>, and have read the <a href="privacy.html" target="_blank" rel="noopener">privacy policy</a>.</span></label>
       <p class="sr-only" id="terms-why">Needed before payment.</p>
       <button class="btn btn--primary" type="button" data-checkout>Continue to secure payment</button>
-      <p class="bag__pay t-small muted"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="1.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg> Card or Apple Pay on Stripe's secure page. Discount codes go there too.</p>
+      <p class="bag__pay t-small muted"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="1.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg> <span>Secure payment with Stripe. Card, Apple Pay and discount codes.</span></p>
       <p class="form__status t-small" role="status" data-pay-status></p>
       <a class="wa-link wa-link--center" href="#" data-wa="bag" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.85 9.85 0 0 0 12.04 2Zm5.8 14.1c-.24.68-1.42 1.32-1.97 1.37-.5.05-1.13.07-1.82-.11a16.5 16.5 0 0 1-1.65-.61c-2.9-1.25-4.79-4.17-4.94-4.36-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.78-.36l.56.01c.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.2.72-.84.92-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.21.55.33.07.12.07.7-.17 1.38Z"/></svg>Questions before you order? WhatsApp us</a>
     </div>
@@ -417,13 +406,13 @@
 </nav>
 <div class="toast" role="status" aria-live="polite" data-toast hidden></div>
 
-<script src="lenis.min.js?v=18"></script>
-<script src="store-config.js?v=18"></script>
-<script src="consent.js?v=18"></script>
-<script type="module" src="journey.js?v=18"></script>
-<script src="gsap.min.js?v=18"></script>
-<script src="ScrollTrigger.min.js?v=18"></script>
-<script type="module" src="page.js?v=18"></script>
-<script type="module" src="motion.js?v=18"></script>
+<script src="lenis.min.js?v=22"></script>
+<script src="store-config.js?v=31"></script>
+<script src="consent.js?v=22"></script>
+<script type="module" src="journey.js?v=31"></script>
+<script src="gsap.min.js?v=22"></script>
+<script src="ScrollTrigger.min.js?v=22"></script>
+<script type="module" src="page.js?v=22"></script>
+<script type="module" src="motion.js?v=22"></script>
 </body>
 </html>

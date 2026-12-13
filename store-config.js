@@ -1,8 +1,8 @@
-/* Where the UBANI dashboard's server lives. The website only asks it for prices and stock, and to open Stripe's payment page.
-   Change this one line when the dashboard is live (for example https://admin.ubani.ae/api). */
+/* Where the UBANI Business Suite's server lives (Firebase). The website asks it for prices and stock, opens Stripe's
+   payment page through it, and sends newsletter sign-ups to it. Change the second address when the Suite is live. */
 window.UBANI_API = ['localhost', '127.0.0.1'].includes(location.hostname)
   ? 'http://localhost:5000/api'          // practice mode on your computer
-  : 'https://admin.ubani.ae/api';
+  : 'https://suite.ubani.ae/api';
 
 /* The business details every page shows (footer, policies, invoices). UAE consumer and e-commerce rules ask an online
    seller to show who it is and how to reach it. Fill these in once the team confirms them; an empty value shows
@@ -14,7 +14,7 @@ window.UBANI_BUSINESS = {
   trn: '',                  // VAT tax registration number (leave empty if not VAT registered)
   address: 'Flamingo Mall, Al Zorah, Ajman, United Arab Emirates',
   email: '',                // e.g. hello@ubani.world
-  phone: '',                // the number customers can call; WhatsApp comes from the dashboard
+  phone: '',                // the number customers can call; WhatsApp comes from the Business Suite
   privacyEmail: '',         // who answers data requests; can be the same as email
   updated: '12 December 2026',
 

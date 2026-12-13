@@ -1,10 +1,10 @@
 // The shopping journey: scent details, the finder, the bag and a Shopify cart, a toast after each add,
 // and the nav marking where the reader is. Every sheet has its own #name, so a link can open it, the browser's
 // back button closes it, and a shared link lands on it (#bag, #finder, #scent-001).
-/* ---- The UBANI dashboard's server (separate project): live prices and stock come from the dashboard,
+/* ---- The UBANI Business Suite's server (separate project): live prices and stock come from the Suite,
    payment happens on Stripe's page. Prices here are only the fallback until the catalogue loads. */
 const API = window.UBANI_API || '/api';   // set in store-config.js
-let WHATSAPP = '';   // set in the dashboard (Admin > Store settings); arrives with the catalogue
+let WHATSAPP = '';   // set in the Business Suite (Settings); arrives with the catalogue
 const P = {
   '001': { name: 'The Origin', price: 29900, available: true, low: false, family: 'Aromatic fougère', img: 'p-card-001.webp', sm: 'p-card-001-sm.webp',
     alt: 'A hand setting the 001 bottle on an open book among white flowers',
@@ -204,7 +204,7 @@ function add(id, btn) {
     a.className = 'btn btn--secondary'; a.href = '#bag'; a.dataset.viewBag = ''; a.textContent = `View bag (${count()})`;
     btn.after(a);
   } else if (current && btn) btn.nextElementSibling.textContent = `View bag (${count()})`;
-  else say(id);
+  // no pop-up: the button says "Added to bag" and the bag count in the menu goes up
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-add]');
@@ -388,17 +388,23 @@ async function loadCatalog() {
 }
 loadCatalog();
 
-/* ---------------------------------------------------------------- the newsletter: Shopify takes the post; the preview answers it here */
+/* ---------------------------------------------------------------- the newsletter: the Business Suite keeps who agreed, and when */
 const news = $('[data-news]');
-news?.addEventListener('submit', e => {
-  const s = $('[data-news-status]', news), email = $('input[type="email"]', news);
-  if (!email.checkValidity()) { e.preventDefault(); s.textContent = 'Write an email address with an @, like name@mail.com.'; email.focus(); return; }
-  const okBox = $('[data-news-ok]', news);
-  if (!okBox.checked) { e.preventDefault(); s.textContent = 'Tick the box to say yes to the emails.'; okBox.focus(); return; }
-  if (window.Shopify) return;   // the live store records it
+news?.addEventListener('submit', async e => {
   e.preventDefault();
-  s.textContent = 'You are on the list. The next number comes to your inbox first.';
-  email.value = ''; okBox.checked = false;
+  const s = $('[data-news-status]', news), email = $('input[type="email"]', news), okBox = $('[data-news-ok]', news), btn = $('button[type="submit"]', news);
+  if (!email.checkValidity()) { s.textContent = 'Write an email address with an @, like name@mail.com.'; email.focus(); return; }
+  if (!okBox.checked) { s.textContent = 'Tick the box to say yes to the emails.'; okBox.focus(); return; }
+  btn.disabled = true; s.textContent = '';
+  try {
+    const r = await fetch(`${API}/subscribe`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email.value.trim(), consent: true, source: 'website newsletter' }) });
+    const out = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(out.message || '');
+    s.textContent = 'You are on the list. The next number comes to your inbox first.';
+    email.value = ''; okBox.checked = false;
+  } catch (err) {
+    s.textContent = err.message || 'That did not go through. Check your connection and try again.';
+  } finally { btn.disabled = false; }
 });
 
 /* ---------------------------------------------------------------- the nav marks the section in view */
