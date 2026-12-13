@@ -856,9 +856,6 @@ a { text-underline-offset: 3px; }
 .rec__price small { font-size: 13px; letter-spacing: .01em; text-transform: none; }
 
 /* ---------------------------------------------------------------- 12 Dec, round 2 */
-/* the heat photograph is shown whole on every screen: its frame takes the photo's own shape (4:5) */
-.climate__img, .climate__img[class] { aspect-ratio: 900 / 1125; min-height: 0; align-self: start; }
-.climate__img img { object-position: 50% 50%; }
 /* 40 °C sits right above its words, no empty gap between them */
 .climate__words { align-content: start; gap: var(--s-5); }
 @media (min-width: 900px) { .climate { align-items: center; } .climate__img { grid-column: 8 / -1; } .climate__words { grid-column: 1 / span 6; } }
@@ -873,10 +870,16 @@ a { text-underline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .can-reveal [data-reveal] { opacity: 1 !important; transform: none !important; } }
 .facts__n, .rec__num, .hero__index b, .climate__deg { font-variant-numeric: lining-nums tabular-nums; }
 
-/* 2026-12-13: the heat photo keeps its own shape (4:5) at every width, so her head is never cut */
-.climate__img { aspect-ratio: 4 / 5; min-height: 0; height: auto; align-self: center; }
-.climate__img img { object-position: 50% 20%; }
-@media (min-width: 640px) and (max-width: 899px) { .climate__img { aspect-ratio: 4 / 5; min-height: 0; max-width: 560px; justify-self: center; width: 100%; } }
+/* 2026-12-13: the heat photo. The frame drops only the bare ground under her dress (6:7, pinned to the top),
+   sits in five columns and never grows taller than about three quarters of the screen, so the whole person and the
+   bottle always show and the section fits one screen. */
+.climate__img, .climate__img[class] { aspect-ratio: 6 / 7; min-height: 0; height: auto; align-self: center; }
+.climate__img img { object-position: 50% 0%; }
+@media (min-width: 900px) {
+  .climate__words { grid-column: 1 / span 7; align-content: center; gap: var(--s-5); }
+  .climate__img { grid-column: 8 / -1; justify-self: end; width: min(100%, calc(62svh * 6 / 7)); }
+}
+@media (min-width: 640px) and (max-width: 899px) { .climate__img { max-width: 520px; justify-self: center; width: 100%; } }
 /* the footer arcs stay in the closing band and fade out before the footer links */
 footer .arcs { height: min(100%, 720px); -webkit-mask-image: linear-gradient(#000 45%, transparent 90%); mask-image: linear-gradient(#000 45%, transparent 90%); }
 /* the WhatsApp button steps aside over the footer so it never covers the email form */
