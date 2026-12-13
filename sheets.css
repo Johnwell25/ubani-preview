@@ -239,3 +239,30 @@ html:has(dialog[open]) .wa, html:has(.menu.is-open) .wa { opacity: 0; pointer-ev
 .terms__more { padding-top: var(--s-3); border-top: 1px solid var(--line); }
 .terms__more a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .sheet__foot .consent-line { margin-bottom: 4px; }
+
+/* the bag scrolls as one page: items, choices and total move together, so the items are never squeezed out */
+.sheet--drawer .sheet__in { display: flex; flex-direction: column; height: 100%; overflow-y: auto; overscroll-behavior: contain; }
+.sheet--drawer .sheet__head { position: sticky; top: 0; z-index: 2; background: var(--surface); flex: none; }
+.sheet--drawer .sheet__body { overflow: visible; flex: none; padding: var(--s-5) var(--s-6) var(--s-4); }
+.sheet--drawer .sheet__foot { flex: none; margin-top: auto; padding: var(--s-5) var(--s-6) calc(var(--s-6) + env(safe-area-inset-bottom)); gap: var(--s-3); }
+.sheet--drawer .bag__list { margin-bottom: var(--s-4); }
+.sheet--drawer .bag__item { padding-block: var(--s-4); align-items: center; }
+.sheet--drawer .bag__item:first-child { padding-top: 0; }
+.sheet--drawer .bag__perks { margin: 0; }
+.sheet--drawer .ship { margin: 0; }
+.sheet--drawer .bag__row--total { padding-top: var(--s-3); border-top: 1px solid var(--line); }
+/* the payment note: one centred line with a properly sized lock, no stray icon */
+.bag__pay { display: block; text-align: center; line-height: 1.55; padding-inline: var(--s-3); margin: 0; }
+.bag__pay svg { width: 13px; height: 13px; vertical-align: -1px; margin-right: 6px; }
+.sheet__foot .wa-link--center { margin-top: 0; }
+@media (max-width: 639px) {
+  .sheet--drawer .sheet__body { padding: var(--s-4) var(--s-5) var(--s-3); }
+  .sheet--drawer .sheet__foot { padding: var(--s-4) var(--s-5) calc(var(--s-6) + env(safe-area-inset-bottom)); }
+  .sheet__head { padding-inline: var(--s-5) var(--s-4); }
+}
+.sheet--drawer .bag__perks { display: none; }   /* the same three facts are the delivery choice just below */
+.sheet--drawer .sheet__body { padding-bottom: var(--s-2); }
+.sheet--drawer .bag__list { margin-bottom: 0; }
+.sheet--drawer .bag__item:last-child { border-bottom: 0; }
+.form__status:empty { display: none; }
+.sheet--drawer .sheet__foot .wa-link--center { margin-top: var(--s-2); }

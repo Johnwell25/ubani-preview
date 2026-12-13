@@ -51,20 +51,25 @@ if (gsap && ScrollTrigger) {
         scrollTrigger: { trigger: idea, start: 'top 82%', end: 'bottom 45%', scrub: 0.4 } });
     }
 
-    // the numbers settle like a counter, once, when the list comes into view
-    document.querySelectorAll('.facts__n').forEach((el, i) => {
-      const final = el.textContent.trim();
-      el.setAttribute('aria-label', final);
-      ScrollTrigger.create({ trigger: el, start: 'top 85%', once: true, onEnter: () => {
-        const t0 = performance.now() + i * 140, dur = 700;
-        const tick = now => {
-          const p = (now - t0) / dur;
-          if (p < 0) { requestAnimationFrame(tick); return; }
-          el.textContent = p >= 1 ? final : [...final].map((d, k) => p > (k + 1) / (final.length + 1) ? d : Math.floor(Math.random() * 10)).join('');
-          if (p < 1) requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-      } });
+    // the numbers move: each three-digit number flickers through digits and lands on itself, every time it
+    // comes back into view (the idea list and the hero only). The real number is in the label for screen readers.
+    const roll = (el, delay) => {
+      const final = el.dataset.n || (el.dataset.n = el.textContent.trim());
+      if (!el.getAttribute('aria-label') && el.getAttribute('aria-hidden') !== 'true') el.setAttribute('aria-label', final);
+      const t0 = performance.now() + delay, dur = 1100;
+      cancelAnimationFrame(el._raf);
+      const tick = now => {
+        const p = (now - t0) / dur;
+        if (p < 0) { el._raf = requestAnimationFrame(tick); return; }
+        el.textContent = p >= 1 ? final : [...final].map((d, k) => p > (k + 1) / (final.length + 1) ? d : Math.floor(Math.random() * 10)).join('');
+        if (p < 1) el._raf = requestAnimationFrame(tick);
+      };
+      el._raf = requestAnimationFrame(tick);
+    };
+    [['.facts__n', 140], ['.hero__index b', 90]].forEach(([sel, step]) => {
+      document.querySelectorAll(sel).forEach((el, i) => {
+        ScrollTrigger.create({ trigger: el, start: 'top 90%', end: 'bottom 10%', onEnter: () => roll(el, i * step), onEnterBack: () => roll(el, i * step) });
+      });
     });
 
     // the three worn photographs arrive together, a beat apart

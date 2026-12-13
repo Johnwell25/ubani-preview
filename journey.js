@@ -421,5 +421,11 @@ if (watch.length && 'IntersectionObserver' in window) {
   watch.forEach(s => io.observe(s));
 }
 
+/* ---------------------------------------------------------------- the WhatsApp button steps aside over the footer */
+const waFloat = $('.wa'), footEl = $('.foot');
+if (waFloat && footEl && 'IntersectionObserver' in window) {
+  new IntersectionObserver(([en]) => waFloat.classList.toggle('is-away', en.isIntersecting)).observe(footEl);
+}
+
 counts();
 if (location.hash) route();
